@@ -63,6 +63,19 @@
 </dependency>
 ```
 
+# 设置相关地址
+您需要设置注册中心和配置中心地址，以Nacos注册中心和配置中心为例
+
+## 注册中心地址
+```
+spring.cloud.nacos.discovery.server-addr=localhost:8848
+```
+
+## 配置中心地址
+```
+spring.cloud.nacos.config.server-addr=localhost:8848
+```
+
 # 设置扫描目录
 您需要设置含有@RestController注解的RestController类所在的目录，其用法和Swagger相似
 ```
