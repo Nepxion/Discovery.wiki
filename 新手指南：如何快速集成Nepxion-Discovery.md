@@ -94,4 +94,4 @@ spring.application.strategy.scan.packages=com.abc.xyz
 
 基础集成工作如上，具体请参考
 
-![指南示例](https://github.com/Nepxion/DiscoveryGuide)的6.x.x-simple分支
+[指南示例](https://github.com/Nepxion/DiscoveryGuide)的6.x.x-simple分支
