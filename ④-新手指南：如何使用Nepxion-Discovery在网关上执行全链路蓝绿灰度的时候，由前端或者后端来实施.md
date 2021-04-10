@@ -16,13 +16,12 @@ spring.application.strategy.zuul.header.priority=false
 spring.application.strategy.zuul.original.header.ignored=true
 ```
 
-当如下配置为true的时候，表示当前端传入路由Header，网关上也设置了同样的规则策略，前端传入失效。这样，蓝绿灰度的权限就控制在网关上，避免前端来控制后端的蓝绿灰度
+- 当如下配置为true的时候，表示当前端传入路由Header，网关上也设置了同样的规则策略，前端传入失效。这样，蓝绿灰度的权限就控制在网关上，避免前端来控制后端的蓝绿灰度
 ```
 spring.application.strategy.gateway.header.priority
 ```
-当上述配置为false的时候，逻辑刚好相反过来
-
-在上述配置为true的情况下，可能由于运维人员失误等情况，未在网关上设置规则策略，同时前端也传入了路由Header。那么，您可以通过下面开关，控制是否也令前端传入失效
+- 当上述配置为false的时候，逻辑刚好相反过来
+- 在上述配置为true的情况下，可能由于运维人员失误等情况，未在网关上设置规则策略，同时前端也传入了路由Header。那么，您可以通过下面开关，控制是否也令前端传入失效
 ```
 spring.application.strategy.gateway.original.header.ignored=true
 ```
