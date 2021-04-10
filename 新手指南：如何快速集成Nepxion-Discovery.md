@@ -35,3 +35,30 @@
     <artifactId>discovery-plugin-admin-center-starter</artifactId>
 </dependency>
 ```
+
+## 引入策略编排依赖
+策略编排依赖在业务服务/网关有所不通
+
+### 引入业务服务端的策略编排依赖
+```xml
+<dependency>
+    <groupId>com.nepxion</groupId>
+    <artifactId>discovery-plugin-strategy-starter-service</artifactId>
+</dependency>
+```
+
+### 引入Spring Cloud Gateway的策略编排依赖
+```xml
+<dependency>
+    <groupId>com.nepxion</groupId>
+    <artifactId>discovery-plugin-strategy-starter-gateway</artifactId>
+</dependency>
+```
+
+### 引入Zuul的策略编排依赖
+```xml
+<dependency>
+    <groupId>com.nepxion</groupId>
+    <artifactId>discovery-plugin-strategy-starter-zuul</artifactId>
+</dependency>
+```
