@@ -85,6 +85,14 @@ spring.cloud.discovery.metadata.region=dev
 spring.cloud.discovery.metadata.env=env1
 spring.cloud.discovery.metadata.zone=zone1
 ```
+您也可以通过Java运行参数进行设置
+```
+-Dmetadata.group=discovery-guide-group
+-Dmetadata.version=1.0
+-Dmetadata.region=dev
+-Dmetadata.env=env1
+-Dmetadata.zone=zone1
+```
 
 # 设置扫描目录
 您需要设置含有@RestController注解的RestController类所在的目录，其用法和Swagger相似
