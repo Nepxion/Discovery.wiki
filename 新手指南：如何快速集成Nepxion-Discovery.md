@@ -76,6 +76,16 @@ spring.cloud.nacos.discovery.server-addr=localhost:8848
 spring.cloud.nacos.config.server-addr=localhost:8848
 ```
 
+# 设置流量染色的元数据
+您根据实际的蓝绿灰度发布维度和场景，配置如下一种或者几种染色方式的元数据，适用于所有的配置中心
+```
+spring.cloud.discovery.metadata.group=discovery-guide-group
+spring.cloud.discovery.metadata.version=1.0
+spring.cloud.discovery.metadata.region=dev
+spring.cloud.discovery.metadata.env=env1
+spring.cloud.discovery.metadata.zone=zone1
+```
+
 # 设置扫描目录
 您需要设置含有@RestController注解的RestController类所在的目录，其用法和Swagger相似
 ```
