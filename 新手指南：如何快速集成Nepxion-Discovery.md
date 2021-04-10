@@ -2,7 +2,7 @@
 您根据实际的微服务选型，按需选择不同的注册中心和配置中心
 
 ## 引入注册中心依赖
-您可以选择如下的一种注册中心依赖
+您需要选择如下的一种注册中心依赖
 ```xml
 <dependency>
     <groupId>com.nepxion</groupId>
@@ -14,7 +14,7 @@
 ```
 
 ## 引入配置中心依赖
-您可以选择如下的一种配置中心依赖
+您需要选择如下的一种配置中心依赖
 ```xml
 <dependency>
     <groupId>com.nepxion</groupId>
@@ -37,7 +37,7 @@
 ```
 
 ## 引入策略编排依赖
-策略编排依赖在业务服务/网关有所不通
+您需要选择策略编排依赖，策略编排依赖在业务服务/网关有所不同
 
 ### 引入业务服务端的策略编排依赖
 ```xml
@@ -61,4 +61,10 @@
     <groupId>com.nepxion</groupId>
     <artifactId>discovery-plugin-strategy-starter-zuul</artifactId>
 </dependency>
+```
+
+# 设置扫描目录
+您需要设置含有@RestController注解的RestController类所在的目录，其用法和Swagger相似
+```
+spring.application.strategy.scan.packages=com.abc.xyz
 ```
