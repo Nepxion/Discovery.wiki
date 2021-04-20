@@ -79,7 +79,7 @@ spring.cloud.nacos.config.server-addr=localhost:8848
 # 设置流量染色的元数据
 您根据实际的蓝绿灰度发布维度和场景，配置染色方式的元数据，适用于所有的配置中心
 
-组名必须要配置，版本、区域、环境和可用区选择其中一种或者几种进行配置
+组名必须要配置，版本、区域、环境和可用区根据具体场景选择其中一种或者几种进行配置
 ```
 spring.cloud.discovery.metadata.group=discovery-guide-group
 spring.cloud.discovery.metadata.version=1.0
