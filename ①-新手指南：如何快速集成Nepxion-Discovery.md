@@ -1,3 +1,5 @@
+本文档只适用于6.10.0和3.26.0及以上版本最精简的集成方式
+
 # 引入依赖
 您根据实际的微服务选型，按需选择不同的注册中心和配置中心
 
@@ -95,13 +97,6 @@ spring.cloud.discovery.metadata.zone=zone1
 -Dmetadata.env=env1
 -Dmetadata.zone=zone1
 ```
-
-# 设置扫描目录
-您需要设置含有@RestController注解的RestController类所在的目录，其用法和Swagger相似
-```
-spring.application.strategy.scan.packages=com.abc.xyz
-```
-注意：从6.10.0版本开始，扫描目录可以不用设置
 
 基础集成工作如上，具体请参考
 
