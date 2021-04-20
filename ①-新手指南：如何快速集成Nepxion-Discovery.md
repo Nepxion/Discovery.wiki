@@ -99,6 +99,7 @@ spring.cloud.discovery.metadata.zone=zone1
 ```
 spring.application.strategy.scan.packages=com.abc.xyz
 ```
+休息:从6.10.0版本开始，扫描目录可以不用设置
 
 基础集成工作如上，具体请参考
 
