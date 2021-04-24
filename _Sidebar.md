@@ -1,2 +1,2 @@
 - 文档
-    - [如何快速集成NepxionDiscovery](#如何快速集成NepxionDiscovery)
+    - [如何快速集成Nepxion Discovery](#如何快速集成Nepxion Discovery)
