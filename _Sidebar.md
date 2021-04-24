@@ -1,3 +1,0 @@
-[① 如何快速集成Nepxion Discovery](https://github.com/Nepxion/Discovery/wiki/%E2%91%A0-%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%9B%86%E6%88%90Nepxion-Discovery)
-[② 如何快速运行Nepxion Discovery Guide](https://github.com/Nepxion/Discovery/wiki/%E2%91%A1-%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E8%BF%90%E8%A1%8CNepxion-Discovery-Guide)
-[③ 如何判断Nepxion Discovery蓝绿灰度生效](https://github.com/Nepxion/Discovery/wiki/%E2%91%A2-%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%ADNepxion-Discovery%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E7%94%9F%E6%95%88)
