@@ -1,3 +1,3 @@
-欢迎访问Nepxion Discovery入门文档主页
+欢迎访问Nepxion Discovery入门文档主页，请点击侧栏分篇阅读
 
 更详细的文档请访问[http://nepxion.com/discovery](http://nepxion.com/discovery)
