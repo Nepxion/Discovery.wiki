@@ -100,4 +100,4 @@ spring.cloud.discovery.metadata.zone=zone1
 
 基础集成工作如上，具体请参考
 
-[指南示例](https://github.com/Nepxion/DiscoveryGuide)的`6.x.x-simple`分支
+[https://github.com/Nepxion/DiscoveryGuide](https://github.com/Nepxion/DiscoveryGuide)的`6.x.x-simple`分支
