@@ -1,1 +1,1 @@
-- [新手指南：如何快速集成Discovery](#新手指南：如何快速集成Discovery)
+[a](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%9B%86%E6%88%90Nepxion-Discovery)
