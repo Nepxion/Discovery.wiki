@@ -9,5 +9,5 @@ Nepxion Discovery开源版和基于Spring Cloud 2020的7.0.0商业版在实现�
 # WebFlux的支持
 对于Spring Cloud 202x版，由于它采用的负载均衡Spring Cloud LoadBalancer是基于异步的WebFlux，所以必须加上DiscoveryAgent，如下方式
 ```
--javaagent:C:/opt/discovery-agent/discovery-agent-starter-${discovery.agent.version}.jar -Dthread.scan.packages=reactor.core.publisher
+-javaagent:C:/opt/discovery-agent/discovery-agent-starter-${discovery.agent.version}.jar
 ```
