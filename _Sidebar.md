@@ -35,6 +35,8 @@
 
 ## 扩展篇
 
+* [如何自定义高级配置订阅功能](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E9%AB%98%E7%BA%A7%E9%85%8D%E7%BD%AE%E8%AE%A2%E9%98%85%E5%8A%9F%E8%83%BD)
+
 * [如何通过扩展插件，解决业务自身跨线程上下文切换的问题](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E9%80%9A%E8%BF%87%E6%89%A9%E5%B1%95%E6%8F%92%E4%BB%B6%EF%BC%8C%E8%A7%A3%E5%86%B3%E4%B8%9A%E5%8A%A1%E8%87%AA%E8%BA%AB%E8%B7%A8%E7%BA%BF%E7%A8%8B%E4%B8%8A%E4%B8%8B%E6%96%87%E5%88%87%E6%8D%A2%E7%9A%84%E9%97%AE%E9%A2%98)
 
 ## 升级篇
