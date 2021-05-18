@@ -1,5 +1,7 @@
 欢迎访问Nepxion Discovery入门文档主页，请点击侧栏分篇阅读
 
+如果右侧文档资料仍未满足您的需求，请阅读如下更详细的文档
+
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Logo64.png) Discovery【探索】微服务企业级解决方案
 
 ① Discovery【探索】微服务企业级解决方案文档
