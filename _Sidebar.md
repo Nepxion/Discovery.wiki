@@ -11,5 +11,7 @@
 * [如何执行高级灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E9%AB%98%E7%BA%A7%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 * [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 * [如何判断蓝绿灰度发布生效](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E7%94%9F%E6%95%88)
+* [如何设置全链路蓝绿灰度发布由前端或者网关来执行](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AE%E5%85%A8%E9%93%BE%E8%B7%AF%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E7%94%B1%E5%89%8D%E7%AB%AF%E6%88%96%E8%80%85%E7%BD%91%E5%85%B3%E6%9D%A5%E6%89%A7%E8%A1%8C)
+* [如何解决异常场景下蓝绿灰度发布失败的问题](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E5%BC%82%E5%B8%B8%E5%9C%BA%E6%99%AF%E4%B8%8B%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E5%A4%B1%E8%B4%A5%E7%9A%84%E9%97%AE%E9%A2%98)
 
 
