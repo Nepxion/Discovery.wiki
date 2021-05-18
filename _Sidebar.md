@@ -16,6 +16,8 @@
     * [如何解决异常场景下蓝绿灰度发布失败的问题](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E5%BC%82%E5%B8%B8%E5%9C%BA%E6%99%AF%E4%B8%8B%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E5%A4%B1%E8%B4%A5%E7%9A%84%E9%97%AE%E9%A2%98)
     * [如何执行服务下线场景下蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E6%9C%8D%E5%8A%A1%E4%B8%8B%E7%BA%BF%E5%9C%BA%E6%99%AF%E4%B8%8B%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 
+* 隔离路由
+
 ## 配置篇
 
 * [如何操作配置中心](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83)
