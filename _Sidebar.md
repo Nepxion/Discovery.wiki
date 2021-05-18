@@ -9,4 +9,5 @@
 * [如何执行简单灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%AE%80%E5%8D%95%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 * [如何执行高级蓝绿发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E5%8F%91%E5%B8%83)
 * [如何执行高级灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E9%AB%98%E7%BA%A7%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
+* [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 
