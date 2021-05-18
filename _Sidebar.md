@@ -1,6 +1,10 @@
-### 集成篇
+## 集成篇
 
 * [如何快速集成本框架](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%9B%86%E6%88%90%E6%9C%AC%E6%A1%86%E6%9E%B6)
 * [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E6%90%AD%E5%BB%BA%E5%92%8C%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B)
 
-### 功能篇
+## 功能篇
+
+* [如何执行简单蓝绿发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%AE%80%E5%8D%95%E8%93%9D%E7%BB%BF%E5%8F%91%E5%B8%83)
+* [如何执行简单灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%AE%80%E5%8D%95%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
+
