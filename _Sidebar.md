@@ -17,6 +17,8 @@
     * [如何执行服务下线场景下蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E6%9C%8D%E5%8A%A1%E4%B8%8B%E7%BA%BF%E5%9C%BA%E6%99%AF%E4%B8%8B%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
 
 * 隔离路由
+    * [如何执行环境隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
+    * [如何执行可用区亲和性隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E4%BA%B2%E5%92%8C%E6%80%A7%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
 
 ## 配置篇
 
