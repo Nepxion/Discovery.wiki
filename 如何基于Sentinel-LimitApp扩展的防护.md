@@ -1,4 +1,4 @@
-## 基于Sentinel-LimitApp扩展的防护
+# 基于Sentinel-LimitApp扩展的防护
 该功能对于上面5种规则都有效，这里以授权规则展开阐述
 
 授权规则中，limitApp，如果有多个，可以通过“,”分隔。"strategy": 0 表示白名单，"strategy": 1 表示黑名单
@@ -9,7 +9,7 @@
 spring.application.strategy.sentinel.limit.app.enabled=true
 ```
 
-### 基于服务名的防护
+## 基于服务名的防护
 修改配置项Sentinel Request Origin Key为服务名Header，修改授权规则中limitApp为对应的服务名，可实现基于服务名的防护
 
 配置项，该配置项默认为n-d-service-id，可以不配置
@@ -28,7 +28,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-id
 ]
 ```
 
-### 基于组的防护
+## 基于组的防护
 修改配置项Sentinel Request Origin Key为组Header，修改授权规则中limitApp为对应的组名，可实现基于组的防护
 
 配置项
@@ -47,7 +47,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-group
 ]
 ```
 
-### 基于版本的防护
+## 基于版本的防护
 修改配置项Sentinel Request Origin Key为版本Header，修改授权规则中limitApp为对应的版本，可实现基于版本的防护机制
 
 配置项
@@ -66,7 +66,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-version
 ]
 ```
 
-### 基于区域的防护
+## 基于区域的防护
 修改配置项Sentinel Request Origin Key为区域Header，修改授权规则中limitApp为对应的区域，可实现基于区域的防护
 
 配置项
@@ -85,7 +85,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-region
 ]
 ```
 
-### 基于环境的防护
+## 基于环境的防护
 修改配置项Sentinel Request Origin Key为环境Header，修改授权规则中limitApp为对应的环境，可实现基于环境的防护
 
 配置项
@@ -104,7 +104,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-env
 ]
 ```
 
-### 基于可用区的防护
+## 基于可用区的防护
 修改配置项Sentinel Request Origin Key为可用区Header，修改授权规则中limitApp为对应的可用区，可实现基于可用区的防护
 
 配置项
@@ -123,7 +123,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-zone
 ]
 ```
 
-### 基于IP地址和端口的防护
+## 基于IP地址和端口的防护
 修改配置项Sentinel Request Origin Key为IP地址和端口Header，修改授权规则中limitApp为对应的区域值，可实现基于IP地址和端口的防护
 
 配置项
@@ -142,7 +142,7 @@ spring.application.strategy.sentinel.request.origin.key=n-d-service-address
 ]
 ```
 
-### 自定义组合式的防护
+## 自定义组合式的防护
 通过适配类实现自定义组合式的防护，支持自定义Header、Parameter、Cookie参数的防护，自定义业务参数的防护，以及自定义前两者组合式的防护
 ```java
 // 自定义版本号+地域名，实现组合式熔断
