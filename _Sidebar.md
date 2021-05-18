@@ -25,6 +25,10 @@
     * [如何实现基于Sentinel LimitApp扩展的防护](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8ESentinel-LimitApp%E6%89%A9%E5%B1%95%E7%9A%84%E9%98%B2%E6%8A%A4)
     * [如何实现自定义组合式的防护](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E8%87%AA%E5%AE%9A%E4%B9%89%E7%BB%84%E5%90%88%E5%BC%8F%E7%9A%84%E9%98%B2%E6%8A%A4)
 
+* 网关动态路由
+    * [如何执行Spring Cloud Gateway网关动态路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8CSpring-Cloud-Gateway%E7%BD%91%E5%85%B3%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1)
+    * [如何执行Zuul网关动态路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8CZuul%E7%BD%91%E5%85%B3%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1)
+
 ## 配置篇
 
 * [如何操作配置中心](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83)
