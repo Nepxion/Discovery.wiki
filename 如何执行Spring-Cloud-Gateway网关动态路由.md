@@ -43,7 +43,7 @@
 
 - 用户自定义断言器和过滤器的配置
 
-自定义方式描述网关内置断言器和过滤器
+1.自定义方式描述网关内置断言器和过滤器
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：网关内置断言器和过滤器的args名称必须是`_genkey_序号`格式。例如，"_genkey_0": "/discovery-guide-service-a/**"
 
@@ -81,7 +81,7 @@ Path={"_genkey_0":"/discovery-guide-service-a/**", "_genkey_1":"/x/**", "_genkey
 StripPrefix={"_genkey_0":"1"}
 ```
 
-自定义方式描述用户扩展的断言器和过滤器
+2.自定义方式描述用户扩展的断言器和过滤器
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：用户扩展的断言器和过滤器Key必须遵循如下规则
 
