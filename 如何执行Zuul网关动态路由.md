@@ -1,9 +1,8 @@
 # Zuul网关动态路由
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：Zuul网关在自动路由模式下，动态路由可以工作
 
-① Zuul网关的动态路由配置格式
-
-- 精简配置
+## Zuul网关动态路由配置
+① 精简配置
 
 ```
 [
@@ -36,7 +35,7 @@
 ]
 ```
 
-- 完整配置
+② 完整配置
 
 ```
 [
@@ -73,7 +72,8 @@
 ]
 ```
 
-② Zuul网关的Rest Endpoint接口
+## Zuul网关Rest-Endpoint
+① Zuul网关的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@
 | 根据路由Id查看网关路由 | `http://`[网关IP:PORT]/zuul-route/view/{routeId} | 无 | GET |
 | 查看全部网关路由| `http://`[网关IP:PORT]/zuul-route/view-all | 无 | GET |
 
-③ 控制台的Rest Endpoint接口
+② 控制台的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
 | --- | --- | --- | --- |
@@ -94,15 +94,14 @@
 | 更新全部网关路由 | `http://`[控制台IP:PORT]/route/zuul/update-all/{serviceId} | 多个动态路由配置 | GET |
 | 查看全部网关路由| `http://`[控制台IP:PORT]/route/zuul/view-all/{serviceId} | 无 | GET |
 
-④ 网关订阅配置中心
-
+## Zuul网关订阅配置中心
 网关订阅配置中心的使用方式，如下
 
 - Key为
     - Nacos、Redis、Zookeeper配置中心，Group为{group}，DataId为{网关serviceId}-dynamic-route
     - Apollo、Consul、Etcd配置中心，Key的格式为{group}-{网关serviceId}-dynamic-route
     - {group}为注册中心元数据group值
-- Value参考“① Zuul网关的动态路由配置格式”
+- Value参考[Zuul网关动态路由配置](#Zuul网关动态路由配置)
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DiscoveryGuide7-10.jpg)
 
