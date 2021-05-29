@@ -1,11 +1,10 @@
-# Spring-Cloud-Gateway网关动态路由
+### Spring-Cloud-Gateway网关动态路由
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：Spring Cloud Gateway网关在自动路由模式下，动态路由不能工作
 
 支持Spring Cloud Gateway网关官方断言器和过滤器，也支持用户自定义断言器和过滤器
 
-① Spring Cloud Gateway网关的动态路由配置格式
-
-- 精简配置
+#### Spring-Cloud-Gateway网关动态路由配置
+① 精简配置
 
 ```
 [
@@ -22,7 +21,7 @@
 ]
 ```
 
-- 完整配置
+② 完整配置
 
 ```
 [
@@ -41,9 +40,8 @@
 ]
 ```
 
-② 用户自定义断言器和过滤器的配置
-
-- 自定义方式描述网关内置断言器和过滤器
+#### Spring-Cloud-Gateway网关自定义动态路由配置
+① 自定义方式描述网关内置断言器和过滤器
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：网关内置断言器和过滤器的args名称必须是`_genkey_序号`格式。例如，"_genkey_0": "/discovery-guide-service-a/**"
 
@@ -81,13 +79,12 @@ Path={"_genkey_0":"/discovery-guide-service-a/**", "_genkey_1":"/x/**", "_genkey
 StripPrefix={"_genkey_0":"1"}
 ```
 
-- 自定义方式描述用户扩展的断言器和过滤器
+② 自定义方式描述用户扩展的断言器和过滤器
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：用户扩展的断言器和过滤器Key必须遵循如下规则
 
-List<String>结构，args名称必须是`list的变量名.序号`格式。例如，"whiteList.0": "* swagger-ui.html"
-
-Map<String, String>结构，args名称必须是`map的变量名.map的key`格式。例如，"userMap.name": "jason"
+- List<String>结构，args名称必须是`list的变量名.序号`格式。例如，"whiteList.0": "* swagger-ui.html"
+- Map<String, String>结构，args名称必须是`map的变量名.map的key`格式。例如，"userMap.name": "jason"
 
 ```
 [
@@ -125,7 +122,8 @@ Map<String, String>结构，args名称必须是`map的变量名.map的key`格式
 Authentication={"secretKey":"abc", "whiteList.0":"* swagger-ui.html", "whiteList.1":"* /swagger-resources/**", "whiteList.2":"* /doc.html", "userMap.name":"jason", "userMap.age":"20", "authInfoCarryStrategy":"AuthWriteToHeader"}
 ```
 
-③ Spring Cloud Gateway网关的Rest Endpoint接口
+#### Spring-Cloud-Gateway网关Rest-Endpoint
+① Spring-Cloud-Gateway网关的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
 | --- | --- | --- | --- |
@@ -136,7 +134,7 @@ Authentication={"secretKey":"abc", "whiteList.0":"* swagger-ui.html", "whiteList
 | 根据路由Id查看网关路由 | `http://`[网关IP:PORT]/spring-cloud-gateway-route/view/{routeId} | 无 | GET |
 | 查看全部网关路由| `http://`[网关IP:PORT]/spring-cloud-gateway-route/view-all | 无 | GET |
 
-④ 控制台的Rest Endpoint接口
+② 控制台的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
 | --- | --- | --- | --- |
@@ -146,15 +144,14 @@ Authentication={"secretKey":"abc", "whiteList.0":"* swagger-ui.html", "whiteList
 | 更新全部网关路由 | `http://`[控制台IP:PORT]/route/update-all/spring-cloud-gateway/{serviceId} | 多个动态路由配置 | GET |
 | 查看全部网关路由| `http://`[控制台IP:PORT]/route/view-all/spring-cloud-gateway/{serviceId} | 无 | GET |
 
-⑤ 网关订阅配置中心
-
+#### Spring-Cloud-Gateway网关订阅配置中心
 网关订阅配置中心的使用方式，如下
 
 - Key为
     - Nacos、Redis、Zookeeper配置中心，Group为{group}，DataId为{网关serviceId}-dynamic-route
     - Apollo、Consul、Etcd配置中心，Key的格式为{group}-{网关serviceId}-dynamic-route
     - {group}为注册中心元数据group值
-- Value参考“① Spring Cloud Gateway网关的动态路由配置格式”
+- Value参考[Spring-Cloud-Gateway网关动态路由配置](#Spring-Cloud-Gateway网关动态路由配置)
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DiscoveryGuide7-9.jpg)
 
