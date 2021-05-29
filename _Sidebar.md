@@ -1,6 +1,6 @@
 ## 贡献篇
 
-* [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%9B%86%E6%88%90%E6%A1%86%E6%9E%B6)
+* [如何参与社区建设](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E7%A4%BE%E5%8C%BA%E5%BB%BA%E8%AE%BE)
 
 ## 集成篇
 
