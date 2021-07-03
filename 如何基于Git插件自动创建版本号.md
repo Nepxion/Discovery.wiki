@@ -62,4 +62,5 @@ git.total.commit.count=765
 
 最佳实践
 > 框架内置`{git.commit.time}-{git.total.commit.count}`的格式作为版本号
+
 > 即服务的版本号为最后一次提交日期+总提交次数，来保证版本号唯一性，例如，2019-10-21-567
