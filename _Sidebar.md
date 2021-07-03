@@ -22,6 +22,7 @@
 
 * 流量染色
     * [如何基于Git插件自动创建版本号](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%9F%BA%E4%BA%8EGit%E6%8F%92%E4%BB%B6%E8%87%AA%E5%8A%A8%E5%88%9B%E5%BB%BA%E7%89%88%E6%9C%AC%E5%8F%B7)
+    * [如何基于服务名前缀自动创建组名](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%9F%BA%E4%BA%8E%E6%9C%8D%E5%8A%A1%E5%90%8D%E5%89%8D%E7%BC%80%E8%87%AA%E5%8A%A8%E5%88%9B%E5%BB%BA%E7%BB%84%E5%90%8D)
 
 * 环境可用区隔离路由
     * [如何执行环境隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
