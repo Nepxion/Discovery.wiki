@@ -22,3 +22,40 @@
     </configuration>
 </plugin>
 ```
+
+## 配置项
+增加配置项
+```
+# 开启和关闭使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为false
+spring.application.git.generator.enabled=true
+# 使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为{git.commit.time}-{git.total.commit.count}
+spring.application.git.version.key={git.commit.id.abbrev}-{git.commit.time}
+# spring.application.git.version.key={git.build.version}-{git.commit.time}
+```
+
+下面是可供选择的Git字段，比较实际意义的字段为git.commit.id，git.commit.id.abbrev，git.build.version，git.total.commit.count
+```
+git.branch=master
+git.build.host=Nepxion
+git.build.time=2019-10-21-10\:07\:41
+git.build.user.email=1394997@qq.com
+git.build.user.name=Nepxion
+git.build.version=1.0.0
+git.closest.tag.commit.count=
+git.closest.tag.name=
+git.commit.id=04d7e45b11b975db37bdcdbc5a97c02e9d80e5fa
+git.commit.id.abbrev=04d7e45
+git.commit.id.describe=04d7e45-dirty
+git.commit.id.describe-short=04d7e45-dirty
+git.commit.message.full=\u4FEE\u6539\u914D\u7F6E
+git.commit.message.short=\u4FEE\u6539\u914D\u7F6E
+git.commit.time=2019-10-21T09\:09\:25+0800
+git.commit.user.email=1394997@qq.com
+git.commit.user.name=Nepxion
+git.dirty=true
+git.local.branch.ahead=0
+git.local.branch.behind=0
+git.remote.origin.url=https\://github.com/Nepxion/DiscoveryGuide.git
+git.tags=
+git.total.commit.count=765
+```
