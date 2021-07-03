@@ -59,3 +59,6 @@ git.remote.origin.url=https\://github.com/Nepxion/DiscoveryGuide.git
 git.tags=
 git.total.commit.count=765
 ```
+
+最佳实践
+> 框架内置{git.commit.time}-{git.total.commit.count}的格式作为版本号
