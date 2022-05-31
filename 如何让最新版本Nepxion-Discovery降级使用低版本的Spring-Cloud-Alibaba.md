@@ -1,3 +1,0 @@
-由于Spring Cloud Alibaba从2.2.7.RELEASE升级成Nacos 2.x.x，导致Nacos Server为1.x.x的用户无法使用2.2.7.RELEASE，同时2.2.7.RELEASE相比2.2.6.RELEASE在某个内核构造类上有变更，导致Nepxion Discovery无法同时兼容2.2.7.RELEASE和2.2.6.RELEASE两个版本
-
-整个升级线路上，Nepxion Discovery 6.12.x（含）以下版本支持Spring Cloud Alibaba 2.2.6.RELEASE（含）以下版本，Nepxion Discovery 6.13.x（含）以上版本支持Spring Cloud Alibaba 2.2.7.RELEASE（含）以上版本
