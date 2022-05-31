@@ -18,14 +18,13 @@
 ## 变更Nacos装饰类构造方法
 - 打开NacosServiceRegistryDecorator.java，把
 ```java
-    public NacosServiceRegistryDecorator(NacosServiceManager nacosServiceManager, NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
-        super(nacosServiceManager, nacosDiscoveryProperties);
+public NacosServiceRegistryDecorator(NacosServiceManager nacosServiceManager, NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
+    super(nacosServiceManager, nacosDiscoveryProperties);
 ```
 变更为
 ```java
-
-    public NacosServiceRegistryDecorator(NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
-        super(nacosDiscoveryProperties);
+public NacosServiceRegistryDecorator(NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
+    super(nacosDiscoveryProperties);
 ```
 
 - 打开NacosApplicationContextInitializer.java，把
@@ -41,3 +40,6 @@ NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(N
 
 return new NacosServiceRegistryDecorator(nacosServiceManager, nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
 ```
+
+## 编译Nepxion Discovery
+在根目录执行Maven命令，执行编译，并上传到公司的Maven仓库
