@@ -2,17 +2,42 @@
 
 那么，如果用户想使用Nepxion Discovery最新版本的功能，但又希望基于低版本的Spring Cloud Alibaba和Nacos，该如何降级？
 
+## 下载最新代码
+从GitHub或者Gitee下载最新源码
+
 ## 降级Spring Cloud Alibaba版本
-打开源码根目录下的pom.xml，把
+打开根目录下的pom.xml，把
 ```
 <spring.cloud.alibaba.version>2.2.7.RELEASE</spring.cloud.alibaba.version>
 ```
-修改为
+变更为
 ```
 <spring.cloud.alibaba.version>2.2.6.RELEASE</spring.cloud.alibaba.version>
 ```
 
-## 修改Nacos装饰类构造方法
+## 变更Nacos装饰类构造方法
+- 打开NacosServiceRegistryDecorator.java，把
+```java
+    public NacosServiceRegistryDecorator(NacosServiceManager nacosServiceManager, NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
+        super(nacosServiceManager, nacosDiscoveryProperties);
+```
+变更为
 ```java
 
+    public NacosServiceRegistryDecorator(NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
+        super(nacosDiscoveryProperties);
+```
+
+- 打开NacosApplicationContextInitializer.java，把
+```java
+NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(NacosDiscoveryProperties.class);
+
+return new NacosServiceRegistryDecorator(nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
+```
+变更为
+```java
+NacosServiceManager nacosServiceManager = applicationContext.getBean(NacosServiceManager.class);
+NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(NacosDiscoveryProperties.class);
+
+return new NacosServiceRegistryDecorator(nacosServiceManager, nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
 ```
