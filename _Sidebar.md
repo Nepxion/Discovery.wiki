@@ -27,6 +27,8 @@
     * [如何执行环境隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
     * [如何执行区域调试路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E8%B0%83%E8%AF%95%E8%B7%AF%E7%94%B1)
     * [如何执行可用区亲和性隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E4%BA%B2%E5%92%8C%E6%80%A7%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
+    * [如何执行基于组负载均衡隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E9%9A%94%E7%A6%BB)
+    * [如何执行基于组Header传值策略隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84Header%E4%BC%A0%E5%80%BC%E7%AD%96%E7%95%A5%E9%9A%94%E7%A6%BB)
 
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E9%99%90%E6%B5%81%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7%E6%9D%83%E9%99%90%E7%9A%84%E8%AE%A2%E9%98%85)
