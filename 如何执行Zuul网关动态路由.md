@@ -1,5 +1,5 @@
 # Zuul网关动态路由
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/tip.png) 提醒：Zuul网关在自动路由模式下，动态路由可以工作
+提醒：Zuul网关在自动路由模式下，动态路由可以工作
 
 ## Zuul网关动态路由配置
 ① 精简配置
