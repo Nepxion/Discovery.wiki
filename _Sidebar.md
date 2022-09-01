@@ -42,6 +42,7 @@
 * 故障转移
     * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
+    * [如何执行环境故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
 
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E9%99%90%E6%B5%81%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7%E6%9D%83%E9%99%90%E7%9A%84%E8%AE%A2%E9%98%85)
