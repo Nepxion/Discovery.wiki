@@ -12,7 +12,7 @@ IP地址和端口转移，即无法找到相应IP地址和端口的服务实例�
 <rule>
     <strategy-failover>
         <!-- IP地址和端口故障转移，无法找到相应IP地址和端口的服务实例，路由到指定IP地址和端口的实例 -->
-        <address-failover>*1</address-failover>   
+        <address-failover>3*2</address-failover>   
     </strategy-failover>
 </rule>
 ```
