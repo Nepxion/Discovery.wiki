@@ -41,7 +41,7 @@
     * [如何执行基于组Header传值策略隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84Header%E4%BC%A0%E5%80%BC%E7%AD%96%E7%95%A5%E9%9A%94%E7%A6%BB)
 
 * 动态故障转移
-    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行区域故障转移]()
     * [如何执行环境故障转移]()
     * [如何执行可用区故障转移]()
