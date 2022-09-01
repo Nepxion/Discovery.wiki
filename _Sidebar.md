@@ -39,6 +39,15 @@
     * [如何执行基于组负载均衡隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E9%9A%94%E7%A6%BB)
     * [如何执行基于组Header传值策略隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84Header%E4%BC%A0%E5%80%BC%E7%AD%96%E7%95%A5%E9%9A%94%E7%A6%BB)
 
+* 动态故障转移
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+    * [如何执行版本故障转移]()
+
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E9%99%90%E6%B5%81%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7%E6%9D%83%E9%99%90%E7%9A%84%E8%AE%A2%E9%98%85)
     * [如何实现基于Sentinel LimitApp扩展的防护](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8ESentinel-LimitApp%E6%89%A9%E5%B1%95%E7%9A%84%E9%98%B2%E6%8A%A4)
