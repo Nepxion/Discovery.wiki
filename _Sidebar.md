@@ -34,6 +34,7 @@
     * [如何执行版本偏好路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E5%81%8F%E5%A5%BD%E8%B7%AF%E7%94%B1)
     * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行区域调试路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E8%B0%83%E8%AF%95%E8%B7%AF%E7%94%B1)
+    * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行环境隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
     * [如何执行可用区亲和性隔离和路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E4%BA%B2%E5%92%8C%E6%80%A7%E9%9A%94%E7%A6%BB%E5%92%8C%E8%B7%AF%E7%94%B1)
     * [如何执行IP地址和端口路由]()
