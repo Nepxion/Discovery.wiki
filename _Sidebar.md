@@ -36,8 +36,7 @@
     * [如何执行环境隔离路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E9%9A%94%E7%A6%BB%E8%B7%AF%E7%94%B1)
     * [如何执行可用区亲和性隔离路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E4%BA%B2%E5%92%8C%E6%80%A7%E9%9A%94%E7%A6%BB%E8%B7%AF%E7%94%B1)
     * [如何执行IP地址和端口隔离路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8CIP%E5%9C%B0%E5%9D%80%E5%92%8C%E7%AB%AF%E5%8F%A3%E9%9A%94%E7%A6%BB%E8%B7%AF%E7%94%B1)
-    * [如何执行基于组负载均衡隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E9%9A%94%E7%A6%BB)
-    * [如何执行基于组Header传值策略隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%BB%84Header%E4%BC%A0%E5%80%BC%E7%AD%96%E7%95%A5%E9%9A%94%E7%A6%BB)
+    * [如何执行组隔离路由](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E7%BB%84%E9%9A%94%E7%A6%BB%E8%B7%AF%E7%94%B1)
 
 * 故障转移
     * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
