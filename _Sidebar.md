@@ -42,7 +42,7 @@
     * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行环境故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
-    * [如何执行可用区故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
+    * [如何执行可用区故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
     * [如何执行IP地址和端口故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8CIP%E5%9C%B0%E5%9D%80%E5%92%8C%E7%AB%AF%E5%8F%A3%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
 
 * 限流熔断降级权限
