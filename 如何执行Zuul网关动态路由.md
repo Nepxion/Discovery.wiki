@@ -1,7 +1,6 @@
-# Zuul网关动态路由
 提醒：Zuul网关在自动路由模式下，动态路由可以工作
 
-## Zuul网关动态路由配置
+# Zuul网关动态路由配置
 ① 精简配置
 
 ```
@@ -72,7 +71,7 @@
 ]
 ```
 
-## Zuul网关Rest-Endpoint
+# Zuul网关Rest-Endpoint
 ① Zuul网关的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
@@ -94,7 +93,7 @@
 | 更新全部网关路由 | `http://`[控制台IP:PORT]/route/zuul/update-all/{serviceId} | 多个动态路由配置 | GET |
 | 查看全部网关路由| `http://`[控制台IP:PORT]/route/zuul/view-all/{serviceId} | 无 | GET |
 
-## Zuul网关订阅配置中心
+# Zuul网关订阅配置中心
 网关订阅配置中心的使用方式，如下
 
 - Key为
