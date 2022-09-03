@@ -2,10 +2,10 @@
 
 那么，如果用户想使用Nepxion Discovery最新版本的功能，但又希望基于低版本的Spring Cloud Alibaba和Nacos，该如何降级？
 
-## 下载最新代码
+# 下载最新代码
 从GitHub或者Gitee下载最新源码
 
-## 降级Spring Cloud Alibaba版本
+# 降级Spring Cloud Alibaba版本
 打开根目录下的pom.xml，把
 ```
 <spring.cloud.alibaba.version>2.2.7.RELEASE</spring.cloud.alibaba.version>
@@ -15,7 +15,7 @@
 <spring.cloud.alibaba.version>2.2.6.RELEASE</spring.cloud.alibaba.version>
 ```
 
-## 变更Nacos装饰类构造方法
+# 变更Nacos装饰类构造方法
 - 打开NacosServiceRegistryDecorator.java，把
 ```java
 public NacosServiceRegistryDecorator(NacosServiceManager nacosServiceManager, NacosDiscoveryProperties nacosDiscoveryProperties, NacosServiceRegistry serviceRegistry, ConfigurableApplicationContext applicationContext) {
@@ -41,7 +41,7 @@ NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(N
 return new NacosServiceRegistryDecorator(nacosServiceManager, nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
 ```
 
-## 编译Nepxion Discovery
+# 编译Nepxion Discovery
 在根目录执行Maven命令，执行编译，并上传到公司的Maven仓库
 
 <br><br><br>
