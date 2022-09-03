@@ -1,4 +1,4 @@
-# Swagger配置
+# 策略配置
 ```
 # 路由策略过滤器的执行顺序（Order）。缺失则默认为9000
 spring.application.strategy.gateway.route.filter.order=9000
