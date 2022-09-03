@@ -1,3 +1,29 @@
+# 策略配置
+```
+# 路由策略过滤器的执行顺序（Order）。缺失则默认为0
+spring.application.strategy.zuul.route.filter.order=0
+
+# 当外界传值Header的时候，网关也设置并传递同名的Header，需要决定哪个Header传递到后边的服务去。如果下面开关为true，以网关设置为优先，否则以外界传值为优先。缺失则默认为true
+spring.application.strategy.zuul.header.priority=false
+
+# 当以网关设置为优先的时候，网关未配置Header，而外界配置了Header，仍旧忽略外界的Header。缺失则默认为true
+spring.application.strategy.zuul.original.header.ignored=true
+
+# 开启和关闭网关订阅配置中心的动态路由策略。缺失则默认为false
+spring.application.strategy.zuul.dynamic.route.enabled=true
+
+# 启动和关闭网关上核心策略Header传递，缺失则默认为true。当全局订阅启动时，可以关闭核心策略Header传递，这样可以节省传递数据的大小，一定程度上可以提升性能。核心策略Header，包含如下
+# 1. n-d-version
+# 2. n-d-region
+# 3. n-d-address
+# 4. n-d-version-weight
+# 5. n-d-region-weight
+# 6. n-d-id-blacklist
+# 7. n-d-address-blacklist
+# 8. n-d-env (不属于蓝绿灰度范畴的Header，只要外部传入就会全程传递)
+spring.application.strategy.zuul.core.header.transmission.enabled=true
+```
+
 # Swagger配置
 ```
 # 启动和关闭Swagger。缺失则默认为true
