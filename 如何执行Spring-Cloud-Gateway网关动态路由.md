@@ -1,9 +1,8 @@
-# Spring-Cloud-Gateway网关动态路由
 提醒：Spring Cloud Gateway网关在自动路由模式下，动态路由不能工作
 
 支持Spring Cloud Gateway网关官方断言器和过滤器，也支持用户自定义断言器和过滤器
 
-## Spring-Cloud-Gateway网关动态路由配置
+# Spring-Cloud-Gateway网关动态路由配置
 ① 精简配置
 
 ```
@@ -40,7 +39,7 @@
 ]
 ```
 
-## Spring-Cloud-Gateway网关自定义动态路由配置
+# Spring-Cloud-Gateway网关自定义动态路由配置
 ① 自定义方式描述网关内置断言器和过滤器
 
 提醒：自定义方式描述网关内置断言器和过滤器的Key必须遵循如下规则
@@ -174,7 +173,7 @@ Query={"param":"f","regexp":"6"}
 Authentication={"secretKey":"abc", "whiteList.0":"* swagger-ui.html", "whiteList.1":"* /swagger-resources/**", "whiteList.2":"* /doc.html", "userMap.name":"jason", "userMap.age":"20", "authInfoCarryStrategy":"AuthWriteToHeader"}
 ```
 
-## Spring-Cloud-Gateway网关Rest-Endpoint
+# Spring-Cloud-Gateway网关Rest-Endpoint
 ① Spring Cloud Gateway网关的Rest Endpoint接口
 
 | 操作 | 路径 | 参数 | 方式 |
@@ -196,7 +195,7 @@ Authentication={"secretKey":"abc", "whiteList.0":"* swagger-ui.html", "whiteList
 | 更新全部网关路由 | `http://`[控制台IP:PORT]/route/update-all/spring-cloud-gateway/{serviceId} | 多个动态路由配置 | GET |
 | 查看全部网关路由| `http://`[控制台IP:PORT]/route/view-all/spring-cloud-gateway/{serviceId} | 无 | GET |
 
-## Spring-Cloud-Gateway网关订阅配置中心
+# Spring-Cloud-Gateway网关订阅配置中心
 网关订阅配置中心的使用方式，如下
 
 - Key为
