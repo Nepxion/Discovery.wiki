@@ -1,9 +1,8 @@
-# 基于Git插件自动创建版本号
 通过集成插件git-commit-id-plugin，通过产生git信息文件的方式，获取git.commit.id（最后一次代码的提交ID）或者git.build.version（对应到Maven工程的版本）来自动创建版本号，这样就可以避免使用者手工维护版本号
 
 提醒：当两者都启用的时候，手工配置的版本号优先级要高于Git插件方式的版本号
 
-## 增加Git编译插件
+# 增加Git编译插件
 ```xml
 <plugin>
     <groupId>pl.project13.maven</groupId>
@@ -25,7 +24,7 @@
 </plugin>
 ```
 
-## 配置项
+# 配置项
 增加配置项
 ```
 # 开启和关闭使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为false
