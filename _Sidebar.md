@@ -56,11 +56,11 @@
 ## 配置篇
 
 * [如何操作配置中心](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83)
-* [如何理解开关和功能配置]()
-    * [公共开关和功能配置]()
-    * [业务服务端开关和功能配置]()
-    * [Spring Cloud Gateway网关开关和功能配置]()
-    * [Zuul网关开关和功能配置]()
+* [如何理解框架配置]()
+    * [公共配置]()
+    * [业务服务端配置]()
+    * [Spring Cloud Gateway网关配置]()
+    * [Zuul网关配置]()
 * [如何理解规则策略里内容格式配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%87%8C%E5%86%85%E5%AE%B9%E6%A0%BC%E5%BC%8F%E9%85%8D%E7%BD%AE)
 * [如何操作网关和服务的蓝绿灰度发布规则策略配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E7%BD%91%E5%85%B3%E5%92%8C%E6%9C%8D%E5%8A%A1%E7%9A%84%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%85%8D%E7%BD%AE)
 * [如何操作网关动态路由规则策略配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E7%BD%91%E5%85%B3%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%85%8D%E7%BD%AE)
