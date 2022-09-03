@@ -1,1 +1,0 @@
-[Spring Cloud Gateway网关配置](https://github.com/Nepxion/Discovery/wiki/%E4%B8%9A%E5%8A%A1%E6%9C%8D%E5%8A%A1%E7%AB%AF%E9%85%8D%E7%BD%AE)
