@@ -1,3 +1,5 @@
+![](http://nepxion.gitee.io/discovery/docs/discovery-doc/RouteAddress.jpg)
+
 # 策略
 基于服务实例的IP地址或者端口参数和全链路传递的环境Header值进行对比实现隔离，当从网关传递来的环境Header（n-d-address）值和提供端实例的IP地址或者端口值相等才能调用
 
