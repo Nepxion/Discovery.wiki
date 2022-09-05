@@ -11,7 +11,7 @@ spring.cloud.nacos.config.namespace=application
 
 nacos.namespace=nepxion
 ```
-表示，业务配置在application的Namespace下，规则策略配置在nepxion的Namespace下
+表示，同一样192.168.0.1:8848的Nacos服务器，业务配置在application的Namespace下，规则策略配置在nepxion的Namespace下
 
 # 不同的Nacos服务器配置方式
 ```
