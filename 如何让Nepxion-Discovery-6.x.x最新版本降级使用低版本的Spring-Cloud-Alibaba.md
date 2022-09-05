@@ -29,16 +29,16 @@ public NacosServiceRegistryDecorator(NacosDiscoveryProperties nacosDiscoveryProp
 
 - 打开NacosApplicationContextInitializer.java，把
 ```java
-NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(NacosDiscoveryProperties.class);
-
-return new NacosServiceRegistryDecorator(nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
-```
-变更为
-```java
 NacosServiceManager nacosServiceManager = applicationContext.getBean(NacosServiceManager.class);
 NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(NacosDiscoveryProperties.class);
 
 return new NacosServiceRegistryDecorator(nacosServiceManager, nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
+```
+变更为
+```java
+NacosDiscoveryProperties nacosDiscoveryProperties = applicationContext.getBean(NacosDiscoveryProperties.class);
+
+return new NacosServiceRegistryDecorator(nacosDiscoveryProperties, nacosServiceRegistry, applicationContext);
 ```
 
 # 编译Nepxion Discovery
