@@ -5,7 +5,7 @@
 
 ## 概念篇
 
-* [如何理解经典六大维度实施流量管控的区别](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E7%BB%8F%E5%85%B8%E5%85%AD%E5%A4%A7%E7%BB%B4%E5%BA%A6%E5%AE%9E%E6%96%BD%E6%B5%81%E9%87%8F%E7%AE%A1%E6%8E%A7%E7%9A%84%E5%8C%BA%E5%88%AB)
+* [如何理解经典七大维度实施流量管控的区别](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E7%BB%8F%E5%85%B8%E4%B8%83%E5%A4%A7%E7%BB%B4%E5%BA%A6%E5%AE%9E%E6%96%BD%E6%B5%81%E9%87%8F%E7%AE%A1%E6%8E%A7%E7%9A%84%E5%8C%BA%E5%88%AB)
 
 ## 运维篇
 
