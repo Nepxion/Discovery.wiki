@@ -1,5 +1,24 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) DiscoveryAgent不仅适用于Discovery框架，也适用于一切具有类似使用场景的基础框架（例如：Dubbo）和业务系统
 
+Discovery框架存在着如下全链路传递上下文的场景，包括
+- 策略路由Header全链路从网关传递到服务
+- 调用链埋点全链路从网关传递到服务
+- 业务自定义的上下文的传递
+
+上述上下文会在如下异步场景中丢失，包括
+- WebFlux Reactor响应式异步
+- Spring异步，@Async注解异步
+- Hystrix线程池隔离模式异步
+- 线程，线程池异步
+- SLF4J日志异步
+
+通过DiscoveryAgent，解决上述痛点。Discovery框架利用DiscoveryAgent字节码增强技术，完美解决各种调用场景下的异步，包括
+- Spring Cloud Gateway过滤器中的上下文传递
+- Zuul过滤器中的上下文传递
+- Feign拦截器中的上下文转发
+- RestTemplate拦截器中的上下文转发
+- WebClient拦截器中的上下文转发
+
 # 异步场景
 由于Nepxion Discovery使用ThreadLocal来透传上下文，在策略路由Header和调用链埋点在异步场景下传递会丢失，那么可以通过DiscoveryAgent解决该问题
 
