@@ -119,7 +119,7 @@ String addBlacklist(String serviceId, String host, int port);
 ```java
 boolean deleteBlacklist(String serviceId, String serviceUUId);
 ```
-
+需要注意，UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，不会重复，但追加过多的UUId，虽然不会影响功能，但UUId堆积过多，使规则文本变得臃肿，可能会影响配置订阅的响应效率
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
