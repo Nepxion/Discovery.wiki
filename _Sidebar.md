@@ -9,7 +9,7 @@
 
 ## 运维篇
 
-* [如何整合运维平台实施蓝绿灰度发布最佳企业级实践](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%95%B4%E5%90%88%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AE%9E%E6%96%BD%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E6%9C%80%E4%BD%B3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%AE%9E%E8%B7%B5)
+* [如何对接运维平台实施蓝绿灰度发布最佳企业级实践](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AF%B9%E6%8E%A5%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AE%9E%E6%96%BD%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E6%9C%80%E4%BD%B3%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%AE%9E%E8%B7%B5)
 
 ## 功能篇
 
