@@ -114,12 +114,29 @@ spring.application.strategy.version.failover.stable.enabled=true
 
 - 运维平台下线某个服务实例之前，调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，把需要下线的服务实例根据IP地址和端口添加进黑名单，返回全局唯一的该服务实例的UUId，即可实现实时无损下线
 ```java
-String addBlacklist(String serviceId, String host, int port);
+/**
+  * 局部网关订阅方式，根据服务实例IP地址和端口，添加下线的服务实例UUId到黑名单
+  * @param group 订阅的组名
+  * @param gatewayId 订阅的网关名
+  * @param serviceId 待下线实例的服务名
+  * @param host 待下线实例的IP地址
+  * @param port 待下线实例的端口
+  * @return 待下线实例的UUId
+*/
+String addBlacklist(String group, String gatewayId, String serviceId, String host, int port);
 ```
 - 运维平台每添加一个黑名单后，把返回的服务实例的UUId存储下来（推荐用高可用方案来存储）
 - 运维平台下线某个服务实例一段时间之后（大于负载均衡`3`个时钟周期，推荐`5`分钟），调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，把过期的服务实例根据UUId从黑名单里删除掉
 ```java
-boolean deleteBlacklist(String serviceId, String serviceUUId);
+/**
+  * 局部网关订阅方式，根据服务实例UUId，从黑名单删除过期的服务实例
+  * @param group 订阅的组名
+  * @param gatewayId 订阅的网关名
+  * @param serviceId 待下线实例的服务名
+  * @param serviceUUId 已下线实例的UUId
+  * @return 操作成功或者失败
+*/
+boolean deleteBlacklist(String group, String gatewayId, String serviceId, String serviceUUId);
 ```
 需要注意，UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，不会重复，但追加过多的UUId，虽然不会影响功能，但UUId堆积过多，使规则文本变得臃肿，可能会影响配置订阅的响应效率
 
