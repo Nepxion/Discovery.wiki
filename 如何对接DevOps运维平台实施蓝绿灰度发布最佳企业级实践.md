@@ -132,7 +132,7 @@ String addBlacklist(String group, String gatewayId, String serviceId, String hos
   * 局部网关订阅方式，根据服务实例UUId，从黑名单删除过期的服务实例
   * @param group 订阅的组名
   * @param gatewayId 订阅的网关名
-  * @param serviceId 待下线实例的服务名
+  * @param serviceId 已下线实例的服务名
   * @param serviceUUId 已下线实例的UUId
   * @return 操作成功或者失败
 */
