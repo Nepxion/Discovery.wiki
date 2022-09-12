@@ -89,7 +89,6 @@ API网关 -> 服务A -> 服务B
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
 # 步骤详解
-> 强烈建议运维平台维护一套`组名 -> 服务名 -> 版本号 -> IP地址和端口`关联的数据仓库，以备关联查询，实现更好的自动化驱动能力
 
 ## 流量染色
 运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=abc`和`-Dmetadata.version=xyz`，表示给服务实例进行组维度和版本维度的流量染色，即
@@ -146,6 +145,27 @@ String addBlacklist(String group, String gatewayId, String serviceId, String hos
 boolean deleteBlacklist(String group, String gatewayId, String serviceId, String serviceUUId);
 ```
 需要注意，UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，不会重复，但追加过多的UUId，虽然不会影响功能，但UUId堆积过多，使规则文本变得臃肿，可能会影响配置订阅的响应效率
+
+## 对接Open API
+① 配置操作Config Endpoint
+| 操作 | 路径 | 参数 | 方式 |
+| --- | --- | --- | --- |
+| 更新规则配置 | `http://`[控制台IP:PORT]/remote/update/{group}/{serviceId}/xml | 规则配置内容 | POST |
+| 清除规则配置 | `http://`[控制台IP:PORT]/remote/clear/{group}/{serviceId} | 无 | POST |
+| 查看规则配置 | `http://`[控制台IP:PORT]/remote/view/{group}/{serviceId} | 无 | GET |
+| 解析规则配置内容成对象 | `http://`[控制台IP:PORT]/parse | XML内容 | POST |
+| 反解析规则配置对象成内容| `http://`[控制台IP:PORT]/deparse | RuleEntity | POST |
+
+② 服务操作Service Endpoint
+| 操作 | 路径 | 参数 | 方式 |
+| --- | --- | --- | --- |
+| 获取服务组名列表 | `http://`[控制台IP:PORT]/groups | 无 | GET |
+| 根据服务名获取组名 | `http://`[控制台IP:PORT]/group/{serviceId} | 无 | GET |
+| 获取服务名列表 | `http://`[控制台IP:PORT]/services | 无 | GET |
+| 根据类型（网关/服务）获取服务名列表 | `http://`[控制台IP:PORT]/service-list | service或者gateway | POST |
+| 获取网关名列表 | `http://`[控制台IP:PORT]/gateways | 无 | GET |
+| 根据服务名获取实例列表 | `http://`[控制台IP:PORT]/instance-list/{serviceId}| 无 | GET |
+| 根据组名列表获取服务名->实例列表结构的Map | `http://`[控制台IP:PORT]/instance-map | 组名列表 | POST |
 
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
