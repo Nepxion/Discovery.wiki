@@ -89,7 +89,7 @@ API网关 -> 服务A -> 服务B
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
 # 步骤详解
-> 强烈建议运维平台维护一套“组名 -> 服务名 -> 版本号”关联的数据仓库，以备关联查询，实现更好的自动化驱动能力
+> 强烈建议运维平台维护一套`组名 -> 服务名 -> 版本号 -> IP地址和端口`关联的数据仓库，以备关联查询，实现更好的自动化驱动能力
 
 ## 流量染色
 运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=abc`和`-Dmetadata.version=xyz`，表示给服务实例进行组维度和版本维度的流量染色，即
