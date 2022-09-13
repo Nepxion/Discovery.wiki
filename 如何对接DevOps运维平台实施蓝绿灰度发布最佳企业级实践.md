@@ -16,9 +16,8 @@ API网关 -> 服务A -> 服务B
 
 ## 启动蓝绿灰度兜底策略
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布兜底规则策略，避免流量进入新服务
-
-Nacos配置中心Group为`nepxion`或者`default`，Data Id为`API网关的服务名`
-Apollo配置中心Key为`API网关的服务名`-`nepxion`或者`API网关的服务名`-`default`
+- Nacos配置中心Group为`nepxion`或者`default`，Data Id为`API网关的服务名`
+- Apollo配置中心Key为`API网关的服务名`-`nepxion`或者`API网关的服务名`-`default`
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <rule>
