@@ -33,7 +33,7 @@ API网关 -> 服务A -> 服务B
 
 以Nacos和Apollo配置中心为例，举例配置方式。下同
 - Nacos配置中心Group为`nepxion`或者`default`，Data Id为`API网关的服务名`
-- Apollo配置中心Key为`API网关的服务名`-`nepxion`或者`API网关的服务名`-`default`
+- Apollo配置中心Key为`API网关的服务名-nepxion`或者`API网关的服务名-default`
 
 ## 上线新服务
 2021年7月1日，运维平台上线新的服务A和服务B各1个实例，进行如下染色，两个新服务实例都启动成功
