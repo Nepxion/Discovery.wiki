@@ -138,14 +138,14 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 - 蓝绿规则策略
 ```
 {
-  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
+  "service": ["a", "b"],
   "gray": [
     {
-      "expression": "#H['a'] == '3'",
+      "expression": "#H['xyz'] == '3'",
       "weight": [90, 10]
     },
     {
-      "expression": "#H['a'] == '4'",
+      "expression": "#H['xyz'] == '4'",
       "weight": [70, 30]
     },
     {
@@ -157,34 +157,34 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 - 混合蓝绿灰度+内置Header规则策略
 ```
 {
-  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
+  "service": ["a", "b"],
   "blueGreen": [
     {
-      "expression": "#H['a'] == '1'",
+      "expression": "#H['xyz'] == '1'",
       // 绿（旧版本）路由链路
       "route": "green"
     }, 
     {
-      "expression": "#H['a'] == '2'",
+      "expression": "#H['xyz'] == '2'",
       // 蓝（新版本）路由链路
       "route": "blue"
     }
   ],
   "gray": [
     {
-      "expression": "#H['a'] == '3'",
+      "expression": "#H['xyz'] == '3'",
       // 稳定（旧版本）路由链路权重，灰度（新版本）路由链路权重
       "weight": [10, 90]
     },
     {
-      "expression": "#H['a'] == '4'",
+      "expression": "#H['xyz'] == '4'",
       "weight": [40, 60]
     },
     {
       "weight": [0, 100]
     }
   ],
-  "header": {"a": "1", "b": "2"}
+  "header": {"xyz": "1"}
 }
 ```
 
