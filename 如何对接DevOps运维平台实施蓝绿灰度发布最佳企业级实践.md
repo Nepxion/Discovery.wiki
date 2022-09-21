@@ -75,8 +75,10 @@ API网关 -> 服务A -> 服务B
 java -jar -Dmetadata.group=abc -Dmetadata.version=xyz xxx.jar
 ```
 如果使用者希望运维侧去决定版本号，那么推荐一种可行性方案，版本号用日期戳-序号的格式
-- 日期戳表示当天的日期
-- 序号表示当天的发布次数，一般定义为四位，即从0001-9999。序号由运维平台来维护，当天每发布一个版本，序号自加1
+
+① 日期戳表示当天的日期
+
+② 序号表示当天的发布次数，一般定义为四位，即从0001-9999。序号由运维平台来维护，当天每发布一个版本，序号自加1
 
 这种表示方式具有很强的可读性意义，例如，`20210601-0003`，表示某一组服务实例蓝绿灰度的版本为2021年6月1日发布的第三个版本
 
@@ -95,10 +97,10 @@ spring.application.strategy.version.failover.stable.enabled=true
 运维平台对接`Nepxion Discovery Console`平台，通过链路在后台智能编排的方式，在网关上实施蓝绿灰度发布
 
 链路智能编排的功能，需要有两个前提
-① 线上所有的服务，每个服务最多只能有两个版本
-② 线上所有的服务，每个服务实例版本号支持排序，时间戳方式或者数字递增方式都可以
+- 线上所有的服务，每个服务最多只能有两个版本
+- 线上所有的服务，每个服务实例版本号支持排序，时间戳方式或者数字递增方式都可以
 
-- 创建兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
+① 创建兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 ```java
 /**
   * 局部网关订阅方式，创建兜底、蓝绿、灰度规则策略
@@ -111,13 +113,13 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 ```
 `ConditionStrategy`的Json数据结构
 
-① 兜底规则策略
+- 兜底规则策略
 ```
 {
   "service": ["a", "b"]
 }
 ```
-② 蓝绿规则策略
+- 蓝绿规则策略
 ```
 {
   "service": ["a", "b"],
@@ -133,7 +135,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
   ]
 }
 ```
-③ 蓝绿规则策略
+- 蓝绿规则策略
 ```
 {
   "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
@@ -152,7 +154,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
   ]
 }
 ```
-④ 混合蓝绿灰度+内置Header规则策略
+- 混合蓝绿灰度+内置Header规则策略
 ```
 {
   "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
@@ -186,7 +188,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 }
 ```
 
-- 验证兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
+② 验证兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 
 如果用户对输入的Json准确性无法判断，可以通过调用该API观察最终XML结果
 ```java
@@ -198,7 +200,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 String parseVersionRelease(ConditionStrategy conditionStrategy);
 ```
 
-- 清除兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
+③ 清除兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 ```java
 /**
   * 局部网关订阅方式，清除兜底、蓝绿、灰度规则策略
