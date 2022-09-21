@@ -88,10 +88,11 @@ spring.application.strategy.version.failover.stable.enabled=true
 ## 蓝绿灰度发布
 运维平台对接`Nepxion Discovery Console`平台，通过链路在后台智能编排的方式，在网关上实施蓝绿灰度发布
 
-> 如下操作的前提是，线上所有的服务实例版本号支持排序，时间戳方式或者数字递增方式都可以；线上所有的服务不限实例数，但最多只能有两个版本
+链路智能编排的功能，需要有两个前提
+① 线上所有的服务，每个服务最多只能有两个版本
+② 线上所有的服务，每个服务实例版本号支持排序，时间戳方式或者数字递增方式都可以
 
 - 创建兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
-
 ```java
 /**
   * 局部网关订阅方式，创建兜底、蓝绿、灰度规则策略
@@ -102,7 +103,6 @@ spring.application.strategy.version.failover.stable.enabled=true
 */
 String createVersionRelease(String group, String gatewayId, ConditionStrategy conditionStrategy);
 ```
-
 `ConditionStrategy`的Json数据结构
 
 ① 兜底规则策略
@@ -111,7 +111,6 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
   "service": ["a", "b"]
 }
 ```
-
 ② 蓝绿规则策略
 ```
 {
@@ -128,7 +127,6 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
   ]
 }
 ```
-
 ③ 蓝绿规则策略
 ```
 {
@@ -148,28 +146,26 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
   ]
 }
 ```
-
 ④ 混合蓝绿灰度+内置Header规则策略
-
 ```
 {
   "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
   "blueGreen": [
     {
       "expression": "#H['a'] == '1'",
-      /* 绿（旧版本）路由链路 */
+      // 绿（旧版本）路由链路
       "route": "green"
     }, 
     {
       "expression": "#H['a'] == '2'",
-      /* 蓝（新版本）路由链路 */
+      // 蓝（新版本）路由链路
       "route": "blue"
     }
   ],
   "gray": [
     {
       "expression": "#H['a'] == '3'",
-      /* 稳定（旧版本）路由链路权重，灰度（新版本）路由链路权重 */
+      // 稳定（旧版本）路由链路权重，灰度（新版本）路由链路权重
       "weight": [10, 90]
     },
     {
@@ -187,7 +183,6 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 - 验证兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 
 如果用户对输入的Json准确性无法判断，可以通过调用该API观察最终XML结果
-
 ```java
 /**
   * 局部网关订阅方式，清除兜底、蓝绿、灰度规则策略
@@ -198,7 +193,6 @@ String parseVersionRelease(ConditionStrategy conditionStrategy);
 ```
 
 - 清除兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
-
 ```java
 /**
   * 局部网关订阅方式，清除兜底、蓝绿、灰度规则策略
@@ -213,7 +207,6 @@ String clearRelease(String group, String gatewayId);
 运维平台通对接`Nepxion Discovery Console`平台，在服务实例实施下线的时候，为达到无损下线的目的，通过`Nepxion Discovery Console`的相关API写入下线实例黑名单的XML，在下线一段后，再清除相关的黑名单
 
 - 运维平台下线某个服务实例之前，调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，把需要下线的服务实例根据IP地址和端口添加进黑名单，返回全局唯一的该服务实例的UUId，即可实现实时无损下线
-
 ```java
 /**
   * 局部网关订阅方式，根据服务实例IP地址和端口，添加下线的服务实例UUId到黑名单
@@ -226,7 +219,6 @@ String clearRelease(String group, String gatewayId);
 */
 String addBlacklist(String group, String gatewayId, String serviceId, String host, int port);
 ```
-
 也可以通过通配方式，把批量需要下线的服务实例根据日期或者时间通配符方式加入黑名单。例如：
 
 ① A服务有两个实例，实例1的UUId为`20220920-113301-033-4289-533-056`，实例2的UUId为`20220920-113259-190-5762-550-884`，代表它们同一天`2022年09月20日`上线
@@ -244,10 +236,8 @@ String addBlacklist(String group, String gatewayId, String serviceId, String hos
 */
 String addBlacklist(String group, String gatewayId, String serviceId, String serviceUUId);
 ```
-
 - 运维平台每添加一个黑名单后，把返回的服务实例的UUId存储下来（推荐用高可用方案来存储）
 - 运维平台下线某个服务实例一段时间之后（大于负载均衡`3`个时钟周期，推荐`5`分钟），调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，从黑名单清除所有过期的服务实例
-
 ```java
 /**
   * 局部网关订阅方式，从黑名单清除所有过期的服务实例
@@ -257,7 +247,6 @@ String addBlacklist(String group, String gatewayId, String serviceId, String ser
 */
 boolean clearBlacklist(String group, String gatewayId);
 ```
-
 需要注意，UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，不会重复，但追加过多的UUId，虽然不会影响功能，但UUId堆积过多，使规则文本变得臃肿，可能会影响配置订阅的响应效率
 
 ## 对接Open API
