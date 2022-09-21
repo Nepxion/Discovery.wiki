@@ -132,6 +132,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 ③ 蓝绿规则策略
 ```
 {
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
   "gray": [
     {
       "expression": "#H['a'] == '3'",
