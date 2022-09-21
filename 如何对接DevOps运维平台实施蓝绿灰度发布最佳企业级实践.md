@@ -70,7 +70,7 @@ API网关 -> 服务A -> 服务B
 # 步骤详解
 
 ## 流量染色
-运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=abc`和`-Dmetadata.version=xyz`，表示给服务实例进行组维度和版本维度的流量染色，即
+运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
 ```
 java -jar -Dmetadata.group=abc -Dmetadata.version=xyz xxx.jar
 ```
