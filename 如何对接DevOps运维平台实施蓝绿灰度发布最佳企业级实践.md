@@ -88,7 +88,7 @@ spring.application.strategy.version.failover.stable.enabled=true
 ## 蓝绿灰度发布
 运维平台对接`Nepxion Discovery Console`平台，通过链路在后台智能编排的方式，在网关上实施蓝绿灰度发布
 
-< 如下操作的前提是，线上所有的服务实例版本号支持排序，时间戳方式或者数字递增方式都可以；线上所有的服务不限实例数，但最多只能有两个版本
+> 如下操作的前提是，线上所有的服务实例版本号支持排序，时间戳方式或者数字递增方式都可以；线上所有的服务不限实例数，但最多只能有两个版本
 
 - 创建兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 
