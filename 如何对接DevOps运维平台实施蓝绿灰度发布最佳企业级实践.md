@@ -67,7 +67,7 @@ API网关 -> 服务A -> 服务B
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
-# 对接devops运维平台步骤详解
+# 对接Devops运维平台步骤详解
 
 ## 流量染色
 ① 运维平台创建版本号
