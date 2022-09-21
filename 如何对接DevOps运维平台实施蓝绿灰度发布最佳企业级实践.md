@@ -72,7 +72,7 @@ API网关 -> 服务A -> 服务B
 ## 流量染色
 运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
 ```
-java -jar -Dmetadata.group=abc -Dmetadata.version=xyz xxx.jar
+java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy xxx.jar
 ```
 如果使用者希望运维侧去决定版本号，那么推荐一种可行性方案，版本号用日期戳-序号的格式
 
