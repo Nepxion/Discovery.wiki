@@ -35,7 +35,7 @@ API网关 -> 服务A -> 服务B
 ## 启动蓝绿灰度发布
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布规则策略
 
-通过在调用API网关的URL上增加基于Header/Parameter/Cookie的业务参数`xyz`
+通过在调用API网关的URL上增加基于`Header/Parameter/Cookie`的业务参数`xyz`
 
 ① 蓝绿发布
 - `xyz`为`1`，切换到蓝路由（旧版本链路）
