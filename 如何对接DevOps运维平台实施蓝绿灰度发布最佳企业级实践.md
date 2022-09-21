@@ -146,7 +146,7 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 }
 ```
 
-④ 完整的Json数据结构
+④ 混合蓝绿灰度+内置Header规则策略
 
 ```
 {
