@@ -84,7 +84,7 @@ java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 
 ② Git插件创建版本号
 
-参考`如何基于Git插件自动创建版本号`，如果采用该方式，则不需要加启动参数`-Dmetadata.version=yyy`
+参考WIKI`如何基于Git插件自动创建版本号`，如果采用该方式，则不需要加启动参数`-Dmetadata.version=yyy`
 
 ## 故障转移
 为避免发生突发情况，需要做一定的故障转移措施
