@@ -1,6 +1,6 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) 本文档只适用于Discovery 6.16.3及以上版本的集成方式
 
-# 最佳实践
+# 对接DevOps运维平台最佳实践
 > 最佳实践采用举例说明，使用者需要依据实际情况来确认版本号、业务参数名和值等
 
 生产环境上，全链路调用路径，如下
@@ -67,7 +67,7 @@ API网关 -> 服务A -> 服务B
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
-# 步骤详解
+# 对接devops运维平台步骤详解
 
 ## 流量染色
 ① 运维平台创建版本号
