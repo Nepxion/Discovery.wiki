@@ -121,7 +121,7 @@ spring.application.strategy.version.failover.stable.enabled=true
   * @param group 订阅的组名
   * @param gatewayId 订阅的网关名
   * @param conditionStrategy 蓝绿灰度策略对象
-  * @return XML格式的规则策略
+  * @return Xml格式的规则策略
 */
 String createVersionRelease(String group, String gatewayId, ConditionStrategy conditionStrategy);
 ```
@@ -204,12 +204,12 @@ String createVersionRelease(String group, String gatewayId, ConditionStrategy co
 
 ② 验证兜底、蓝绿、灰度规则策略，统一调用`Nepxion Discovery Console`平台的StrategyEndpoint如下API
 
-如果用户对输入的Json准确性无法判断，可以通过调用该API观察最终XML结果
+如果用户对输入的Json准确性无法判断，可以通过调用该API观察最终Xml结果
 ```java
 /**
   * 局部网关订阅方式，清除兜底、蓝绿、灰度规则策略
   * @param conditionStrategy 蓝绿灰度策略对象
-  * @return XML格式的规则策略
+  * @return Xml格式的规则策略
 */
 String parseVersionRelease(ConditionStrategy conditionStrategy);
 ```
@@ -220,14 +220,14 @@ String parseVersionRelease(ConditionStrategy conditionStrategy);
   * 局部网关订阅方式，清除兜底、蓝绿、灰度规则策略
   * @param group 订阅的组名
   * @param gatewayId 订阅的网关名
-  * @return XML格式的规则策略
+  * @return Xml格式的规则策略
 */
 String clearRelease(String group, String gatewayId);
 ```
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 无损下线
 
-运维平台通对接`Nepxion Discovery Console`平台，在服务实例实施下线的时候，为达到无损下线的目的，通过`Nepxion Discovery Console`的相关API写入下线实例黑名单的XML，在下线一段后，再清除相关的黑名单
+运维平台通对接`Nepxion Discovery Console`平台，在服务实例实施下线的时候，为达到无损下线的目的，通过`Nepxion Discovery Console`的相关API写入下线实例黑名单的Xml，在下线一段后，再清除相关的黑名单
 
 ① 运维平台下线某个服务实例之前，调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，把需要下线的服务实例根据IP地址和端口添加进黑名单，返回全局唯一的该服务实例的UUId，即可实现实时无损下线
 ```java
@@ -281,7 +281,7 @@ boolean clearBlacklist(String group, String gatewayId);
 | 更新规则配置 | `http://`[控制台IP:PORT]/remote/update/{group}/{serviceId}/xml | 规则配置内容 | POST |
 | 清除规则配置 | `http://`[控制台IP:PORT]/remote/clear/{group}/{serviceId} | 无 | POST |
 | 查看规则配置 | `http://`[控制台IP:PORT]/remote/view/{group}/{serviceId} | 无 | GET |
-| 解析规则配置内容成对象 | `http://`[控制台IP:PORT]/parse | XML内容 | POST |
+| 解析规则配置内容成对象 | `http://`[控制台IP:PORT]/parse | Xml内容 | POST |
 | 反解析规则配置对象成内容| `http://`[控制台IP:PORT]/deparse | RuleEntity | POST |
 
 ② 服务操作Service Endpoint
