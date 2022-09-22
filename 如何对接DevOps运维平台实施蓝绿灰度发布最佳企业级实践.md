@@ -13,10 +13,12 @@ API网关 -> 服务A -> 服务B
 
 ② 它们的版本号通过`流量染色`步骤，都赋予为`20210601-0001`
 
-## 启动故障转移（可选）
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动故障转移（可选）
+
 在新版本服务上线之前，通过`故障转移`步骤实施，启动故障转移功能
 
-## 启动蓝绿灰度兜底策略
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动蓝绿灰度兜底策略
+
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布兜底规则策略，避免流量进入新服务实例
 
 以Nacos和Apollo配置中心为例，举例配置方式。下同
@@ -25,14 +27,16 @@ API网关 -> 服务A -> 服务B
 
 ② Apollo配置中心Key为`API网关的服务名-nepxion`或者`API网关的服务名-default`
 
-## 上线新服务
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 上线新服务
+
 2021年7月1日，运维平台上线新的服务A和服务B各1个实例，进行如下染色，两个新服务实例都启动成功
 
 ① 它们的组通过`流量染色`步骤，都赋予为`nepxion`（如果整个企业只有一个网关，可以不设置组，缺省为`default`）
 
 ② 它们的版本号通过`流量染色`步骤，都赋予为`20210701-0001`
 
-## 启动蓝绿灰度发布
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动蓝绿灰度发布
+
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布规则策略
 
 通过在调用API网关的URL上增加基于`Header/Parameter/Cookie`的业务参数`xyz`
@@ -51,25 +55,29 @@ API网关 -> 服务A -> 服务B
 - 蓝绿灰度发布成功，新版本实例测试通过，流量全部切到新版本实例，下线老版本服务实例
 - 蓝绿灰度发布失败，新版本实例测试失败，流量全部切到旧版本实例，下线新版本服务实例，待问题解决后重新上线新服务
 
-## 启动无损下线（可选）
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动无损下线（可选）
+
 在旧版本服务实例下线之前，在API网关上，执行`无损下线`的`添加黑名单`步骤，保证流量不会进入要下线的老版本实例
 
-## 下线旧服务
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 下线旧服务
+
 运维平台停止旧版本的服务实例
 
-## 停止无损下线（可选）
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 停止无损下线（可选）
+
 等待一段时间后，待旧服务实例彻底下线，在API网关上，执行`无损下线`的`清除黑名单`步骤
 
-## 停止蓝绿灰度发布
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 停止蓝绿灰度发布
+
 在API网关上，通过`蓝绿灰度发布`步骤，清空蓝绿灰度发布规则策略
 
 整个流程过程，示意如下，`故障转移`和`无损下线`步骤可以省略
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
-# 对接Devops运维平台步骤详解
+# 对接DevOps运维平台步骤详解
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 流量染色
 
-## 流量染色
 ① 运维平台创建版本号
 
 运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
@@ -86,7 +94,8 @@ java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 
 参考WIKI`如何基于Git插件自动创建版本号`，如果采用该方式，则不需要加启动参数`-Dmetadata.version=yyy`
 
-## 故障转移
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 故障转移
+
 为避免发生突发情况，需要做一定的故障转移措施
 
 在网关和服务上开启如下开关
@@ -97,7 +106,8 @@ spring.application.strategy.version.failover.enabled=true
 spring.application.strategy.version.failover.stable.enabled=true
 ```
 
-## 蓝绿灰度发布
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 蓝绿灰度发布
+
 运维平台对接`Nepxion Discovery Console`平台，通过链路在后台智能编排的方式，在网关上实施蓝绿灰度发布
 
 链路智能编排的功能，需要有两个前提
@@ -215,7 +225,8 @@ String parseVersionRelease(ConditionStrategy conditionStrategy);
 String clearRelease(String group, String gatewayId);
 ```
 
-## 无损下线
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 无损下线
+
 运维平台通对接`Nepxion Discovery Console`平台，在服务实例实施下线的时候，为达到无损下线的目的，通过`Nepxion Discovery Console`的相关API写入下线实例黑名单的XML，在下线一段后，再清除相关的黑名单
 
 ① 运维平台下线某个服务实例之前，调用`Nepxion Discovery Console`平台的BlacklistEndpoint如下API，把需要下线的服务实例根据IP地址和端口添加进黑名单，返回全局唯一的该服务实例的UUId，即可实现实时无损下线
@@ -261,7 +272,8 @@ boolean clearBlacklist(String group, String gatewayId);
 ```
 需要注意，UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，不会重复，但追加过多的UUId，虽然不会影响功能，但UUId堆积过多，使规则文本变得臃肿，可能会影响配置订阅的响应效率
 
-## 对接Open API
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 对接Open API
+
 ① 配置操作Config Endpoint
 
 | 操作 | 路径 | 参数 | 方式 |
