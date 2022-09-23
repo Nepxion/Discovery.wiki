@@ -87,7 +87,7 @@ java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 
 ① Git插件创建版本号（把版本号创建权力下放给基础架构）
 
-业务服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567。运维平台不再需要加入启动参数`-Dmetadata.version=yyy`
+服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567。运维平台不再需要加入启动参数`-Dmetadata.version=yyy`
 
 - 增加Git编译插件
 ```xml
