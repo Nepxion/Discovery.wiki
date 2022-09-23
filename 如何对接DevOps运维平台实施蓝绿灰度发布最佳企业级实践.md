@@ -1,5 +1,18 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) 本文档只适用于Discovery 6.16.3及以上版本的集成方式
 
+# 对接DevOps运维平台架构方案
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 架构
+
+① 控制台需要连接注册中心和配置中心
+
+② 控制台建议实现高可用架构，控制台前面部署API网关和运维平台对接
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 方案
+
+① 运维平台调用控制台的Open API，控制台进行链路智能编排
+
+② 控制台把最终蓝绿灰度规则策略推送到配置中心
+
 # 对接DevOps运维平台最佳实践
 > 最佳实践采用举例说明，使用者需要依据实际情况来确认版本号、业务参数名和值等
 
