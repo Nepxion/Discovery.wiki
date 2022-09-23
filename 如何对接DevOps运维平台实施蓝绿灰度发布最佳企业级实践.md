@@ -13,6 +13,8 @@
 
 ② 控制台把最终蓝绿灰度规则策略推送到配置中心
 
+![](http://nepxion.gitee.io/discovery/docs/discovery-doc/ConsoleArchitecture.jpg)
+
 # 对接DevOps运维平台最佳实践
 > 最佳实践采用举例说明，使用者需要依据实际情况来确认版本号、业务参数名和值等
 
