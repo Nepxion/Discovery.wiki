@@ -78,11 +78,16 @@ API网关 -> 服务A -> 服务B
 # 对接DevOps运维平台步骤详解
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 流量染色
 
-基于时间戳方式产生全局唯一的版本号，有两种方式，使用者根据企业现状，选择一种
+运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
+```
+java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
+```
 
-① Git插件创建版本号
+基于时间戳格式的全局唯一版本号流量染色，有如下两种最佳实践，使用者根据企业现状，选择一种
 
-业务服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567
+① Git插件创建版本号（把版本号创建权力下放给基础架构）
+
+业务服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567。运维平台不再需要加入启动参数`-Dmetadata.version=yyy`
 
 - 增加Git编译插件
 ```xml
@@ -111,14 +116,9 @@ API网关 -> 服务A -> 服务B
 spring.application.git.generator.enabled=true
 ```
 
-② 运维平台创建版本号
+② 运维平台创建版本号（把版本号创建权力下放给运维平台）
 
-运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
-```
-java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
-```
-
-如果使用者希望运维平台去决定版本号，那么推荐一种可行性方案，版本号用日期戳-序号的格式
+运维平台决定版本号可以采用日期戳-序号的格式
 - 日期戳表示当天的日期
 - 序号表示当天的发布次数，一般定义为四位，即从0001-9999。序号由运维平台来维护，当天每发布一个版本，序号自加1
 
