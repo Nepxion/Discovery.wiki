@@ -75,7 +75,7 @@
 ## 扩展篇
 
 * [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
-* [如何实现基于域名前缀的环境路由隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8E%E5%9F%9F%E5%90%8D%E5%89%8D%E7%BC%80%E7%9A%84%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1%E9%9A%94%E7%A6%BB)
+* [如何自定义实现基于域名前缀的环境路由隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8E%E5%9F%9F%E5%90%8D%E5%89%8D%E7%BC%80%E7%9A%84%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1%E9%9A%94%E7%A6%BB)
 * [如何实现自定义组合式的防护](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E8%87%AA%E5%AE%9A%E4%B9%89%E7%BB%84%E5%90%88%E5%BC%8F%E7%9A%84%E9%98%B2%E6%8A%A4)
 * [如何自定义高级配置订阅功能](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E9%AB%98%E7%BA%A7%E9%85%8D%E7%BD%AE%E8%AE%A2%E9%98%85%E5%8A%9F%E8%83%BD)
 * [如何自定义订阅框架事件](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AE%A2%E9%98%85%E6%A1%86%E6%9E%B6%E4%BA%8B%E4%BB%B6)
