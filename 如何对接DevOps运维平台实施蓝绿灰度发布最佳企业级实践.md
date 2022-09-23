@@ -117,7 +117,7 @@ spring.application.git.generator.enabled=true
 ```
 java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 ```
-如果使用者希望运维侧去决定版本号，那么推荐一种可行性方案，版本号用日期戳-序号的格式
+如果使用者希望运维平台去决定版本号，那么推荐一种可行性方案，版本号用日期戳-序号的格式
 - 日期戳表示当天的日期
 - 序号表示当天的发布次数，一般定义为四位，即从0001-9999。序号由运维平台来维护，当天每发布一个版本，序号自加1
 
