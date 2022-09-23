@@ -82,7 +82,8 @@ API网关 -> 服务A -> 服务B
 
 ① Git插件创建版本号
 
-业务服务通过集成插件git-commit-id-plugin，通过产生git信息文件的方式，获取git.commit.time（最后一次代码提交时间）加git.commit.id（最后一次代码的提交ID）来自动创建版本号
+业务服务通过集成插件git-commit-id-plugin，通过产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，2021-06-01-567
+
 - 增加Git编译插件
 ```xml
 <plugin>
