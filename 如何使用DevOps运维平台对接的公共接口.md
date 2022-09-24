@@ -9,7 +9,7 @@
 ## 创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-向API网关创建版本蓝绿灰度发布的策略
+创建API网关的版本蓝绿灰度发布规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -175,7 +175,7 @@ POST
 ## 清除蓝绿灰度发布
 <font size=5>**描述**</font>
 
-向API网关清除版本蓝绿灰度发布的策略
+清除API网关的版本蓝绿灰度发布规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -262,7 +262,12 @@ POST
 
 AddressEntity对象内容格式如下
 
-xxxxxxxxx
+```
+{
+  "host": "192.168.0.1",
+  "port": 3001
+}
+```
 
 ## 添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
@@ -306,12 +311,14 @@ POST
 
 <font size=5>**示例**</font>
 
-日期通配
+日期通配，通配2021年06月01日上线的所有服务实例
 ```
+20210601*
 ```
 
-日期和时间通配
+日期和时间通配，通配2021年06月01日12点上线的所有服务实例
 ```
+20210601-12*
 ```
 
 ## 从黑名单删除过期的服务实例
@@ -322,7 +329,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/blacklist/delete/{group}/{gatewayId}/{serviceId}
+http://localhost:6001/blacklist/delete/{group}/{gatewayId}/{serviceId}/{serviceUUId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -336,7 +343,7 @@ DELETE
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
 | serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| uuid | String | RequestBody | 是 | 已下线实例的UUId |
+| uuid | String | PathVariable | 是 | 已下线实例的UUId |
 
 <font size=5>**返回参数**</font>
 
@@ -371,7 +378,7 @@ http://localhost:6001/blacklist/clear/{group}/{gatewayId}
 
 <font size=5>**请求类型**</font>
 
-DELETE
+POST
 
 <font size=5>**请求参数**</font>
 
