@@ -1,6 +1,10 @@
-# 策略接口
-
 文档只列出部分重要和常用的接口，更多接口请访问控制台的[http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html)
+
+# 服务接口
+
+# 配置接口
+
+# 策略接口
 
 ## 创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
@@ -43,7 +47,7 @@ POST
 
 <font size=5>**示例**</font>
 
-ConditionStrategy对象有如下表现形式
+ConditionStrategy对象内容格式如下
 
 - 兜底规则策略
 
@@ -176,7 +180,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/strategy/clear-release/{group}/{gatewayId}
+http://localhost:6001/strategy/clear-release/{group}/{gatewayId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -210,5 +214,110 @@ POST
 
 无
 
-# 配置接口
+# 故障转移接口
+
+# 下线黑名单接口
+
+## 添加下线的服务实例UUId到黑名单
+<font size=5>**描述**</font>
+
+根据IP地址和端口，添加下线的服务实例UUId到黑名单
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/blacklist/add-address/{group}/{gatewayId}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| addressEntity  | AddressEntity  | RequestBody | 是 | 待下线实例的IP地址和端口 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Xml | UUId |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+AddressEntity对象内容格式如下
+
+xxxxxxxxx
+
+## 添加下线的服务实例UUId到黑名单
+<font size=5>**描述**</font>
+
+添加下线的服务实例UUId到黑名单，支持通配符
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/blacklist/add-uuid/{group}/{gatewayId}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| uuid  | String  | RequestBody | 是 | 待下线实例的UUId |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+日期通配
+
+```
+xxx
+```
+
+日期和时间通配
+
+```
+xxx
+```
+
+
+
 
