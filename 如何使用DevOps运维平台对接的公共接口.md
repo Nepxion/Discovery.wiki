@@ -1,3 +1,20 @@
+# 目录
+- [服务接口](#服务接口)
+- [配置接口](#配置接口)
+- [策略接口](#策略接口)
+    - [创建版本蓝绿灰度发布](#创建版本蓝绿灰度发布)
+    - [校验版本蓝绿灰度发布](#校验版本蓝绿灰度发布)
+    - [清除蓝绿灰度发布](#清除蓝绿灰度发布)
+- [无损下线黑名单接口](#无损下线黑名单接口)
+    - [添加下线的服务实例到黑名单](#添加下线的服务实例到黑名单)
+    - [通配添加下线的服务实例到黑名单](#通配添加下线的服务实例到黑名单)
+    - [从黑名单删除过期的服务实例](#从黑名单删除过期的服务实例)
+    - [从黑名单清除所有过期的服务实例](#从黑名单清除所有过期的服务实例)
+- [故障转移接口](#故障转移接口)
+    - [创建故障转移](#创建故障转移)
+    - [清除故障转移](#清除故障转移)
+- [网关动态路由接口](#网关动态路由接口)
+
 文档只列出部分重要和常用的接口，更多接口请访问控制台的[http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html)
 
 # 服务接口
@@ -131,7 +148,7 @@ ConditionStrategy对象内容格式如下
 }
 ```
 
-## 解析版本蓝绿灰度发布
+## 校验版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
 根据输入的ConditionStrategy对象解析出最终的XML规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排接过是否正确
@@ -214,8 +231,6 @@ POST
 
 无
 
-# 故障转移接口
-
 # 无损下线黑名单接口
 
 ## 添加下线的服务实例到黑名单
@@ -240,7 +255,7 @@ POST
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
 | serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| addressEntity  | AddressEntity  | RequestBody | 是 | 待下线实例的IP地址和端口 |
+| addressEntity | AddressEntity | RequestBody | 是 | 待下线实例的IP地址和端口 |
 
 <font size=5>**返回参数**</font>
 
@@ -269,7 +284,7 @@ AddressEntity对象内容格式如下
 }
 ```
 
-## 添加下线的服务实例到黑名单
+## 通配添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
 
 添加下线的服务实例UUId到黑名单，支持通配符
@@ -291,7 +306,7 @@ POST
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
 | serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| uuid  | String  | RequestBody | 是 | 待下线实例的UUId |
+| uuid | String | RequestBody | 是 | 待下线实例的UUId |
 
 <font size=5>**返回参数**</font>
 
@@ -406,3 +421,106 @@ POST
 <font size=5>**示例**</font>
 
 无
+
+# 故障转移接口
+
+## 创建故障转移
+<font size=5>**描述**</font>
+
+创建故障转移，支持七个维度，支持通配符
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/failover/create-failover/{group}/{gatewayId}/{failoverType}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
+| failoverValue  | String | RequestBody | 是 | 故障转移值 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Xml | 创建后的策略内容 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+FailoverValue对象内容格式如下
+
+- Json格式
+
+```
+{"discovery-guide-service-a":"1.1", "discovery-guide-service-b":"1.1"}
+```
+
+- 通配格式
+
+```
+1.1*
+```
+
+## 清除故障转移
+<font size=5>**描述**</font>
+
+清除故障转移，支持七个维度
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/failover/clear-failover/{group}/{gatewayId}/{failoverType}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+# 网关动态路由接口
