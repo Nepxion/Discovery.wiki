@@ -216,9 +216,9 @@ POST
 
 # 故障转移接口
 
-# 下线黑名单接口
+# 无损下线黑名单接口
 
-## 添加下线的服务实例UUId到黑名单
+## 添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
 
 根据IP地址和端口，添加下线的服务实例UUId到黑名单
@@ -264,7 +264,7 @@ AddressEntity对象内容格式如下
 
 xxxxxxxxx
 
-## 添加下线的服务实例UUId到黑名单
+## 添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
 
 添加下线的服务实例UUId到黑名单，支持通配符
@@ -307,17 +307,95 @@ POST
 <font size=5>**示例**</font>
 
 日期通配
-
 ```
-xxx
 ```
 
 日期和时间通配
-
 ```
-xxx
 ```
 
+## 从黑名单删除过期的服务实例
+<font size=5>**描述**</font>
 
+根据服务实例UUId，从黑名单删除过期的服务实例
 
+<font size=5>**请求URL**</font>
 
+```
+http://localhost:6001/blacklist/delete/{group}/{gatewayId}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+DELETE
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| uuid | String | RequestBody | 是 | 已下线实例的UUId |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+## 从黑名单清除所有过期的服务实例
+<font size=5>**描述**</font>
+
+从黑名单清除所有过期的服务实例
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/blacklist/clear/{group}/{gatewayId}
+```
+
+<font size=5>**请求类型**</font>
+
+DELETE
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| gatewayId | String | PathVariable | 是 | 订阅的网关名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
