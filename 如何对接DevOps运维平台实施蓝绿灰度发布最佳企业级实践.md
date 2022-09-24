@@ -460,8 +460,7 @@ String idValue = strategyBlacklistEntity.getIdValue();
 String addressValue = strategyBlacklistEntity.getAddressValue();
 ```
 
-### 对接Open API
-
+### 更多Open API
 ① 配置操作Config Endpoint
 
 | 操作 | 路径 | 参数 | 方式 |
