@@ -1,13 +1,13 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) 本文档只适用于Discovery 6.16.3及以上版本的集成方式
 
 # 对接DevOps运维平台架构方案
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 架构
+### 架构
 
 ① 控制台需要连接注册中心和配置中心
 
 ② 控制台建议实现高可用架构，控制台前面部署API网关和运维平台对接
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 方案
+### 方案
 
 ① 运维平台调用控制台的Open API，控制台进行链路智能编排
 
@@ -28,11 +28,11 @@ API网关 -> 服务A -> 服务B
 
 ② 它们的版本号通过`流量染色`步骤，都赋予为`20210601-0001`
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动故障转移（可选）
+### 启动故障转移（可选）
 
 在新版本服务上线之前，通过`故障转移`步骤实施，启动故障转移功能
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动蓝绿灰度兜底策略
+### 启动蓝绿灰度兜底策略
 
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布兜底规则策略，避免流量进入新服务实例
 
@@ -42,7 +42,7 @@ API网关 -> 服务A -> 服务B
 
 ② Apollo配置中心Key为`API网关的服务名-nepxion`或者`API网关的服务名-default`
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 上线新服务
+### 上线新服务
 
 2021年7月1日，运维平台上线新的服务A和服务B各1个实例，进行如下染色，两个新服务实例都启动成功
 
@@ -50,7 +50,7 @@ API网关 -> 服务A -> 服务B
 
 ② 它们的版本号通过`流量染色`步骤，都赋予为`20210701-0001`
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动蓝绿灰度发布
+### 启动蓝绿灰度发布
 
 在API网关上，通过`蓝绿灰度发布`步骤，配置蓝绿灰度发布规则策略
 
@@ -70,19 +70,19 @@ API网关 -> 服务A -> 服务B
 - 蓝绿灰度发布成功，新版本实例测试通过，流量全部切到新版本实例，下线老版本服务实例
 - 蓝绿灰度发布失败，新版本实例测试失败，流量全部切到旧版本实例，下线新版本服务实例，待问题解决后重新上线新服务
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 启动无损下线（可选）
+### 启动无损下线（可选）
 
 在旧版本服务实例下线之前，在API网关上，执行`无损下线`的`添加黑名单`步骤，保证流量不会进入要下线的老版本实例
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 下线旧服务
+### 下线旧服务
 
 运维平台停止旧版本的服务实例
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 停止无损下线（可选）
+### 停止无损下线（可选）
 
 等待一段时间后，待旧服务实例彻底下线，在API网关上，执行`无损下线`的`清除黑名单`步骤
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 停止蓝绿灰度发布
+### 停止蓝绿灰度发布
 
 在API网关上，通过`蓝绿灰度发布`步骤，清空蓝绿灰度发布规则策略
 
@@ -91,7 +91,7 @@ API网关 -> 服务A -> 服务B
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/DevOps.jpg)
 
 # 对接DevOps运维平台步骤详解
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 流量染色
+### 流量染色
 
 运维平台通过命令行java -jar启动应用，加入启动参数`-Dmetadata.group=xxx`和`-Dmetadata.version=yyy`，表示给服务实例进行组维度和版本维度的流量染色，即
 ```
@@ -139,7 +139,7 @@ spring.application.git.generator.enabled=true
 
 这种表示方式具有很强的可读性意义，例如，`20210601-0003`，表示某一组服务实例蓝绿灰度的版本为2021年6月1日发布的第三个版本
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 故障转移
+### 故障转移
 
 在网关和服务上开启如下开关
 ```
@@ -217,7 +217,7 @@ String zoneFailoverValue = strategyFailoverEntity.getZoneFailoverValue();
 String addressFailoverValue = strategyFailoverEntity.getAddressFailoverValue();
 ```
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 蓝绿灰度发布
+### 蓝绿灰度发布
 
 运维平台对接`Nepxion Discovery Console`平台，通过链路在后台智能编排的方式，在网关上实施蓝绿灰度发布
 
@@ -378,7 +378,7 @@ List<StrategyRouteEntity> strategyRouteEntityList = strategyReleaseEntity.getStr
 StrategyHeaderEntity strategyHeaderEntity = strategyReleaseEntity.getStrategyHeaderEntity();
 ```
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 无损下线
+### 无损下线
 
 运维平台通对接`Nepxion Discovery Console`平台，在服务实例实施下线的时候，为达到无损下线的目的，通过`Nepxion Discovery Console`的相关API写入下线实例黑名单的Xml，在下线一段后，再清除相关的黑名单
 
@@ -460,7 +460,7 @@ String idValue = strategyBlacklistEntity.getIdValue();
 String addressValue = strategyBlacklistEntity.getAddressValue();
 ```
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 对接Open API
+### 对接Open API
 
 ① 配置操作Config Endpoint
 
