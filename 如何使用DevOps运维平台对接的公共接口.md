@@ -504,7 +504,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>`version-prefer`<br>`version-failover`<br>`region-transfer`<br>`region-failover`<br>`env-failover`<br>`zone-failover`<br>`address-failover` |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
 | failoverValue  | String | RequestBody | 是 | 故障转移值 |
@@ -560,7 +560,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>`version-prefer`<br>`version-failover`<br>`region-transfer`<br>`region-failover`<br>`env-failover`<br>`zone-failover`<br>`address-failover` |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
 
@@ -611,7 +611,7 @@ GET
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| ruleType | String | PathVariable | 是 | 规则类型。取值：flow<br>degrade<br>authority<br>system<br>param-flow |
+| ruleType | String | PathVariable | 是 | 规则类型。取值：<br>`flow`<br>`degrade`<br>`authority`<br>`system`<br>`param-flow` |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | serviceId | String | PathVariable | 是 | 订阅的服务名 |
 
