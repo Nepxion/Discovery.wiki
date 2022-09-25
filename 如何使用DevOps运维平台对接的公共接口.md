@@ -162,7 +162,7 @@ ConditionStrategy对象内容格式如下
 }
 ```
 
-- 混合蓝绿灰度+内置Header规则策略
+- 混合蓝绿灰度 + 内置Header规则策略
 
 ```
 {
