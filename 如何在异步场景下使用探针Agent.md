@@ -47,6 +47,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 ```
 
 参数说明
+
 ① C:/opt/discovery-agent：Agent所在的目录，需要对应到实际的目录上
 
 ② `-D`thread.scan.packages：Runnable/Callable/Thread/ThreadPool等异步类所在的扫描目录，该目录下的异步类都会被装饰
