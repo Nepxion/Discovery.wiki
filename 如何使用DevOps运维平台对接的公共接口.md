@@ -493,7 +493,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/failover/create-failover/{group}/{gatewayId}/{failoverType}
+http://localhost:6001/failover/create/{failoverType}/{group}/{gatewayId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -504,9 +504,9 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
-| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
 | failoverValue  | String | RequestBody | 是 | 故障转移值 |
 
 <font size=5>**返回参数**</font>
@@ -549,7 +549,7 @@ FailoverValue对象内容格式如下
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/failover/clear-failover/{group}/{gatewayId}/{failoverType}
+http://localhost:6001/failover/clear/{failoverType}/{group}/{gatewayId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -560,9 +560,9 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
+| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | gatewayId | String | PathVariable | 是 | 订阅的网关名 |
-| failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>version-prefer<br>version-failover<br>region-transfer<br>region-failover<br>env-failover<br>zone-failover<br>address-failover |
 
 <font size=5>**返回参数**</font>
 
@@ -593,5 +593,50 @@ POST
 # 哨兵接口
 
 ## 查询哨兵规则
+<font size=5>**描述**</font>
+
+查询Sentinel规则，支持五种规则
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/sentinel/remote/view/{ruleType}/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| ruleType | String | PathVariable | 是 | 规则类型。取值：flow<br>degrade<br>authority<br>system<br>param-flow |
+| group | String | PathVariable | 是 | 订阅的组名 |
+| serviceId | String | PathVariable | 是 | 订阅的服务名 |
+
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Json | 规则内容 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
 ## 更新哨兵规则
+
+
 ## 清除哨兵规则
