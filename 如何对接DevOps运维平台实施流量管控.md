@@ -16,7 +16,6 @@
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/ConsoleArchitecture.jpg)
 
 # 对接DevOps运维平台环境搭建
-
 ① 下载代码，Git clone [https://github.com/Nepxion/DiscoveryGuide.git](https://github.com/Nepxion/DiscoveryGuide.git)，分支为6.x.x-simple。代码很简洁，建议复制出来形成独立工程进行部署
 
 ② 运行`discovery-guide-console`下面的`DiscoveryGuideConsole.java`
