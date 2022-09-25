@@ -16,7 +16,7 @@
 spring.application.strategy.hystrix.threadlocal.supported=true
 ```
 
-该方案也可以通过[如何在异步场景下使用探针Agent](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%9C%A8%E5%BC%82%E6%AD%A5%E5%9C%BA%E6%99%AF%E4%B8%8B%E4%BD%BF%E7%94%A8%E6%8E%A2%E9%92%88Agent)解决
+该方案也可以通过[http://nepxion.com/discovery](http://nepxion.com/discovery)的`异步场景下Hystrix线程池隔离解决方案`解决
 
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
