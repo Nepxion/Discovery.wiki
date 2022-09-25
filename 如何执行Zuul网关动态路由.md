@@ -73,28 +73,6 @@ Zuul网关在自动路由模式下，动态路由可以工作
 ]
 ```
 
-# Zuul网关Rest-Endpoint
-① Zuul网关的Rest Endpoint接口
-
-| 操作 | 路径 | 参数 | 方式 |
-| --- | --- | --- | --- |
-| 增加网关路由 | `http://`[网关IP:PORT]/zuul-route/add | 单个动态路由配置 | POST |
-| 修改网关路由 | `http://`[网关IP:PORT]/zuul-route/modify | 单个动态路由配置 | POST |
-| 删除网关路由 | `http://`[网关IP:PORT]/zuul-route/delete/{routeId} | 无 | DELETE |
-| 更新全部网关路由 | `http://`[网关IP:PORT]/zuul-route/update-all | 多个动态路由配置 | POST |
-| 根据路由Id查看网关路由 | `http://`[网关IP:PORT]/zuul-route/view/{routeId} | 无 | GET |
-| 查看全部网关路由| `http://`[网关IP:PORT]/zuul-route/view-all | 无 | GET |
-
-② 控制台的Rest Endpoint接口
-
-| 操作 | 路径 | 参数 | 方式 |
-| --- | --- | --- | --- |
-| 增加网关路由 | `http://`[控制台IP:PORT]/route/add/zuul/{serviceId} | 单个动态路由配置 | POST |
-| 修改网关路由 | `http://`[控制台IP:PORT]/route/modify/zuul/{serviceId} | 单个动态路由配置 | POST |
-| 删除网关路由 | `http://`[控制台IP:PORT]/route/delete/zuul/{serviceId}/{routeId} | 无 | DELETE |
-| 更新全部网关路由 | `http://`[控制台IP:PORT]/route/zuul/update-all/{serviceId} | 多个动态路由配置 | GET |
-| 查看全部网关路由| `http://`[控制台IP:PORT]/route/zuul/view-all/{serviceId} | 无 | GET |
-
 # Zuul网关订阅配置中心
 网关订阅配置中心的使用方式，如下
 
