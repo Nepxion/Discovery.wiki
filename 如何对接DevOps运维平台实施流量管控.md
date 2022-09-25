@@ -15,6 +15,14 @@
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/ConsoleArchitecture.jpg)
 
+# 对接DevOps运维平台环境搭建
+
+① 下载代码，Git clone [https://github.com/Nepxion/DiscoveryGuide.git](https://github.com/Nepxion/DiscoveryGuide.git)，分支为6.x.x-simple。代码很简洁，建议复制出来形成独立工程进行部署
+
+② 运行`discovery-guide-console`下面的`DiscoveryGuideConsole.java`
+
+③ 控制台需要实现高可用，做集群部署，可以前置API网关或者Nginx
+
 # 对接DevOps运维平台最佳实践
 > 最佳实践采用举例说明，使用者需要依据实际情况来确认版本号、业务参数名和值等
 
