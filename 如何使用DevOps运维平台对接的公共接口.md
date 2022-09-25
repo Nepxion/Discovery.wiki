@@ -219,7 +219,7 @@ POST
 ## 校验版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-根据输入的ConditionStrategy对象解析出最终的XML规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排接过是否正确
+根据输入的ConditionStrategy对象解析出最终的XML规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排结果是否正确
 
 <font size=5>**请求URL**</font>
 
