@@ -307,7 +307,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| gatewayTypes | List`<String>` | RequestBody | 是 | 网关类型列表。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
 
 <font size=5>**返回参数**</font>
 
@@ -330,9 +330,86 @@ POST
 无
 
 ## 根据服务名查询实例列表
+<font size=5>**描述**</font>
 
+根据服务名，查询注册中心该服务下所有的实例列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/instance-list/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| serviceId | String | PathVariable | 是 | 服务名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`<InstanceEntity>` | 服务实例列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 ## 根据组名列表查询服务名对应实例列表的哈希表
+<font size=5>**描述**</font>
+
+根据组名列表，查询注册中心所属在该组名列表里所有的服务实例，以Map`<String, List<InstanceEntity>>`结构返回，`Key`为服务名，`Value`为该服务下所有实例列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/instance-map
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| groups | List`<String>` | RequestBody | 是 | 组名列表，空List则返回所有组下的相关数据 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Map`<String, List<InstanceEntity>>` | 服务名对应实例列表的Map |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 # 配置接口
 
