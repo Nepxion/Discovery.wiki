@@ -664,7 +664,7 @@ POST
 ## 校验条件表达式
 <font size=5>**描述**</font>
 
-条件表达式是通过Spel语言来描述的，存在一定输入错误的可能，根据输入的条件表达式和其条件变量的赋值，进行校验。适用于预验证条件表达式是否合法，赋值后判断结果是否正确
+条件表达式是通过Spring Spel语言来描述的，存在一定输入错误的可能，根据输入的条件表达式和其条件变量的赋值，进行校验。适用于预验证条件表达式是否合法，赋值后判断结果是否正确
 
 <font size=5>**请求URL**</font>
 
@@ -682,6 +682,29 @@ GET
 | --- | --- | --- | --- | --- |
 | expression | String | RequestParam | 是 | 条件表达式 |
 | validation | String | RequestParam | 是 | 赋值表达式 |
+
+符号和等价符号作用相同，任选一个，等价符号不区分大小写
+
+| 符号 | 等价符号 | 含义 | 备注 |
+| --- | --- | --- | --- |
+| + | | 加 | |
+| - | | 减 | |
+| * | | 乘 | |
+| / | div | 除 | |
+| % | mod | 求余 | |
+| == | eq | 等于 | equal缩写 |
+| != | ne | 不等于 | not equal缩写 |
+| > | gt | 大于 | greater than缩写 |
+| >= | ge | 大于等于 | greater than equal缩写 |
+| < | lt | 小于 | less than缩写 |
+| <= | le | 小于等于 | less than equal缩写 |
+| && | and | 且 | |
+| &#124;&#124; | or | 或 | |
+| ! | not | 非 | |
+| matches | | 正则表达式 | #H['a'] matches '[a-z]{3}2' |
+| contains | | 包含 | #H['a'].contains('123') |
+| between | | 区间 | #H['a'] between {1, 2} |
+| instanceof | | 实例表达式 | #H['a'] instanceof 'T(String)' |
 
 <font size=5>**返回参数**</font>
 
