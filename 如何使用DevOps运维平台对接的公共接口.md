@@ -492,7 +492,7 @@ GET
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，用于其它规则配置 |
+| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，可用于其它规则配置 |
 
 <font size=5>**返回参数**</font>
 
@@ -518,7 +518,6 @@ GET
 
 ## 查询规则配置对象
 
-
 ## 更新规则配置
 
 
@@ -533,8 +532,17 @@ GET
 # 策略接口
 
 ## 查询蓝绿灰度发布
+① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
-参考[查询规则配置对象](#查询规则配置对象)，根据返回值获取其中的`蓝绿灰度发布`数据
+② 获取`RuleEntity`对象中的`StrategyEntity`对象，即兜底规则策略
+
+③ 获取`RuleEntity`对象中的`StrategyReleaseEntity`对象，即蓝绿灰度规则策略
+
+④ 获取`StrategyReleaseEntity`对象中的`List<StrategyConditionBlueGreenEntity>`对象，即蓝绿条件列表
+
+⑤ 获取`StrategyReleaseEntity`对象中的`List<StrategyConditionGrayEntity>`对象，即灰度条件列表
+
+⑥ 获取`StrategyReleaseEntity`对象中的`StrategyHeaderEntity`对象，即内置Header
 
 [返回目录](#目录)
 
@@ -838,8 +846,9 @@ a=1;b=1
 # 无损下线黑名单接口
 
 ## 查询下线的服务实例的黑名单
+① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
-参考[查询规则配置对象](#查询规则配置对象)，根据返回值获取其中的`黑名单`数据
+② 获取`RuleEntity`对象中的`StrategyBlacklistEntity`对象，即黑名单
 
 [返回目录](#目录)
 
@@ -1043,8 +1052,9 @@ POST
 # 故障转移接口
 
 ## 查询故障转移
+① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
-参考[查询规则配置对象](#查询规则配置对象)，根据返回值获取其中的`故障转移`数据
+② 获取`RuleEntity`对象中的`StrategyFailoverEntity`对象，即故障转移
 
 [返回目录](#目录)
 
