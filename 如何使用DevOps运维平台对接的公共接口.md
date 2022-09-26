@@ -51,13 +51,142 @@
 # 服务接口
 
 ## 查询注册中心类型
+
+<font size=5>**描述**</font>
+
+查询注册中心类型
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/discovery-type
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 配置中心类型。取值：<br>Nacos<br>Consul<br>Eureka<br>Zookeeper |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
 ## 查询服务组名列表
+
+<font size=5>**描述**</font>
+
+查询注册中心的服务组名列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/groups
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List<String> | 组名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
 ## 根据服务名查询组名
+
+<font size=5>**描述**</font>
+
+根据服务名，查询注册中心的服务所属组的名称
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/group/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| serviceId | String | PathVariable | 是 | 服务名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 组名 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
 ## 查询服务名列表
+
+
 ## 根据服务类型查询服务名列表
+
+
 ## 查询网关名列表
+
+
 ## 根据网关类型查询网关名列表
+
+
 ## 根据服务名查询实例列表
+
+
 ## 根据组名列表查询服务名对应实例列表的哈希表
 
 # 配置接口
@@ -618,7 +747,6 @@ GET
 | ruleType | String | PathVariable | 是 | 规则类型。取值：<br>`flow`<br>`degrade`<br>`authority`<br>`system`<br>`param-flow` |
 | group | String | PathVariable | 是 | 订阅的组名 |
 | serviceId | String | PathVariable | 是 | 订阅的服务名 |
-
 
 <font size=5>**返回参数**</font>
 
