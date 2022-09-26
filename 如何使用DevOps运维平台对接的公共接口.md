@@ -798,6 +798,7 @@ POST
 <font size=5>**示例**</font>
 
 - 兜底规则策略
+
 输入`ConditionStrategy`对象内容
 ```
 {
@@ -815,6 +816,7 @@ POST
 ```
 
 - 蓝绿规则策略
+
 输入`ConditionStrategy`对象内容
 ```
 {
@@ -852,6 +854,7 @@ POST
 ```
 
 - 灰度规则策略
+
 输入`ConditionStrategy`对象内容
 ```
 {
