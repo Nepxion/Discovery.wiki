@@ -73,7 +73,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 配置中心类型。取值：<br>`Nacos`<br>`Consul`<br>`Eureka`<br>`Zookeeper` |
+| String | 注册中心类型。取值：<br>`Nacos`<br>`Consul`<br>`Eureka`<br>`Zookeeper` |
 
 <font size=5>**错误编码**</font>
 
@@ -432,11 +432,102 @@ POST
 # 配置接口
 
 ## 查询配置中心类型
+<font size=5>**描述**</font>
+
+查询配置中心类型
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/config-type
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 配置中心类型。取值：<br>`Nacos`<br>`Apollo`<br>`Redis`<br>`Zookeeper`<br>`Consul`<br>`Etcd` |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
 ## 查询规则配置
+<font size=5>**描述**</font>
+
+根据组名和服务名，查询配置中心的规则配置
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/remote/view/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，用于其它规则配置 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 规则配置内容 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
 ## 查询规则配置对象
+
+
 ## 更新规则配置
+
+
 ## 更新规则配置对象
+
+
 ## 解析规则配置内容成对象
+
+
 ## 反解析规则配置对象成内容
 
 # 策略接口
