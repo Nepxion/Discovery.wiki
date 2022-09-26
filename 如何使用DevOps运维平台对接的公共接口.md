@@ -797,21 +797,28 @@ POST
 
 <font size=5>**示例**</font>
 
-`ConditionStrategy`对象内容格式如下
-
 - 兜底规则策略
-
+输入`ConditionStrategy`对象内容
 ```
 {
-  "service": ["a", "b"]
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"]
 }
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+</rule>
 ```
 
 - 蓝绿规则策略
-
+输入`ConditionStrategy`对象内容
 ```
 {
-  "service": ["a", "b"],
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
   "blueGreen": [
     {
       "expression": "#H['xyz'] == '1'",
@@ -824,12 +831,31 @@ POST
   ]
 }
 ```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+```
 
 - 灰度规则策略
-
+输入`ConditionStrategy`对象内容
 ```
 {
-  "service": ["a", "b"],
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
   "gray": [
     {
       "expression": "#H['xyz'] == '3'",
@@ -845,12 +871,35 @@ POST
   ]
 }
 ```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+```
 
 - 混合蓝绿灰度 + 内置Header规则策略
 
+使用时候，请删除中文注释，否则会报错
+
+输入`ConditionStrategy`对象内容
 ```
 {
-  "service": ["a", "b"],
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
   "blueGreen": [
     {
       "expression": "#H['xyz'] == '1'",
@@ -879,6 +928,31 @@ POST
   ],
   "header": {"xyz": "1"}
 }
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=10;route-1=90"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=40;route-1=60"/>
+            <condition id="condition-2" version-id="route-0=0;route-1=100"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+        <header>{"xyz":"1"}</header>
+    </strategy-release>
+</rule>
 ```
 
 [返回目录](#目录)
@@ -966,7 +1040,7 @@ POST
 
 <font size=5>**示例**</font>
 
-参考[创建蓝绿灰度发布](#创建蓝绿灰度发布)
+内容格式参考[创建版本蓝绿灰度发布](#创建版本蓝绿灰度发布)
 
 [返回目录](#目录)
 
