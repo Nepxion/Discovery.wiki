@@ -542,7 +542,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Json | 规则配置对象 |
+| RuleEntity | 规则配置对象 |
 
 <font size=5>**错误编码**</font>
 
@@ -581,7 +581,7 @@ POST
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，可用于其它规则配置 |
-| formatType | String | PathVariable | 是 | 配置类型<br>xml<br>json<br>yaml<br>properties<br>html<br>text |
+| formatType | String | PathVariable | 是 | 配置类型<br>`xml`<br>`json`<br>`yaml`<br>`properties`<br>`html`<br>`text` |
 | config | String | RequestBody | 是 | 规则配置内容 |
 
 <font size=5>**返回参数**</font>
@@ -654,7 +654,7 @@ POST
 ## 解析规则配置内容成对象
 <font size=5>**描述**</font>
 
-解析规则配置内容成对象`RuleEntity`
+解析规则配置内容`Xml`成对象`RuleEntity`
 
 <font size=5>**请求URL**</font>
 
@@ -670,13 +670,13 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| config | Xml | RequestBody | 是 | 组名 |
+| config | String | RequestBody | 是 | 组名 |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Json | 规则配置对象 |
+| RuleEntity | 规则配置对象 |
 
 <font size=5>**错误编码**</font>
 
@@ -697,7 +697,7 @@ POST
 ## 反解析规则配置对象成内容
 <font size=5>**描述**</font>
 
-反解析规则配置对象`RuleEntity`成内容
+反解析规则配置对象`RuleEntity`成内容`Xml`
 
 <font size=5>**请求URL**</font>
 
@@ -719,7 +719,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | 规则配置内容 |
+| String | 规则配置内容 |
 
 <font size=5>**错误编码**</font>
 
@@ -759,7 +759,7 @@ POST
 ## 创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-创建API网关的版本蓝绿灰度发布规则策略
+创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -783,7 +783,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | 创建后的策略内容 |
+| String | 创建后的策略内容 |
 
 <font size=5>**错误编码**</font>
 
@@ -797,7 +797,7 @@ POST
 
 <font size=5>**示例**</font>
 
-ConditionStrategy对象内容格式如下
+`ConditionStrategy`对象内容格式如下
 
 - 兜底规则策略
 
@@ -886,7 +886,7 @@ ConditionStrategy对象内容格式如下
 ## 清除蓝绿灰度发布
 <font size=5>**描述**</font>
 
-清除API网关的版本蓝绿灰度发布规则策略
+清除API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -909,7 +909,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | 清除后的策略内容 |
+| String | 清除后的策略内容 |
 
 <font size=5>**错误编码**</font>
 
@@ -930,7 +930,7 @@ POST
 ## 校验版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-根据输入的ConditionStrategy对象解析出最终的XML规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排结果是否正确
+根据输入的`ConditionStrategy`对象解析出最终的`Xml`规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排结果是否正确
 
 <font size=5>**请求URL**</font>
 
@@ -952,7 +952,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | 策略内容 |
+| String | 策略内容 |
 
 <font size=5>**错误编码**</font>
 
@@ -1067,7 +1067,7 @@ a=1;b=1
 ## 添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
 
-根据IP地址和端口，添加下线的服务实例UUId到黑名单
+根据IP地址和端口，添加下线的服务实例`UUId`到黑名单
 
 <font size=5>**请求URL**</font>
 
@@ -1120,7 +1120,7 @@ AddressEntity对象内容格式如下
 ## 通配添加下线的服务实例到黑名单
 <font size=5>**描述**</font>
 
-添加下线的服务实例UUId到黑名单，支持通配符
+添加下线的服务实例`UUId`到黑名单，支持通配符
 
 <font size=5>**请求URL**</font>
 
@@ -1174,7 +1174,7 @@ POST
 ## 从黑名单删除过期的服务实例
 <font size=5>**描述**</font>
 
-根据服务实例UUId，从黑名单删除过期的服务实例
+根据服务实例`UUId`，从黑名单删除过期的服务实例
 
 <font size=5>**请求URL**</font>
 
@@ -1275,7 +1275,7 @@ POST
 ## 创建故障转移
 <font size=5>**描述**</font>
 
-创建故障转移，支持七个维度，支持通配符
+创建故障转移，支持七个维度，支持通配符，返回对应的`Xml`规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -1300,7 +1300,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | 创建后的策略内容 |
+| String | 创建后的策略内容 |
 
 <font size=5>**错误编码**</font>
 
@@ -1314,7 +1314,7 @@ POST
 
 <font size=5>**示例**</font>
 
-FailoverValue对象内容格式如下
+`FailoverValue`对象内容格式如下
 
 - Json格式
 
@@ -1410,7 +1410,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Json | 规则内容 |
+| String | 规则内容 |
 
 <font size=5>**错误编码**</font>
 
