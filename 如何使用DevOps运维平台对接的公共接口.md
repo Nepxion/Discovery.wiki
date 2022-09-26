@@ -250,10 +250,84 @@ POST
 无
 
 ## 查询网关名列表
+<font size=5>**描述**</font>
 
+查询注册中心所有网关的名称列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/gateways
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`<String>` | 网关名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 ## 根据网关类型查询网关名列表
+<font size=5>**描述**</font>
 
+根据网关类型，查询注册中心所有网关的名称列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/gateway-list
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| gatewayTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`<String>` | 网关名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 ## 根据服务名查询实例列表
 
