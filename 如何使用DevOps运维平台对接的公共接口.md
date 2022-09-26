@@ -1453,21 +1453,19 @@ POST
 # 网关动态路由接口
 
 ## 查询网关动态路由
-
-## 更新网关动态路由
 <font size=5>**描述**</font>
 
-更新网关动态路由
+查询Spring Cloud Gateway或者Zuul的网关动态路由
 
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/route/remote/update/{gatewayType}/{group}/{serviceId}
+http://localhost:6001/route/remote/view/{gatewayType}/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
 
-POST
+GET
 
 <font size=5>**请求参数**</font>
 
@@ -1476,13 +1474,12 @@ POST
 | gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 网关名 |
-| route | String | RequestBody | 是 | 网关动态路由值 |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| boolean | 操作结果 |
+| String | 操作结果 |
 
 <font size=5>**错误编码**</font>
 
@@ -1537,7 +1534,94 @@ POST
 
 [返回目录](#目录)
 
+## 更新网关动态路由
+<font size=5>**描述**</font>
+
+更新Spring Cloud Gateway或者Zuul的网关动态路由
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/route/remote/update/{gatewayType}/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 网关名 |
+| route | String | RequestBody | 是 | 网关动态路由值 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+内容格式参考[查询网关动态路由](#查询网关动态路由)
+
+[返回目录](#目录)
+
 ## 清除网关动态路由
+<font size=5>**描述**</font>
+
+清除Spring Cloud Gateway或者Zuul的网关动态路由
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/route/remote/clear/{gatewayType}/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 网关名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+[返回目录](#目录)
 
 # 哨兵接口
 
