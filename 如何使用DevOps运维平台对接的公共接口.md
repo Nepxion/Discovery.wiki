@@ -1717,7 +1717,49 @@ POST
 [返回目录](#目录)
 
 ## 清除哨兵规则
+<font size=5>**描述**</font>
 
+清除Sentinel规则，支持五种规则
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/sentinel//remote/clear/{ruleType}/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| ruleType | String | PathVariable | 是 | 规则类型。取值：<br>`flow`<br>`degrade`<br>`authority`<br>`system`<br>`param-flow` |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 # 流量侦测接口
 
