@@ -233,7 +233,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service` 业务服务<br>`gateway` 网关服务 |
+| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service`<br>`gateway` |
 
 <font size=5>**返回参数**</font>
 
@@ -317,7 +317,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayTypes | List`<String>` | RequestBody | 是 | 网关类型列表。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| gatewayTypes | List`<String>` | RequestBody | 是 | 网关类型列表。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 
 <font size=5>**返回参数**</font>
 
@@ -1471,7 +1471,7 @@ GET
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 网关名 |
 
@@ -1553,7 +1553,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 网关名 |
 | route | String | RequestBody | 是 | 网关动态路由值 |
@@ -1599,7 +1599,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 网关名 |
 
