@@ -445,6 +445,8 @@ POST
 
 参考[查询规则配置对象](#查询规则配置对象)，根据返回值获取其中的`蓝绿灰度发布`数据
 
+[返回目录](#目录)
+
 ## 创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
@@ -660,8 +662,62 @@ POST
 [返回目录](#目录)
 
 ## 校验条件表达式
+<font size=5>**描述**</font>
 
-xxxxxxxxxxx
+条件表达式是通过Spel语言来描述的，存在一定输入错误的可能，根据输入的条件表达式和其条件变量的赋值，来校验条件表。适用于预验证条件表达式是否合法，赋值后判断结果是否正确
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/validate-expression
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| expression | String | RequestParam | 是 | 条件表达式 |
+| validation | String | RequestParam | 是 | 赋值表达式 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 校验结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① 条件表达式
+```
+#H['a'] == '1' && #H['b'] != '2'
+```
+
+② 赋值表达式
+```
+a=1;b=1
+```
+
+③ 校验逻辑
+
+条件表达式：当a等于1同时b不等于2，返回true
+
+赋值表达式：赋予a和b都等于1
+
+上述示例结果返回true
 
 [返回目录](#目录)
 
