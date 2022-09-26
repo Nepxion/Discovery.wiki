@@ -762,7 +762,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/create-version-release/{group}/{gatewayId}
+http://localhost:6001/strategy/create-version-release/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -774,7 +774,7 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
 | conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度策略对象 |
 
 <font size=5>**返回参数**</font>
@@ -966,7 +966,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/clear-release/{group}/{gatewayId}
+http://localhost:6001/strategy/clear-release/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -978,7 +978,7 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
 
 <font size=5>**返回参数**</font>
 
@@ -1147,7 +1147,7 @@ a=1;b=1
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/blacklist/add-address/{group}/{gatewayId}/{serviceId}
+http://localhost:6001/blacklist/add-address/{group}/{serviceId}/{targetServiceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1159,9 +1159,9 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
-| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| addressEntity | AddressEntity | RequestBody | 是 | 待下线实例的IP地址和端口 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| targetServiceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| targetAddressEntity | AddressEntity | RequestBody | 是 | 待下线实例的IP地址和端口 |
 
 <font size=5>**返回参数**</font>
 
@@ -1200,7 +1200,7 @@ AddressEntity对象内容格式如下
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/blacklist/add-uuid/{group}/{gatewayId}/{serviceId}
+http://localhost:6001/blacklist/add-uuid/{group}/{serviceId}/{targetServiceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1212,9 +1212,9 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
-| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| uuid | String | RequestBody | 是 | 待下线实例的UUId |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| targetServiceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| targetServiceUUId | String | RequestBody | 是 | 待下线实例的UUId |
 
 <font size=5>**返回参数**</font>
 
@@ -1254,7 +1254,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/blacklist/delete/{group}/{gatewayId}/{serviceId}/{serviceUUId}
+http://localhost:6001/blacklist/delete/{group}/{serviceId}/{targetServiceId}/{targetServiceUUId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1266,9 +1266,9 @@ DELETE
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
-| serviceId | String | PathVariable | 是 | 待下线实例的服务名 |
-| uuid | String | PathVariable | 是 | 已下线实例的UUId |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| targetServiceId | String | PathVariable | 是 | 待下线实例的服务名 |
+| targetServiceUUId | String | PathVariable | 是 | 已下线实例的UUId |
 
 <font size=5>**返回参数**</font>
 
@@ -1300,7 +1300,7 @@ DELETE
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/blacklist/clear/{group}/{gatewayId}
+http://localhost:6001/blacklist/clear/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1312,7 +1312,7 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
 
 <font size=5>**返回参数**</font>
 
@@ -1355,7 +1355,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/failover/create/{failoverType}/{group}/{gatewayId}
+http://localhost:6001/failover/create/{failoverType}/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1368,7 +1368,7 @@ POST
 | --- | --- | --- | --- | --- |
 | failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>`version-prefer`<br>`version-failover`<br>`region-transfer`<br>`region-failover`<br>`env-failover`<br>`zone-failover`<br>`address-failover` |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
 | failoverValue  | String | RequestBody | 是 | 故障转移值 |
 
 <font size=5>**返回参数**</font>
@@ -1413,7 +1413,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/failover/clear/{failoverType}/{group}/{gatewayId}
+http://localhost:6001/failover/clear/{failoverType}/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1426,7 +1426,7 @@ POST
 | --- | --- | --- | --- | --- |
 | failoverType | String | PathVariable | 是 | 故障转移类型。取值：<br>`version-prefer`<br>`version-failover`<br>`region-transfer`<br>`region-failover`<br>`env-failover`<br>`zone-failover`<br>`address-failover` |
 | group | String | PathVariable | 是 | 组名 |
-| gatewayId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
 
 <font size=5>**返回参数**</font>
 
@@ -1473,7 +1473,7 @@ GET
 | --- | --- | --- | --- | --- |
 | gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
-| serviceId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 网关服务名 |
 
 <font size=5>**返回参数**</font>
 
@@ -1555,7 +1555,7 @@ POST
 | --- | --- | --- | --- | --- |
 | gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
-| serviceId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 网关服务名 |
 | route | String | RequestBody | 是 | 网关动态路由值 |
 
 <font size=5>**返回参数**</font>
@@ -1601,7 +1601,7 @@ POST
 | --- | --- | --- | --- | --- |
 | gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway`<br>`zuul` |
 | group | String | PathVariable | 是 | 组名 |
-| serviceId | String | PathVariable | 是 | 网关名 |
+| serviceId | String | PathVariable | 是 | 网关服务名 |
 
 <font size=5>**返回参数**</font>
 
