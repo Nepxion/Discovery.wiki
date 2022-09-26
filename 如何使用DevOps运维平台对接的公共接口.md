@@ -51,7 +51,6 @@
 # 服务接口
 
 ## 查询注册中心类型
-
 <font size=5>**描述**</font>
 
 查询注册中心类型
@@ -74,7 +73,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 配置中心类型。取值：<br>Nacos<br>Consul<br>Eureka<br>Zookeeper |
+| String | 配置中心类型。取值：<br>`Nacos`<br>`Consul`<br>`Eureka`<br>`Zookeeper` |
 
 <font size=5>**错误编码**</font>
 
@@ -91,10 +90,9 @@ GET
 无
 
 ## 查询服务组名列表
-
 <font size=5>**描述**</font>
 
-查询注册中心的服务组名列表
+查询注册中心所有服务所属组的名称列表
 
 <font size=5>**请求URL**</font>
 
@@ -131,15 +129,14 @@ GET
 无
 
 ## 根据服务名查询组名
-
 <font size=5>**描述**</font>
 
-根据服务名，查询注册中心的服务所属组的名称
+根据服务名，查询注册中心该服务所属组的名称
 
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/group/{serviceId}
+http://localhost:6001/service/group/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -173,10 +170,84 @@ GET
 无
 
 ## 查询服务名列表
+<font size=5>**描述**</font>
 
+查询注册中心所有服务的名称列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/services
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List<String> | 服务名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 ## 根据服务类型查询服务名列表
+<font size=5>**描述**</font>
 
+根据服务类型，查询注册中心所有服务的名称列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/service-list
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| serviceTypes | List<String> | RequestBody | 是 | 服务类型。取值：<br>`service` 业务服务<br>`gateway` 网关服务 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List<String> | 服务名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
 
 ## 查询网关名列表
 
