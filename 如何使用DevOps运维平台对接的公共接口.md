@@ -112,7 +112,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| List<String> | 组名列表 |
+| List`<String>` | 组名列表 |
 
 <font size=5>**错误编码**</font>
 
@@ -192,7 +192,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| List<String> | 服务名列表 |
+| List`<String>` | 服务名列表 |
 
 <font size=5>**错误编码**</font>
 
@@ -227,13 +227,13 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| serviceTypes | List<String> | RequestBody | 是 | 服务类型。取值：<br>`service` 业务服务<br>`gateway` 网关服务 |
+| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service` 业务服务<br>`gateway` 网关服务 |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| List<String> | 服务名列表 |
+| List`<String>` | 服务名列表 |
 
 <font size=5>**错误编码**</font>
 
@@ -522,7 +522,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Xml | UUId |
+| String | UUId |
 
 <font size=5>**错误编码**</font>
 
@@ -573,7 +573,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Boolean | 操作结果 |
+| boolean | 操作结果 |
 
 <font size=5>**错误编码**</font>
 
@@ -625,7 +625,7 @@ DELETE
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Boolean | 操作结果 |
+| boolean | 操作结果 |
 
 <font size=5>**错误编码**</font>
 
@@ -667,7 +667,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Boolean | 操作结果 |
+| boolean | 操作结果 |
 
 <font size=5>**错误编码**</font>
 
@@ -772,7 +772,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Boolean | 操作结果 |
+| boolean | 操作结果 |
 
 <font size=5>**错误编码**</font>
 
