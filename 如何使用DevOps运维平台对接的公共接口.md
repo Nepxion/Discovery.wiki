@@ -34,17 +34,15 @@
     - [创建故障转移](#创建故障转移)
     - [清除故障转移](#清除故障转移)
 - [网关动态路由接口](#网关动态路由接口)
-    - [查询网关路由](#查询网关路由)
-    - [更新网关路由](#更新网关路由)
-    - [清除网关路由](#清除网关路由)
+    - [查询网关动态路由](#查询网关动态路由)
+    - [更新网关动态路由](#更新网关动态路由)
+    - [清除网关动态路由](#清除网关动态路由)
 - [哨兵接口](#哨兵接口)
     - [查询哨兵规则](#查询哨兵规则)
     - [更新哨兵规则](#更新哨兵规则)
     - [清除哨兵规则](#清除哨兵规则)
 - [流量侦测接口](#流量侦测接口)
     - [流量侦测](#流量侦测)
-- [Git信息接口](#Git信息接口)
-    - [获取Git信息](#获取Git信息)
 
 文档只列出部分重要和常用的接口，更多接口请访问控制台的 [http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html)
 
@@ -1454,9 +1452,92 @@ POST
 
 # 网关动态路由接口
 
-## 查询网关路由
-## 更新网关路由
-## 清除网关路由
+## 查询网关动态路由
+
+## 更新网关动态路由
+<font size=5>**描述**</font>
+
+更新网关动态路由
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/route/remote/update/{gatewayType}/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| gatewayType | String | PathVariable | 是 | 网关类型。取值：<br>`spring-cloud-gateway` 网关Spring Cloud Gateway<br>`zuul` 网关Netflix Zuul |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 网关名 |
+| route | String | RequestBody | 是 | 网关动态路由值 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① Spring Cloud Gateway网关动态路由
+```
+[
+    {
+        "id": "route0", 
+        "uri": "lb://discovery-guide-service-a", 
+        "predicates": [
+            "Path=/discovery-guide-service-a/**,/x/**,/y/**"
+        ], 
+        "filters": [
+            "StripPrefix=1"
+        ], 
+        "order": 0,
+        "metadata": {}
+    }
+]
+```
+
+② Zuul网关动态路由
+```
+[
+    {
+        "id": "route0",
+        "serviceId": "discovery-guide-service-a",
+        "path": "/discovery-guide-service-a/**"
+    },
+    {
+        "id": "route1",
+        "serviceId": "discovery-guide-service-a",
+        "path": "/x/**"
+    },
+    {
+        "id": "route2",
+        "serviceId": "discovery-guide-service-a",
+        "path": "/y/**"
+    }
+]
+```
+
+[返回目录](#目录)
+
+## 清除网关动态路由
 
 # 哨兵接口
 
@@ -1515,6 +1596,3 @@ GET
 
 ## 流量侦测
 
-# Git信息接口
-
-## 获取Git信息
