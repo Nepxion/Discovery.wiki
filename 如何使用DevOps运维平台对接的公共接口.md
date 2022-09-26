@@ -517,17 +517,225 @@ GET
 [返回目录](#目录)
 
 ## 查询规则配置对象
+<font size=5>**描述**</font>
+
+根据组名和服务名，查询配置中心的规则配置对象`RuleEntity`，该对象只适用于蓝绿灰度发布，无损下线黑名单，故障转移
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/remote/view-rule-entity/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，可用于其它规则配置 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Json | 规则配置对象 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 更新规则配置
+<font size=5>**描述**</font>
 
+根据组名和服务名，更新配置中心的规则配置
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/remote/update/{group}/{serviceId}/{formatType}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，可用于其它规则配置 |
+| formatType | String | PathVariable | 是 | 配置类型<br>xml<br>json<br>yaml<br>properties<br>html<br>text |
+| config | String | RequestBody | 是 | 规则配置内容 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 更新规则配置对象
+<font size=5>**描述**</font>
 
+根据组名和服务名，更新配置中心的规则配置对象
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/remote/update-rule-entity/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名<br>全局配置下，服务名用组名来代替<br>服务名加指定后缀，可用于其它规则配置 |
+| ruleEntity | RuleEntity | RequestBody | 是 | 规则配置对象 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| boolean | 操作结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 解析规则配置内容成对象
+<font size=5>**描述**</font>
 
+解析规则配置内容成对象`RuleEntity`
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/parse
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| config | Xml | RequestBody | 是 | 组名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Json | 规则配置对象 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 反解析规则配置对象成内容
+<font size=5>**描述**</font>
+
+反解析规则配置对象`RuleEntity`成内容
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/config/deparse
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| ruleEntity | RuleEntity | RequestBody | 是 | 组名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Xml | 规则配置内容 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 # 策略接口
 
