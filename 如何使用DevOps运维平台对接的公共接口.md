@@ -1791,7 +1791,7 @@ POST
   "portal": "",
   "path": "",
   "service": [],
-  "header": {"xyz": "1"}
+  "header": {}
 }
 ```
 ① `protocol`协议类型，取值`http`或者`https`
@@ -1803,9 +1803,9 @@ POST
 - 当以网关为入口时，`path`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
 - 当以服务为入口时，`path`为服务调用上下文路径。如果为对其进行配置，则留空
 
-④ `service`路由服务列表
+④ `service`路由服务列表，可以留空或者删除
 
-⑤ `service`Header列表
+⑤ `service`Header列表，可以留空或者删除
 
 <font size=5>**返回参数**</font>
 
