@@ -1788,19 +1788,19 @@ POST
 ```
 {
   "protocol": "http",
-  "portalId": "",
-  "contextPath": "",
+  "portal": "",
+  "path": "",
   "service": []
 }
 ```
 ① `protocol`协议类型，取值`http`或者`https`
 
-② `portalId`入口服务名，支持网关和服务两种入口方式
+② `portal`入口服务名，支持网关和服务两种入口方式
 
-③ `contextPath`上下文路径
+③ `path`网关路由转发路径或者服务调用上下文路径
 
-- 当以网关为入口时，`contextPath`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
-- 当以服务为入口时，`contextPath`为服务调用上下文路径。如果为对其进行配置，则留空
+- 当以网关为入口时，`path`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
+- 当以服务为入口时，`path`为服务调用上下文路径。如果为对其进行配置，则留空
 
 ④ `service`路由服务列表
 
@@ -1831,8 +1831,8 @@ POST
 ```
 {
   "protocol": "http",
-  "portalId": "discovery-guide-gateway",
-  "contextPath": "discovery-guide-service-a",
+  "portal": "discovery-guide-gateway",
+  "path": "discovery-guide-service-a",
   "service": ["discovery-guide-service-b"]
 }
 ```
@@ -1851,8 +1851,8 @@ POST
 ```
 {
   "protocol": "http",
-  "portalId": "discovery-guide-service-a",
-  "contextPath": "",
+  "portal": "discovery-guide-service-a",
+  "path": "",
   "service": ["discovery-guide-service-b"]
 }
 ```
