@@ -1793,20 +1793,14 @@ POST
   "services": ""
 }
 ```
-
-① `protocol`协议类型，取值`http`或者`https`
-
-② `portalId`入口服务名，支持网关和服务两种入口方式
-
-③ `contextPath`上下文路径
-
-- 当以网关为入口时，`contextPath`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
-- 当以服务为入口时，`contextPath`为服务调用上下文路径。如果为对其进行配置，则留空
-
-④ `services`路由服务列表
-
-- 当以网关为入口时，`services`可以留空。如果多个，用分号“;”分隔
-- 当以服务为入口时，`services`至少一个。如果多个，用分号“;”分隔
+- `protocol`协议类型，取值`http`或者`https`
+- `portalId`入口服务名，支持网关和服务两种入口方式
+- `contextPath`上下文路径
+    - 当以网关为入口时，`contextPath`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
+    - 当以服务为入口时，`contextPath`为服务调用上下文路径。如果为对其进行配置，则留空
+- `services`路由服务列表
+    - 当以网关为入口时，`services`可以留空。如果多个，用分号“;”分隔
+    - 当以服务为入口时，`services`至少一个。如果多个，用分号“;”分隔
 
 <font size=5>**返回参数**</font>
 
