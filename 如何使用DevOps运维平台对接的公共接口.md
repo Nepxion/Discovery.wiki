@@ -42,7 +42,7 @@
     - [更新哨兵规则](#更新哨兵规则)
     - [清除哨兵规则](#清除哨兵规则)
 - [流量侦测接口](#流量侦测接口)
-    - [流量侦测](#流量侦测)
+    - [流量侦测调试](#流量侦测调试)
 
 文档只列出部分重要和常用的接口，更多接口请访问控制台的 [http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html)
 
@@ -1724,7 +1724,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/sentinel//remote/clear/{ruleType}/{group}/{serviceId}
+http://localhost:6001/sentinel/remote/clear/{ruleType}/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1763,5 +1763,111 @@ POST
 
 # 流量侦测接口
 
-## 流量侦测
+## 流量侦测调试
+<font size=5>**描述**</font>
 
+侦测调试全链路路由
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/inspector/inspect
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| inspectorDebugEntity | InspectorDebugEntity | RequestBody | 是 | 侦测调试对象 |
+
+`InspectorDebugEntity`格式
+```
+{
+  "protocol": "http",
+  "portalId": "",
+  "contextPath": "",
+  "services": ""
+}
+```
+
+① `protocol`协议类型，取值`http`或者`https`
+
+② `portalId`入口服务名，支持网关和服务两种入口方式
+
+③ `contextPath`上下文路径
+
+- 当以网关为入口时，`contextPath`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
+- 当以服务为入口时，`contextPath`为服务调用上下文路径。如果为对其进行配置，则留空
+
+④ `services`路由服务列表
+
+- 当以网关为入口时，`services`可以留空。如果多个，用分号“;”分隔
+- 当以服务为入口时，`services`至少一个。如果多个，用分号“;”分隔
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 侦测调试路由 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① 以网关为入口进行侦测调试
+
+输入`InspectorDebugEntity`对象内容
+```
+{
+  "protocol": "http",
+  "portalId": "discovery-guide-gateway",
+  "contextPath": "discovery-guide-service-a",
+  "services": "discovery-guide-service-b"
+}
+```
+返回
+[ID=discovery-guide-gateway][UID=20220927-111127-875-1354-367-132][T=gateway][P=Nacos][H=192.168.31.237:5001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=30186d59ee6e0633][SID=5c2094901666a0ee] 
+-> [ID=discovery-guide-service-a][UID=20220927-111127-898-7896-282-453][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=dev][E=env1][Z=zone1][G=discovery-guide-group][A=true][TID=30186d59ee6e0633][SID=65bcb084e10fe9d0] 
+-> [ID=discovery-guide-service-b][UID=20220927-111127-603-9037-746-402][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=qa][E=env1][Z=zone1][G=discovery-guide-group][A=false][TID=30186d59ee6e0633][SID=d032cb9f094bf411]
+```
+
+从返回结果查看，从入口服务`discovery-guide-service-a`上侦测调试服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列信息是否负荷预期，但不包括入口服务本身
+
+② 以服务为入口进行侦测调试
+
+输入`InspectorDebugEntity`对象内容
+```
+{
+  "protocol": "http",
+  "portalId": "discovery-guide-service-a",
+  "contextPath": "",
+  "services": "discovery-guide-service-b"
+}
+```
+返回
+[ID=discovery-guide-service-a][UID=20220927-111127-898-7896-282-453][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=dev][E=env1][Z=zone1][G=discovery-guide-group][A=true][TID=f953d0cb282ce160][SID=cb45020a6275e68d] 
+-> [ID=discovery-guide-service-b][UID=20220927-111127-603-9037-746-402][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=qa][E=env1][Z=zone1][G=discovery-guide-group][A=false][TID=f953d0cb282ce160][SID=ee2ae1d457cd8c98]
+```
+
+从返回结果查看，从入口服务`discovery-guide-service-a`上侦测调试服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列信息是否负荷预期，但不包括入口服务本身
+
+[返回目录](#目录)
+
+<br><br><br>
+<p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
+
+<a href="https://github.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/github.png"></a>&nbsp;  <a href="https://gitee.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/gitee.png"></a>&nbsp;  <a href="https://search.maven.org/search?q=g:com.nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/maven.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/wechat.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/wechat.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/dingding.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/dingding.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/gongzhonghao.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/gongzhonghao.png"></a>&nbsp;  <a href="mailto:1394997@qq.com" tppabs="#"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/email.png"></a>
+
+![Total visits](https://visitor-badge.laobi.icu/badge?page_id=Nepxion&title=total%20visits)
