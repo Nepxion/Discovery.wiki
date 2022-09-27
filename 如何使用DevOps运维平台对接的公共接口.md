@@ -795,7 +795,7 @@ POST
 
 <font size=5>**示例**</font>
 
-- 兜底规则策略
+① 兜底规则策略
 
 输入`ConditionStrategy`对象内容
 ```
@@ -813,7 +813,7 @@ POST
 </rule>
 ```
 
-- 蓝绿规则策略
+② 蓝绿规则策略
 
 输入`ConditionStrategy`对象内容
 ```
@@ -851,7 +851,7 @@ POST
 </rule>
 ```
 
-- 灰度规则策略
+③ 灰度规则策略
 
 输入`ConditionStrategy`对象内容
 ```
@@ -893,7 +893,7 @@ POST
 </rule>
 ```
 
-- 混合蓝绿灰度 + 内置Header规则策略
+④ 混合蓝绿灰度 + 内置Header规则策略
 
 使用时候，请删除中文注释，否则会报错
 
