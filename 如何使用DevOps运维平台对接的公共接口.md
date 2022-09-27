@@ -410,7 +410,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Map`<String, List<InstanceEntity>>` | 服务名对应实例列表的Map |
+| Map`<String, List<InstanceEntity>>` | 服务名对应实例列表的哈希表 |
 
 <font size=5>**错误编码**</font>
 
@@ -1894,7 +1894,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| service | List<String> | RequestBody | 是 | 侦测服务列表 |
+| service | List`<String>` | RequestBody | 是 | 侦测服务列表 |
 
 侦测服务列表，参考[控制台为起点的流量侦测调试](#控制台为起点的流量侦测调试)
 
