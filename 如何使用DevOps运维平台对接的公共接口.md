@@ -1805,7 +1805,7 @@ POST
 
 ④ `service`路由服务列表，可以留空或者删除
 
-⑤ `service`Header列表，可以留空或者删除
+⑤ `service`Header哈希表，可以留空或者删除
 
 <font size=5>**返回参数**</font>
 
