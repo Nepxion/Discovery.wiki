@@ -1800,7 +1800,7 @@ POST
 
 ③ `path`网关路由转发路径或者服务调用上下文路径
 
-- 当以网关为入口时，`path`为网关路由转发路径。如果未对`/inspector/inspect`配置网关路由转发路径，则由网关后第一个服务名来代替
+- 当以网关为入口时，`path`为网关路由转发路径
 - 当以服务为入口时，`path`为服务调用上下文路径`ContextPath`。如果服务未对其进行配置，则留空
 
 ④ `service`路由服务的列表，可以留空或者删除
@@ -1828,6 +1828,8 @@ POST
 ① 以网关为入口进行侦测调试
 
 输入`InspectorDebugEntity`对象内容
+
+如果网关对服务`discovery-guide-service-a`的路由转发路径配置为`/discovery-guide-service-a/**`
 ```
 {
   "protocol": "http",
@@ -1837,17 +1839,6 @@ POST
   "header": {"xyz": "1"}
 }
 ```
-如果网关路由转发路径对`discovery-guide-service-a`配置为`/abc/**`，上述对象内容，需要改为
-```
-{
-  "protocol": "http",
-  "portal": "discovery-guide-gateway",
-  "path": "/abc/**",
-  "service": ["discovery-guide-service-b"],
-  "header": {"xyz": "1"}
-}
-```
-
 返回
 ```
 [ID=discovery-guide-gateway][UID=20220927-111127-875-1354-367-132][T=gateway][P=Nacos][H=192.168.31.237:5001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=30186d59ee6e0633][SID=5c2094901666a0ee] 
