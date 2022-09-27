@@ -1883,7 +1883,7 @@ http://网关地址:网关端口/网关路由转发路径/inspector/inspect-serv
 
 服务为入口
 ```
-http://服务地址:服务端口/inspector/inspect-service
+http://服务地址:服务端口/服务调用上下文路径/inspector/inspect-service
 ```
 
 <font size=5>**请求类型**</font>
