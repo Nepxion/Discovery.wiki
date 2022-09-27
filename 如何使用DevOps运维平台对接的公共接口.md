@@ -1804,8 +1804,8 @@ POST
 
 ④ `service`路由服务列表
 
-- 当以网关为入口时，`service`可以留空
-- 当以服务为入口时，`service`至少一个
+- 当以网关为入口时，`service`里服务可以留空
+- 当以服务为入口时，`service`里服务至少一个
 
 <font size=5>**返回参数**</font>
 
