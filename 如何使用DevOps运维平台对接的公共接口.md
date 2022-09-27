@@ -1837,6 +1837,17 @@ POST
   "header": {"xyz": "1"}
 }
 ```
+如果网关路由转发路径对`discovery-guide-service-a`配置为`/abc/**`，上述对象内容，需要改为
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-gateway",
+  "path": "/abc/**",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"}
+}
+```
+
 返回
 ```
 [ID=discovery-guide-gateway][UID=20220927-111127-875-1354-367-132][T=gateway][P=Nacos][H=192.168.31.237:5001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=30186d59ee6e0633][SID=5c2094901666a0ee] 
