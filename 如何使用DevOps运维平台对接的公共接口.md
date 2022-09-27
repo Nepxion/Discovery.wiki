@@ -1790,7 +1790,8 @@ POST
   "protocol": "http",
   "portal": "",
   "path": "",
-  "service": []
+  "service": [],
+  "header": {"xyz": "1"}
 }
 ```
 ① `protocol`协议类型，取值`http`或者`https`
@@ -1803,6 +1804,8 @@ POST
 - 当以服务为入口时，`path`为服务调用上下文路径。如果为对其进行配置，则留空
 
 ④ `service`路由服务列表
+
+⑤ `service`Header列表
 
 <font size=5>**返回参数**</font>
 
@@ -1830,7 +1833,8 @@ POST
   "protocol": "http",
   "portal": "discovery-guide-gateway",
   "path": "discovery-guide-service-a",
-  "service": ["discovery-guide-service-b"]
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"}
 }
 ```
 返回
@@ -1850,7 +1854,8 @@ POST
   "protocol": "http",
   "portal": "discovery-guide-service-a",
   "path": "",
-  "service": ["discovery-guide-service-b"]
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"}
 }
 ```
 返回
