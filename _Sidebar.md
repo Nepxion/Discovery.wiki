@@ -51,6 +51,9 @@
 * 多活单元化
     * [如何落地基于区域维度的多活单元化方案](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%90%BD%E5%9C%B0%E5%9F%BA%E4%BA%8E%E5%8C%BA%E5%9F%9F%E7%BB%B4%E5%BA%A6%E7%9A%84%E5%A4%9A%E6%B4%BB%E5%8D%95%E5%85%83%E5%8C%96%E6%96%B9%E6%A1%88)
 
+* 流量侦测
+    * [如何使用全链路流量侦测](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%A8%E9%93%BE%E8%B7%AF%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B#%E5%85%A8%E9%93%BE%E8%B7%AF%E6%8E%A7%E5%88%B6%E5%8F%B0%E4%B8%BA%E8%B5%B7%E7%82%B9%E7%9A%84%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B%E8%B0%83%E8%AF%95)
+
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E9%99%90%E6%B5%81%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7%E6%9D%83%E9%99%90%E7%9A%84%E8%AE%A2%E9%98%85)
     * [如何实现基于Sentinel LimitApp扩展的防护](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8ESentinel-LimitApp%E6%89%A9%E5%B1%95%E7%9A%84%E9%98%B2%E6%8A%A4)
