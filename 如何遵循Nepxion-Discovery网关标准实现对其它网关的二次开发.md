@@ -1,1 +1,3 @@
+目前Nepxion Discovery支持Spring Cloud Gateway和Netflix Zuul实现对Spring Cloud服务全链路流量管控的功能，如果使用者希望把这个功能逻辑和标准移植到其它网关上，参考如下
+
 #
