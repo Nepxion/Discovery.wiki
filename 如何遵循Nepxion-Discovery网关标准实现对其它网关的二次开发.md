@@ -16,7 +16,7 @@
 ## 流量管控规则解析模块
 ① StrategyWrapper封装流量管控的解析逻辑
 
-其它网关如果也是Java网关，重用StrategyWrapper逻辑即可
+- 其它网关如果也是Java网关，重用StrategyWrapper逻辑即可
 
 ## 全链路流量管控Header传递模块
 ① AbstractGatewayStrategyRouteFilter
@@ -57,4 +57,4 @@
 ### 异步模块
 Discovery Agent上增加网关异步的支持
 
-参考 https://github.com/Nepxion/DiscoveryAgent/blob/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway/
+- 参考 https://github.com/Nepxion/DiscoveryAgent/blob/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway/
