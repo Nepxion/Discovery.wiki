@@ -19,7 +19,7 @@ String routeVersion = strategyContextHolder.getRouteVersion();
 ```
 
 # 中间件流量管控自定义规则
-支持实现中间件自定义规则，例如，把规则存在Nacos配置中心，根据不同的业务参数（Header/Parameter/Cookie）驱动，选择Queue。使用者也可以使用Apollo、Consul、Etcd、Redis、Zookeeper作为管控规则的存储标的
+支持实现中间件自定义规则，例如，把规则存在Nacos配置中心，实现订阅后通过Caffeine组件进行缓存。根据不同的业务参数（Header/Parameter/Cookie）驱动，选择Queue。使用者也可以使用Apollo、Consul、Etcd、Redis、Zookeeper作为管控规则的存储标的
 ```java
 public class ZuulStrategyRouteNacosProcessor extends NacosProcessor {
     @Autowired
@@ -50,3 +50,4 @@ public class ZuulStrategyRouteNacosProcessor extends NacosProcessor {
     }
 }
 ```
+如果使用者对存储字符串格式的规则不满意，可以复制PluginCache.java，改造成规则对象缓存方式，参考RuleCache.java
