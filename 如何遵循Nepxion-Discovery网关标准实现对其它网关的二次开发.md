@@ -21,6 +21,7 @@
 ① AbstractGatewayStrategyRouteFilter
 
 - `filterOrder`需要设置合适的值，一般是把过滤器放在处理外部Header网关内置过滤器之后
+
 -　`gatewayHeaderPriority`和`gatewayOriginalHeaderIgnored`开关逻辑
     - `gatewayHeaderPriority`开关逻辑，举例，版本蓝绿Header`n-d-version`可以由网关本身从配置中心的规则获取并解析出来，被全链路传递下去，但是版本蓝绿Header也可以从网关外部传入（Postman上设置并传入）。`gatewayHeaderPriority`如果设置`true`，表示优先取值配置中心的值，如果没有配置，则取值外部传入的值，如果设置`false`逻辑刚好相反
     - `gatewayOriginalHeaderIgnored`开关逻辑，举例，当`gatewayHeaderPriority`为`true`，如果`gatewayOriginalHeaderIgnored`设置为`true`，表示配置中心未设置版本蓝绿Header`n-d-version`的值，而外部却传入该值，那么网关拒绝这个外部传入的值，反之则接受
