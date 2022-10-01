@@ -26,4 +26,11 @@
     - `gatewayOriginalHeaderIgnored`开关逻辑，举例，当`gatewayHeaderPriority`为`true`，如果`gatewayOriginalHeaderIgnored`设置为`true`，表示配置中心未设置版本蓝绿Header`n-d-version`的值，而外部却传入该值，那么网关拒绝这个外部传入的值，反之则接受
     - 上述两个开关的逻辑实现，参考`GatewayStrategyFilterResolver`
 - `gatewayCoreHeaderTransmissionEnabled`开关逻辑，全局订阅下，用户可能不需要全链路传递流量管控Header，通过该开关设置`false`关闭Header传递
-
+- 需要对`ServerWebExchange`对象实现上下文缓存和清除，该对象一般包含HttpRequest。清除逻辑，参考DefaultGatewayStrategyClearFilter，注意，优先级应该调到最低
+- 自身属性Header的处理逻辑
+    - 需要对Group逻辑的处理，分域网关和非域网两种方式，具体参考代码上的注释
+    - 需要对服务自身关键属性的传递，以便作为监控埋点和熔断等功能的使用
+- 流量管控Header的处理逻辑
+    - 需要对环境流量管控Header特殊处理，env驱动需要依赖外部传值，所以始终必须以外部传值为优先
+    - 需要把配置中心规则上配置的内置Header进行处理，内置Header适用于定时服务没外部业务Header的传入场景
+    - 需要进行十四个流量管控Header的处理
