@@ -11,7 +11,10 @@
 
 # 其它网关二次开发
 
-参考 https://github.com/Nepxion/Discovery/blob/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway
+请参考如下
+
+- Github Code ：[Spring Cloud Gateway实现](https://github.com/Nepxion/Discovery/blob/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway)
+- Gitee Code ：[Spring Cloud Gateway实现](https://gitee.com/nepxion/Discovery/tree/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway)
 
 ## 流量管控规则解析模块
 ① StrategyWrapper封装流量管控的解析逻辑
@@ -57,4 +60,7 @@
 ### 异步模块
 Discovery Agent上增加网关异步的支持
 
-- 参考 https://github.com/Nepxion/DiscoveryAgent/blob/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway/
+参考如下 
+
+- Github Code ：[Spring Cloud Gateway Agent实现](https://github.com/Nepxion/DiscoveryAgent/blob/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway/)
+- Gitee Code ：[Spring Cloud Gateway Agent实现](https://gitee.com/nepxion/DiscoveryAgent/tree/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway)
