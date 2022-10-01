@@ -17,3 +17,36 @@ private StrategyContextHolder strategyContextHolder;
 
 String routeVersion = strategyContextHolder.getRouteVersion();
 ```
+
+# 中间件流量管控自定义规则
+支持实现中间件自定义规则，例如，把规则存在Nacos配置中心，根据不同的业务参数（Header/Parameter/Cookie）驱动，选择Queue。使用者也可以使用Apollo、Consul、Etcd、Redis、Zookeeper作为管控规则的存储标的
+```java
+public class ZuulStrategyRouteNacosProcessor extends NacosProcessor {
+    @Autowired
+    private PluginAdapter pluginAdapter;
+
+    @Autowired
+    private PluginCache pluginCache;
+
+    @Override
+    public String getGroup() {
+        return pluginAdapter.getGroup();
+    }
+
+    @Override
+    public String getDataId() {
+        return pluginAdapter.getServiceId() + "-" + "rocketmq";
+    }
+
+    @Override
+    public String getDescription() {
+        return "RocketMQ Gray";
+    }
+
+    @Override
+    public void callbackConfig(String config) {
+        // 订阅到中间件流量管控规则，缓存到本地
+        pluginCache.put("rocketmq", config);
+    }
+}
+```
