@@ -88,6 +88,8 @@
 
 ## 二次开发篇
 
+* [如何自定义重用框架内置的Swagger模块](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E9%81%B5%E5%BE%AANepxion-Discovery%E7%BD%91%E5%85%B3%E6%A0%87%E5%87%86%E5%AE%9E%E7%8E%B0%E5%AF%B9%E5%85%B6%E5%AE%83%E7%BD%91%E5%85%B3%E7%9A%84%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91)
+
 ## 升级篇
 
 * [如何解决从Spring Cloud低版本升级到Spring Cloud 202x版不兼容的问题](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E4%BB%8ESpring-Cloud%E4%BD%8E%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7%E5%88%B0Spring-Cloud-202x%E7%89%88%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%9A%84%E9%97%AE%E9%A2%98)
