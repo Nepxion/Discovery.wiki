@@ -10,23 +10,23 @@
 
 # 其它网关二次开发
 
-参考https://github.com/Nepxion/Discovery/blob/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway
+参考 https://github.com/Nepxion/Discovery/blob/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway
 
-## 流量管控规则的解析
+## 流量管控规则解析模块
 ① StrategyWrapper封装流量管控的解析逻辑
 
 其它网关如果也是Java网关，重用StrategyWrapper逻辑即可
 
-## 全链路流量管控Header的传递
+## 全链路流量管控Header传递模块
 ① AbstractGatewayStrategyRouteFilter
 
 - `filterOrder`需要设置合适的值，一般是把过滤器放在处理外部Header网关内置过滤器之后
 - `gatewayHeaderPriority`和`gatewayOriginalHeaderIgnored`开关逻辑
-    - `gatewayHeaderPriority`开关逻辑，举例，版本蓝绿Header`n-d-version`可以由网关本身从配置中心的规则获取并解析出来，被全链路传递下去，但是版本蓝绿Header也可以从网关外部传入（Postman上设置并传入）。`gatewayHeaderPriority`如果设置`true`，表示优先取值配置中心的值，如果没有配置，则取值外部传入的值，如果设置`false`逻辑刚好相反
-    - `gatewayOriginalHeaderIgnored`开关逻辑，举例，当`gatewayHeaderPriority`为`true`，如果`gatewayOriginalHeaderIgnored`设置为`true`，表示配置中心未设置版本蓝绿Header`n-d-version`的值，而外部却传入该值，那么网关拒绝这个外部传入的值，反之则接受
+    - `gatewayHeaderPriority`开关逻辑，举例，版本蓝绿Header`n-d-version`可以由网关本身从配置中心的规则获取并解析出来，被全链路传递下去，但是版本蓝绿Header也可以从网关外部传入（Postman上设置并传入）。`gatewayHeaderPriority`如果设置true，表示优先取值配置中心的值，如果没有配置，则取值外部传入的值，如果设置false，逻辑刚好相反
+    - `gatewayOriginalHeaderIgnored`开关逻辑，举例，当`gatewayHeaderPriority`为true，如果`gatewayOriginalHeaderIgnored`设置为true，表示配置中心未设置版本蓝绿Header`n-d-version`的值，而外部却传入该值，那么网关拒绝这个外部传入的值，反之则接受
     - 上述两个开关的逻辑实现，参考`GatewayStrategyFilterResolver`
-- `gatewayCoreHeaderTransmissionEnabled`开关逻辑，全局订阅下，用户可能不需要全链路传递流量管控Header，通过该开关设置`false`关闭Header传递
-- 需要对`ServerWebExchange`对象实现上下文缓存和清除，该对象一般包含HttpRequest。清除逻辑，参考DefaultGatewayStrategyClearFilter，注意，优先级应该调到最低
+- `gatewayCoreHeaderTransmissionEnabled`开关逻辑，全局订阅下，用户可能不需要全链路传递流量管控Header，通过该开关设置false，关闭Header传递
+- 需要对ServerWebExchange对象实现上下文缓存和清除，该对象一般包含HttpRequest。清除逻辑，参考DefaultGatewayStrategyClearFilter，注意，优先级应该调到最低
 - 自身属性Header的处理逻辑
     - 需要对Group逻辑的处理，分域网关和非域网两种方式，具体参考代码上的注释
     - 需要对服务自身关键属性的传递，以便作为监控埋点和熔断等功能的使用
@@ -37,9 +37,9 @@
 
 ② DefaultGatewayStrategyRouteFilter封装流量管控Header与上下文的结合逻辑
 
-流量管控Header与上下文的结合逻辑，流量管控Header是取值外部Header的值，还是取值配置中心的值
+- 流量管控Header与上下文的结合逻辑，流量管控Header是取值外部Header的值，还是取值配置中心的值
 
-③ 网关动态路由功能模块
+### 网关动态路由模块
 
 如果第三方网关已经具备相关的能力和界面，已经不用实现。如果希望通过Nepxion Discovery六大配置中心的功能块来管理第三方网关的动态路由功能，请参考包目录
 
@@ -47,8 +47,13 @@
 - `event`网关动态路由规则增/删/改的事件
 - `proccessor`网关动态路由适配Nepxion Discovery六大配置中心
 
-④ 网关监控功能模块
+### 网关监控模块
 
 把相关埋点输入到日志和调用链，请参考包目录
 
 - `monitor`
+
+### 异步模块
+Discovery Agent上增加网关异步的支持
+
+参考 https://github.com/Nepxion/DiscoveryAgent/blob/master/discovery-agent-starter-plugin-strategy/src/main/java/com/nepxion/discovery/agent/plugin/strategy/gateway/
