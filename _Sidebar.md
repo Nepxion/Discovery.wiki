@@ -88,7 +88,7 @@
 
 ## 二次开发篇
 
-* [如何自定义重用框架内置的Swagger模块](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E9%81%B5%E5%BE%AANepxion-Discovery%E7%BD%91%E5%85%B3%E6%A0%87%E5%87%86%E5%AE%9E%E7%8E%B0%E5%AF%B9%E5%85%B6%E5%AE%83%E7%BD%91%E5%85%B3%E7%9A%84%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91)
+* [如何遵循Nepxion-Discovery网关标准实现对其它网关的二次开发](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E9%81%B5%E5%BE%AANepxion-Discovery%E7%BD%91%E5%85%B3%E6%A0%87%E5%87%86%E5%AE%9E%E7%8E%B0%E5%AF%B9%E5%85%B6%E5%AE%83%E7%BD%91%E5%85%B3%E7%9A%84%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91)
 
 ## 升级篇
 
