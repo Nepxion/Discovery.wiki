@@ -11,7 +11,7 @@
 
 # 其它网关二次开发
 
-请参考如下
+参考如下
 
 - Github Code ：[Spring Cloud Gateway实现](https://github.com/Nepxion/Discovery/blob/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway)
 - Gitee Code ：[Spring Cloud Gateway实现](https://gitee.com/nepxion/Discovery/tree/6.x.x/discovery-plugin-strategy/discovery-plugin-strategy-starter-gateway)
