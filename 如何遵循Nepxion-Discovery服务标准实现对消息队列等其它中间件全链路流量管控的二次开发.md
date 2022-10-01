@@ -9,8 +9,8 @@ private PluginAdapter pluginAdapter;
 String version = pluginAdapter.getVersion();
 ```
 
-# 中间件流量管控绑定流量管控规则
-支持实现中间件根据动态流量管控规则来实施流量管控，例如，根据不同的版本流量管控规则差异化的选择消息队列的Queue，发生消息之前，先获取到版本流量管控规则，选择Queue。使用者也可以跟区域、环境、可用区等其它维度进行绑定
+# 中间件流量管控绑定路由规则
+支持实现中间件根据动态路由规则来实施流量管控，例如，根据不同的版本路由规则差异化的选择消息队列的Queue，发生消息之前，先获取到版本路由规则，选择Queue。使用者也可以跟区域、环境、可用区等其它维度进行绑定
 ```java
 @Autowired
 private StrategyContextHolder strategyContextHolder;
