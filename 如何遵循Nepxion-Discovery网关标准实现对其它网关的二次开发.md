@@ -1,6 +1,6 @@
 目前Nepxion Discovery支持Spring Cloud Gateway和Netflix Zuul实现对Spring Cloud服务全链路流量管控的功能，如果使用者希望把这个功能逻辑和标准移植到其它网关上，参考如下
 
-# Nepxion Discovery网关功能
+# Nepxion Discovery网关
 - 支持网关对流量管控规则的解析
 - 支持网关过滤器实现全链路流量管控Header的传递
 - 支持网关实现对流量管控规则等相关埋点在监控平台（例如，SkyWalking/Jaeger）的输出
