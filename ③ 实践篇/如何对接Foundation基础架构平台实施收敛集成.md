@@ -8,7 +8,7 @@
     - [ApplicationContextInitializer方式收敛集成](#ApplicationContextInitializer方式收敛集成)
     - [EnvironmentPostProcessor方式收敛集成](#EnvironmentPostProcessor方式收敛集成)
     - [业务部门使用](#业务部门使用)
-- [商业版Nepxion Polaris解决方案](#商业版Nepxion-Polaris解决方案)
+- [商业版解决方案](#商业版解决方案)
 
 Nepxion Discovery组件集成和配置开关的用法都是开放式
 
@@ -285,7 +285,7 @@ public class PolarisServiceEnvironmentPostProcessor implements EnvironmentPostPr
 spring.application.strategy.version.failover.enabled=true
 ```
 
-# 商业版Nepxion Polaris解决方案
+# 商业版解决方案
 上述提到方式，商业版Nepxion Polaris有更完整更具特色的企业级解决方案，功能也更加强大，稍微举两个小例子
 
 - 支持在不同的环境下，开关的开启和关闭，例如，在生产环境打开版本故障转移功能，在测试环境关闭版本故障转移功能，不需要业务部门去做配置
