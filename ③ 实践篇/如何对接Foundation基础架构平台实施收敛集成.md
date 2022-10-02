@@ -3,7 +3,7 @@
     - [父Pom收敛集成](#父Pom收敛集成)
     - [服务端收敛集成](#服务端收敛集成)
     - [网关端收敛集成](#网关端收敛集成)
-    - [业务部门使用](#业务部门使用)
+    - [业务部门引入](#业务部门引入)
 - [配置开关的收敛集成](#配置开关的收敛集成)
     - [ApplicationContextInitializer方式收敛集成](#ApplicationContextInitializer方式收敛集成)
     - [EnvironmentPostProcessor方式收敛集成](#EnvironmentPostProcessor方式收敛集成)
@@ -180,7 +180,7 @@ Nepxion Discovery组件集成和配置开关的用法都是开放式
 </project>
 ```
 
-## 业务部门使用
+## 业务部门引入
 业务部门引入可以选择如下两种方式之一
 - 业务部门`parent`pom继承引入`polaris-parent`pom的方式，引入`polaris-service`和`parent-gateway`两个组件，不需要指定它们的版本号
 - 业务部门直接引入`polaris-service`和`parent-gateway`两个组件，需要分别指定它们的版本号
