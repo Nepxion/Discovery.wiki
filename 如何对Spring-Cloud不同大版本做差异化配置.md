@@ -1,3 +1,12 @@
+# Spring Cloud Greenwich版
+
+## Spring Cloud服务兼容
+是否允许定义重名的Bean对象覆盖原有的Bean，如果有多个同名Bean，必须在Spring Cloud服务加上如下配置
+```
+# 解决同名Bean覆盖的问题。支持G版或更高版本的配置，其它版本不需要该行配置
+spring.main.allow-bean-definition-overriding=true
+```
+
 # Spring Cloud Hoxton版
 
 ## Spring Cloud Gateway兼容
