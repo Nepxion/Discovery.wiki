@@ -11,17 +11,6 @@ spring.cloud.discovery.reactive.enabled=false
 无
 
 # Spring Cloud 2021版
-
-## 循环依赖
-```
-# 解决循环依赖的问题。支持2021.x或更高版本的配置，其它版本不需要该行配置
-spring.main.allow-circular-references=true
-```
-
-## Swagger兼容
-```
-# 解决Swaager不兼容问题。支持2021.x或更高版本的配置，其它版本不需要该行配置
-spring.mvc.pathmatch.matching-strategy=ant-path-matcher
-```
+无
 
 
