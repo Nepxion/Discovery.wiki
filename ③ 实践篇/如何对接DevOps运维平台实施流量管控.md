@@ -22,6 +22,7 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) 本文档只适用于Discovery 6.16.3及以上版本的集成方式
 
 # 对接DevOps运维平台架构方案
+
 ## 对接DevOps运维平台架构
 
 ① 控制台需要连接注册中心和配置中心
