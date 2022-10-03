@@ -194,7 +194,7 @@ spring.application.group.generator.length=15
 spring.application.group.generator.character=-
 ```
 
-此方式有一定风险，在服务名命名规范的公司里方可谨慎使用
+此方式有一定风险，在服务名命名规范的企业里方可谨慎使用
 
 基于时间戳格式的全局唯一版本号流量染色，有如下两种最佳实践，使用者根据企业现状，选择一种
 
