@@ -202,11 +202,11 @@ spring.application.group.generator.character=-
 
 基于时间戳格式的全局唯一版本号流量染色，有如下两种最佳实践，使用者根据企业现状，选择一种
 
-Git插件创建版本号（把版本号创建权力下放给基础架构）
+- Git插件创建版本号（把版本号创建权力下放给基础架构）
 
 服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567。运维平台不再需要加入启动参数`-Dmetadata.version=yyy`
 
-- 增加Git编译插件
+    - 增加Git编译插件
 
 ```xml
 <plugin>
@@ -229,7 +229,7 @@ Git插件创建版本号（把版本号创建权力下放给基础架构）
 </plugin>
 ```
 
-- 开启Git插件产生版本号的开关
+    - 开启Git插件产生版本号的开关
 
 ```
 # 开启和关闭使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为false
