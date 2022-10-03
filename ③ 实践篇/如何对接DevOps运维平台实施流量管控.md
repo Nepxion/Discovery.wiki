@@ -171,6 +171,8 @@ API网关 -> 服务A -> 服务B
 java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 ```
 
+① 组流量染色
+
 基于组的流量染色，可通过服务名前缀自动创建组名。这种方式需要具备一个前提，即服务名前缀都必须相同，例如，discovery-guide-service-a，discovery-guide-service-b
 
 通过如下配置进行设置
@@ -196,9 +198,11 @@ spring.application.group.generator.character=-
 
 此方式有一定风险，在服务名命名规范的企业里方可谨慎使用
 
+② 版本流量染色
+
 基于时间戳格式的全局唯一版本号流量染色，有如下两种最佳实践，使用者根据企业现状，选择一种
 
-① Git插件创建版本号（把版本号创建权力下放给基础架构）
+Git插件创建版本号（把版本号创建权力下放给基础架构）
 
 服务通过集成插件git-commit-id-plugin产生git信息文件的方式，获取git.commit.time（最后一次代码提交日期）加{git.total.commit.count}（总提交次数）来自动创建版本号，例如，20210601-567。运维平台不再需要加入启动参数`-Dmetadata.version=yyy`
 
@@ -232,7 +236,7 @@ spring.application.group.generator.character=-
 spring.application.git.generator.enabled=true
 ```
 
-② 运维平台创建版本号（把版本号创建权力下放给运维平台）
+运维平台创建版本号（把版本号创建权力下放给运维平台）
 
 运维平台决定版本号可以采用日期戳-序号的格式
 - 日期戳表示当天的日期
