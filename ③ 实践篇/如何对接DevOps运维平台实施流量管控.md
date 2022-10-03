@@ -171,6 +171,31 @@ API网关 -> 服务A -> 服务B
 java -jar -Dmetadata.group=xxx -Dmetadata.version=yyy abc.jar
 ```
 
+基于组的流量染色，可通过服务名前缀自动创建组名。这种方式需要具备一个前提，即服务名前缀都必须相同，例如，discovery-guide-service-a，discovery-guide-service-b
+
+通过如下配置进行设置
+```
+# 开启和关闭使用服务名前缀来作为服务组名。缺失则默认为false
+spring.application.group.generator.enabled=true
+# 服务名前缀的截断长度，必须大于0
+spring.application.group.generator.length=15
+# 服务名前缀的截断标志。当截断长度配置了，则取截断长度方式，否则取截断标志方式
+spring.application.group.generator.character=-
+```
+
+如果使用者要把discovery-guide-service-a，discovery-guide-service-b中的discovery-guide作为组名，那么可以通过如下配置，截取前15个字符
+```
+spring.application.group.generator.length=15
+```
+
+如果使用者要把discovery-guide-service-a，discovery-guide-service-b中的discovery作为组名，那么可以通过如下配置，截取第一个“-”之前的字符
+```
+# 服务名前缀的截断长度，必须大于0
+spring.application.group.generator.character=-
+```
+
+此方式有一定风险，在服务名命名规范的公司里方可谨慎使用
+
 基于时间戳格式的全局唯一版本号流量染色，有如下两种最佳实践，使用者根据企业现状，选择一种
 
 ① Git插件创建版本号（把版本号创建权力下放给基础架构）
