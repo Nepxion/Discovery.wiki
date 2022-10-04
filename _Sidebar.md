@@ -76,6 +76,7 @@
 * [如何操作网关动态路由规则策略配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9C%E7%BD%91%E5%85%B3%E5%8A%A8%E6%80%81%E8%B7%AF%E7%94%B1%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%85%8D%E7%BD%AE)
 * [如何操作Sentinel规则策略配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%93%8D%E4%BD%9CSentinel%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%85%8D%E7%BD%AE)
 * [如何实施规则策略配置和业务配置在配置中心的合并和分离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E6%96%BD%E8%A7%84%E5%88%99%E7%AD%96%E7%95%A5%E9%85%8D%E7%BD%AE%E5%92%8C%E4%B8%9A%E5%8A%A1%E9%85%8D%E7%BD%AE%E5%9C%A8%E9%85%8D%E7%BD%AE%E4%B8%AD%E5%BF%83%E7%9A%84%E5%90%88%E5%B9%B6%E5%92%8C%E5%88%86%E7%A6%BB)
+* [如何理解自动扫描目录](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E8%87%AA%E5%8A%A8%E6%89%AB%E6%8F%8F%E7%9B%AE%E5%BD%95)
 
 ## 扩展篇
 
