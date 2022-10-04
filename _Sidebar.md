@@ -80,7 +80,7 @@
 
 ## 扩展篇
 
-* [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
+* [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E6%B5%81%E9%87%8F%E7%AE%A1%E6%8E%A7)
     * [如何自定义过滤器触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%BF%87%E6%BB%A4%E5%99%A8%E8%A7%A6%E5%8F%91%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
     * [如何自定义负载均衡策略类触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E7%AD%96%E7%95%A5%E7%B1%BB%E8%A7%A6%E5%8F%91%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
     * [如何自定义实现基于域名前缀的环境路由隔离](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AE%9E%E7%8E%B0%E5%9F%BA%E4%BA%8E%E5%9F%9F%E5%90%8D%E5%89%8D%E7%BC%80%E7%9A%84%E7%8E%AF%E5%A2%83%E8%B7%AF%E7%94%B1%E9%9A%94%E7%A6%BB)
