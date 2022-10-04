@@ -5,8 +5,8 @@
     - [网关端收敛集成](#网关端收敛集成)
     - [业务部门引入](#业务部门引入)
 - [配置开关的收敛集成](#配置开关的收敛集成)
-    - [ApplicationContextInitializer方式收敛集成](#ApplicationContextInitializer方式收敛集成)
-    - [EnvironmentPostProcessor方式收敛集成](#EnvironmentPostProcessor方式收敛集成)
+    - [ApplicationContextInitializer收敛集成](#ApplicationContextInitializer收敛集成)
+    - [EnvironmentPostProcessor收敛集成](#EnvironmentPostProcessor收敛集成)
     - [业务部门使用](#业务部门使用)
 - [商业版解决方案](#商业版解决方案)
 
@@ -209,14 +209,14 @@ Nepxion Discovery组件集成和配置开关的使用方式需要收敛
 
 收敛集成有两种方式，基础架构平台可以根据实际情况，使用如下之一
 
-## ApplicationContextInitializer方式收敛集成
+## ApplicationContextInitializer收敛集成
 在src/main/resources/目录下创建spring-application-default.properties，填入
 ```
 spring.application.strategy.version.failover.enabled=true
 ```
 
-## EnvironmentPostProcessor方式收敛集成
-比[ApplicationContextInitializer方式](#ApplicationContextInitializer方式)更灵活，比如，可以灵活控制哪些配置必须以基础架构平台设置为准，业务部门再配置也不会生效；哪些可以被业务部门自行配置覆盖
+## EnvironmentPostProcessor收敛集成
+比[ApplicationContextInitializer收敛集成](#ApplicationContextInitializer收敛集成)更灵活，比如，可以灵活控制哪些配置必须以基础架构平台设置为准，业务部门再配置也不会生效；哪些可以被业务部门自行配置覆盖
 
 ### 创建spring.factories
 在工程的src/main/resources/META-INF/目录下创建spring.factories
