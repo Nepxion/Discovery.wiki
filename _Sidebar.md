@@ -20,7 +20,7 @@
     * [如何执行全链路简单灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E7%AE%80%E5%8D%95%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
     * [如何执行全链路高级蓝绿发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E5%8F%91%E5%B8%83)
     * [如何执行全链路高级灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E9%AB%98%E7%BA%A7%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
-    * [如何执行全链路高级蓝绿灰度混合发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E6%B7%B7%E5%90%88%E5%8F%91%E5%B8%83)
+    * [如何执行全链路高级蓝绿灰度混合发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E6%B7%B7%E5%90%88%E5%8F%91%E5%B8%83)
     * [如何执行全链路智能编排高级蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E6%99%BA%E8%83%BD%E7%BC%96%E6%8E%92%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
     * [如何执行全链路无编排高级蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E6%97%A0%E7%BC%96%E6%8E%92%E9%AB%98%E7%BA%A7%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)	
     * [如何设置全链路蓝绿灰度发布由前端或者网关来执行](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%AE%BE%E7%BD%AE%E5%85%A8%E9%93%BE%E8%B7%AF%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83%E7%94%B1%E5%89%8D%E7%AB%AF%E6%88%96%E8%80%85%E7%BD%91%E5%85%B3%E6%9D%A5%E6%89%A7%E8%A1%8C)
