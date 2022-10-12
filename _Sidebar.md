@@ -2,6 +2,8 @@
 
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E9%9B%86%E6%88%90%E6%A1%86%E6%9E%B6)
 * [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E6%90%AD%E5%BB%BA%E5%92%8C%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B)
+* [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E5%9F%9F%E7%BD%91%E5%85%B3%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F%E7%9A%84%E7%A4%BA%E4%BE%8B)
+* [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E9%9D%9E%E5%9F%9F%E7%BD%91%E5%85%B3%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F%E7%9A%84%E7%A4%BA%E4%BE%8B)
 
 ## 概念篇
 
