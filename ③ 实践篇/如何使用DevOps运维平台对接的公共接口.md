@@ -1207,11 +1207,95 @@ POST
 [返回目录](#目录)
 
 ## 重新创建版本蓝绿灰度发布
+<font size=5>**描述**</font>
 
+在已有的蓝绿灰度发布规则策略上，不变动条件表达式，只变动链路路由的方式，重新创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/recreate-version-release/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| service | List`<String>` | RequestBody | 是 | 需要重新执行蓝绿灰度发布的服务列表 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 重新创建后的蓝绿灰度规则策略Xml |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 重置蓝绿灰度发布
+<font size=5>**描述**</font>
 
+在已有的蓝绿灰度发布规则策略上，保留条件表达式，清除链路路由的方式，重置API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
 
+该API具有备份条件表达式的作用
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/reset-release/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 重置后的蓝绿灰度规则策略Xml |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
 
 ## 清除蓝绿灰度发布
 <font size=5>**描述**</font>
@@ -1351,7 +1435,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/deparse-version-release
+http://localhost:6001/strategy/deparse-version-release-xml
 ```
 
 <font size=5>**请求类型**</font>
@@ -1394,7 +1478,7 @@ POST
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/convert-version-release
+http://localhost:6001/strategy/deparse-version-release-yaml
 ```
 
 <font size=5>**请求类型**</font>
