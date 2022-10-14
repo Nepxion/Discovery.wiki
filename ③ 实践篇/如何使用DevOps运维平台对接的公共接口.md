@@ -22,8 +22,13 @@
     - [查询版本蓝绿灰度发布](#查询版本蓝绿灰度发布)
     - [根据Yaml格式创建版本蓝绿灰度发布](#根据Yaml格式创建版本蓝绿灰度发布)
     - [根据Json格式创建版本蓝绿灰度发布](#根据Json格式创建版本蓝绿灰度发布)
+    - [重新创建版本蓝绿灰度发布](#重新创建版本蓝绿灰度发布)
+    - [重置蓝绿灰度发布](#重置蓝绿灰度发布)
     - [清除蓝绿灰度发布](#清除蓝绿灰度发布)
-    - [校验版本蓝绿灰度发布](#校验版本蓝绿灰度发布)
+    - [校验Yaml格式的版本蓝绿灰度发布](#校验Yaml格式的版本蓝绿灰度发布)
+    - [校验Json格式的版本蓝绿灰度发布](#校验Json格式的版本蓝绿灰度发布)
+    - [转换Xml格式的版本蓝绿灰度发布](#转换Xml格式的版本蓝绿灰度发布)
+    - [转换Yaml格式的版本蓝绿灰度发布](#转换Yaml格式的版本蓝绿灰度发布)
     - [校验条件表达式](#校验条件表达式)
 - [无损下线黑名单接口](#无损下线黑名单接口)
     - [查询下线的服务实例的黑名单](#查询下线的服务实例的黑名单)
@@ -789,7 +794,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度策略对象 |
+| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度规则策略对象 |
 
 <font size=5>**错误编码**</font>
 
@@ -810,7 +815,7 @@ GET
 ## 根据Yaml格式创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-根据Yaml格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
+根据Yaml格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -828,13 +833,13 @@ POST
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 服务名 |
-| conditionStrategyYaml | String | RequestBody | 是 | 蓝绿灰度策略Yaml |
+| conditionStrategyYaml | String | RequestBody | 是 | 蓝绿灰度规则策略Yaml |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 创建后的策略内容 |
+| String | 创建后的蓝绿灰度规则策略Xml |
 
 <font size=5>**错误编码**</font>
 
@@ -1000,7 +1005,7 @@ header:
 ## 根据Json格式创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-根据Json格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
+根据Json格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
 
 <font size=5>**请求URL**</font>
 
@@ -1018,13 +1023,13 @@ POST
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 服务名 |
-| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度策略对象 |
+| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度规则策略对象 |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 创建后的策略内容 |
+| String | 创建后的蓝绿灰度规则策略Xml |
 
 <font size=5>**错误编码**</font>
 
@@ -1201,6 +1206,13 @@ POST
 
 [返回目录](#目录)
 
+## 重新创建版本蓝绿灰度发布
+
+
+## 重置蓝绿灰度发布
+
+
+
 ## 清除蓝绿灰度发布
 <font size=5>**描述**</font>
 
@@ -1227,7 +1239,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 清除后的策略内容 |
+| String | 清除后的蓝绿灰度规则策略Xml |
 
 <font size=5>**错误编码**</font>
 
@@ -1245,15 +1257,15 @@ POST
 
 [返回目录](#目录)
 
-## 校验版本蓝绿灰度发布
+## 校验Yaml格式的版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-根据输入的`ConditionStrategy`对象解析出最终的`Xml`规则策略。适用于预验证蓝绿灰度对象是否合法，链路智能编排结果是否正确
+根据输入的`conditionStrategyYaml`蓝绿灰度规则策略内容解析出最终的`Xml`蓝绿灰度规则策略。适用于预验证蓝绿灰度是否合法，链路智能编排结果是否正确
 
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/parse-version-release
+http://localhost:6001/strategy/parse-version-release-yaml
 ```
 
 <font size=5>**请求类型**</font>
@@ -1264,13 +1276,13 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度策略对象 |
+| conditionStrategyYaml | String | RequestBody | 是 | 蓝绿灰度规则策略Yaml |
 
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 策略内容 |
+| String | 蓝绿灰度规则策略Xml |
 
 <font size=5>**错误编码**</font>
 
@@ -1284,7 +1296,136 @@ POST
 
 <font size=5>**示例**</font>
 
-内容格式参考[创建版本蓝绿灰度发布](#创建版本蓝绿灰度发布)
+内容格式参考[根据Yaml格式创建版本蓝绿灰度发布](#根据Yaml格式创建版本蓝绿灰度发布)
+
+[返回目录](#目录)
+
+## 校验Json格式的版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+根据输入的`ConditionStrategy`蓝绿灰度规则策略对象解析出最终的`Xml`蓝绿灰度规则策略。适用于预验证蓝绿灰度是否合法，链路智能编排结果是否正确
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/parse-version-release-json
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度规则策略对象 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 蓝绿灰度规则策略Xml |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+内容格式参考[根据Json格式创建版本蓝绿灰度发布](#根据Json格式创建版本蓝绿灰度发布)
+
+[返回目录](#目录)
+
+## 转换Xml格式的版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+根据输入的`ruleXml`蓝绿灰度规则策略内容解析出`ConditionStrategy`蓝绿灰度规则策略对象
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/deparse-version-release
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| ruleXml | String | RequestBody | 是 | 蓝绿灰度规则策略Xml |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| conditionStrategy | 蓝绿灰度规则策略对象 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
+## 转换Yaml格式的版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+根据输入的`conditionStrategyYaml`蓝绿灰度规则策略内容解析出`ConditionStrategy`蓝绿灰度规则策略对象
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/convert-version-release
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| conditionStrategyYaml | String | RequestBody | 是 | 蓝绿灰度规则策略Xml |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| conditionStrategy | 蓝绿灰度规则策略对象 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+内容格式参考[根据Yaml格式创建版本蓝绿灰度发布](#根据Yaml格式创建版本蓝绿灰度发布)
 
 [返回目录](#目录)
 
@@ -1626,7 +1767,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 创建后的策略内容 |
+| String | 创建后的故障转移策略Xml |
 
 <font size=5>**错误编码**</font>
 
