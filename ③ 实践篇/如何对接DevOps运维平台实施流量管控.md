@@ -67,10 +67,16 @@ API网关 -> 服务A -> 服务B
 ## 启动蓝绿灰度兜底策略
 
 在API网关上，通过`蓝绿灰度发布`的`创建版本蓝绿灰度发布`步骤，创建兜底规则策略，避免流量进入新服务实例
-
+`Yaml`格式
+```
+service:
+  - a
+  - b
+```
+`Json`格式
 ```
 {
-"service": ["a", "b"]
+  "service": ["a", "b"]
 }
 ```
 
@@ -99,6 +105,18 @@ API网关 -> 服务A -> 服务B
 - `xyz`为`2`，切换到绿路由（新版本链路）
 - `xyz`缺失，切换到兜底路由（旧版本链路）
 
+`Yaml`格式
+```
+service:
+  - a
+  - b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+```
+`Json`格式
 ```
 {
   "service": ["a", "b"],
@@ -120,6 +138,25 @@ API网关 -> 服务A -> 服务B
 - `xyz`为`4`，稳定路由（旧版本链路）和灰度路由（新版本链路）的流量配比是70:30
 - `xyz`缺失，稳定路由（旧版本链路）和灰度路由（新版本链路）的流量配比是100:0，即流量不会进行新版本服务的链路
 
+`Yaml`格式
+```
+service:
+  - a
+  - b
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+  - weight:
+      - 100
+      - 0
+```
+`Json`格式
 ```
 {
   "service": ["a", "b"],
