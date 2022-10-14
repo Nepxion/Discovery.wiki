@@ -19,7 +19,9 @@
     - [反解析规则配置对象成内容](#反解析规则配置对象成内容)
 - [策略接口](#策略接口)
     - [查询蓝绿灰度发布](#查询蓝绿灰度发布)
-    - [创建版本蓝绿灰度发布](#创建版本蓝绿灰度发布)
+    - [查询版本蓝绿灰度发布](#查询版本蓝绿灰度发布)
+    - [根据Yaml格式创建版本蓝绿灰度发布](#根据Yaml格式创建版本蓝绿灰度发布)
+    - [根据Json格式创建版本蓝绿灰度发布](#根据Json格式创建版本蓝绿灰度发布)
     - [清除蓝绿灰度发布](#清除蓝绿灰度发布)
     - [校验版本蓝绿灰度发布](#校验版本蓝绿灰度发布)
     - [校验条件表达式](#校验条件表达式)
@@ -739,7 +741,13 @@ POST
 # 策略接口
 
 ## 查询蓝绿灰度发布
+<font size=5>**描述**</font>
+
+查询完整的蓝绿灰度发布规则策略，基于`Xml`对象结构
+
 重用[查询规则配置对象](#查询规则配置对象)接口
+
+<font size=5>**步骤**</font>
 
 ① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
@@ -755,15 +763,249 @@ POST
 
 [返回目录](#目录)
 
-## 创建版本蓝绿灰度发布
+## 查询版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
+查询版本蓝绿灰度发布规则策略
 
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/create-version-release/{group}/{serviceId}
+http://localhost:6001/strategy/get-version-release/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| conditionStrategy | ConditionStrategy | RequestBody | 是 | 蓝绿灰度策略对象 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
+## 根据Yaml格式创建版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+根据Yaml格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/create-version-release-yaml/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| conditionStrategyYaml | String | RequestBody | 是 | 蓝绿灰度策略Yaml |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 创建后的策略内容 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① 兜底规则策略
+
+输入`conditionStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+</rule>
+```
+
+② 蓝绿规则策略
+
+输入`conditionStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+```
+
+③ 灰度规则策略
+
+输入`conditionStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+  - weight:
+      - 100
+      - 0
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+```
+
+④ 混合蓝绿灰度 + 内置Header规则策略
+
+使用时候，请删除中文注释，否则会报错
+
+输入`conditionStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+  - weight:
+      - 100
+      - 0
+header:
+  xyz: 1
+```
+返回
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=10;route-1=90"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=40;route-1=60"/>
+            <condition id="condition-2" version-id="route-0=0;route-1=100"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+        <header>{"xyz":"1"}</header>
+    </strategy-release>
+</rule>
+```
+
+[返回目录](#目录)
+
+## 根据Json格式创建版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+根据Json格式，创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`规则策略
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1132,7 +1374,11 @@ a=1;b=1
 # 无损下线黑名单接口
 
 ## 查询下线的服务实例的黑名单
+<font size=5>**描述**</font>
+
 重用[查询规则配置对象](#查询规则配置对象)接口
+
+<font size=5>**步骤**</font>
 
 ① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
@@ -1340,7 +1586,11 @@ POST
 # 故障转移接口
 
 ## 查询故障转移
+<font size=5>**描述**</font>
+
 重用[查询规则配置对象](#查询规则配置对象)接口
+
+<font size=5>**步骤**</font>
 
 ① 调用[查询规则配置对象](#查询规则配置对象)接口，返回`RuleEntity`对象
 
