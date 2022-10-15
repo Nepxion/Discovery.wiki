@@ -47,17 +47,17 @@
     * [如何执行IP地址和端口隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行IP地址和端口隔离路由)
 
 * 故障转移
-    * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%89%88%E6%9C%AC%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
-    * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8C%BA%E5%9F%9F%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
-    * [如何执行环境故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
-    * [如何执行可用区故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8C%E5%8F%AF%E7%94%A8%E5%8C%BA%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
-    * [如何执行IP地址和端口故障转移](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E6%89%A7%E8%A1%8CIP%E5%9C%B0%E5%9D%80%E5%92%8C%E7%AB%AF%E5%8F%A3%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB)
+    * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行版本故障转移)
+    * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行区域故障转移)
+    * [如何执行环境故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行环境故障转移)
+    * [如何执行可用区故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行可用区故障转移)
+    * [如何执行IP地址和端口故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行IP地址和端口故障转移)
 
 * 多活单元化
-    * [如何落地基于区域维度的多活单元化方案](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%90%BD%E5%9C%B0%E5%9F%BA%E4%BA%8E%E5%8C%BA%E5%9F%9F%E7%BB%B4%E5%BA%A6%E7%9A%84%E5%A4%9A%E6%B4%BB%E5%8D%95%E5%85%83%E5%8C%96%E6%96%B9%E6%A1%88)
+    * [如何落地基于区域维度的多活单元化方案](https://github.com/Nepxion/Discovery/wiki/如何落地基于区域维度的多活单元化方案)
 
 * 流量侦测
-    * [如何使用全链路流量侦测](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E5%85%A8%E9%93%BE%E8%B7%AF%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B)
+    * [如何使用全链路流量侦测](https://github.com/Nepxion/Discovery/wiki/如何使用全链路流量侦测)
 
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E9%99%90%E6%B5%81%E7%86%94%E6%96%AD%E9%99%8D%E7%BA%A7%E6%9D%83%E9%99%90%E7%9A%84%E8%AE%A2%E9%98%85)
