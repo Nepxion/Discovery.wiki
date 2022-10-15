@@ -101,10 +101,10 @@
 
 ## 升级篇
 
-* [如何解决从Spring Cloud低版本升级到Spring Cloud 202x版不兼容的问题](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E4%BB%8ESpring-Cloud%E4%BD%8E%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7%E5%88%B0Spring-Cloud-202x%E7%89%88%E4%B8%8D%E5%85%BC%E5%AE%B9%E7%9A%84%E9%97%AE%E9%A2%98)
-* [如何对Spring Cloud不同大版本做差异化配置](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AF%B9Spring-Cloud%E4%B8%8D%E5%90%8C%E5%A4%A7%E7%89%88%E6%9C%AC%E5%81%9A%E5%B7%AE%E5%BC%82%E5%8C%96%E9%85%8D%E7%BD%AE)
-* [如何让Nepxion Discovery 6.x.x最新版本降级使用低版本的Spring Cloud Alibaba](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E8%AE%A9Nepxion-Discovery-6.x.x%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC%E9%99%8D%E7%BA%A7%E4%BD%BF%E7%94%A8%E4%BD%8E%E7%89%88%E6%9C%AC%E7%9A%84Spring-Cloud-Alibaba)
+* [如何解决从Spring Cloud低版本升级到Spring Cloud 202x版不兼容的问题](https://github.com/Nepxion/Discovery/wiki/如何解决从Spring-Cloud低版本升级到Spring-Cloud-202x版不兼容的问题)
+* [如何对Spring Cloud不同大版本做差异化配置](https://github.com/Nepxion/Discovery/wiki/如何对Spring-Cloud不同大版本做差异化配置)
+* [如何让Nepxion Discovery 6.x.x最新版本降级使用低版本的Spring Cloud Alibaba](https://github.com/Nepxion/Discovery/wiki/如何让Nepxion-Discovery-6.x.x最新版本降级使用低版本的Spring-Cloud-Alibaba)
 
 ## 贡献篇
 
-* [如何参与社区建设](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%8F%82%E4%B8%8E%E7%A4%BE%E5%8C%BA%E5%BB%BA%E8%AE%BE)
+* [如何参与社区建设](https://github.com/Nepxion/Discovery/wiki/如何参与社区建设)
