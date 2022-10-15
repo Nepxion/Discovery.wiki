@@ -1,20 +1,20 @@
 ## 集成篇
 
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/如何快速集成框架)
-* [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%BF%AB%E9%80%9F%E6%90%AD%E5%BB%BA%E5%92%8C%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B)
-* [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E5%9F%9F%E7%BD%91%E5%85%B3%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F%E7%9A%84%E7%A4%BA%E4%BE%8B)
-* [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E9%9D%9E%E5%9F%9F%E7%BD%91%E5%85%B3%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F%E7%9A%84%E7%A4%BA%E4%BE%8B)
+* [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/如何快速搭建和运行示例)
+* [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解域网关部署模式的示例)
+* [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解非域网关部署模式的示例)
 
 ## 概念篇
 
-* [如何理解全链路蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E5%85%A8%E9%93%BE%E8%B7%AF%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)
-* [如何理解经典七大维度实施流量管控的区别](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E7%90%86%E8%A7%A3%E7%BB%8F%E5%85%B8%E4%B8%83%E5%A4%A7%E7%BB%B4%E5%BA%A6%E5%AE%9E%E6%96%BD%E6%B5%81%E9%87%8F%E7%AE%A1%E6%8E%A7%E7%9A%84%E5%8C%BA%E5%88%AB)
+* [如何理解全链路蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何理解全链路蓝绿灰度发布)
+* [如何理解经典七大维度实施流量管控的区别](https://github.com/Nepxion/Discovery/wiki/如何理解经典七大维度实施流量管控的区别)
 
 ## 实践篇
 
-* [如何对接Foundation基础架构平台实施收敛集成](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AF%B9%E6%8E%A5Foundation%E5%9F%BA%E7%A1%80%E6%9E%B6%E6%9E%84%E5%B9%B3%E5%8F%B0%E5%AE%9E%E6%96%BD%E6%94%B6%E6%95%9B%E9%9B%86%E6%88%90)
-* [如何对接DevOps运维平台实施流量管控](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E5%AF%B9%E6%8E%A5DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AE%9E%E6%96%BD%E6%B5%81%E9%87%8F%E7%AE%A1%E6%8E%A7)
-* [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3)
+* [如何对接Foundation基础架构平台实施收敛集成](https://github.com/Nepxion/Discovery/wiki/如何对接Foundation基础架构平台实施收敛集成)
+* [如何对接DevOps运维平台实施流量管控](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台实施流量管控)
+* [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
 
 ## 功能篇
 
