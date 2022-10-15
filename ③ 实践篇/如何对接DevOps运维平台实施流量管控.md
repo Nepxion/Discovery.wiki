@@ -272,8 +272,8 @@ spring.application.strategy.version.failover.enabled=true
 运维平台取消实施故障转移方式的管控
 
 具体用法，请参考
-- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 故障转移接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB%E6%8E%A5%E5%8F%A3)
-- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 故障转移接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#%E6%95%85%E9%9A%9C%E8%BD%AC%E7%A7%BB%E6%8E%A5%E5%8F%A3)
+- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 故障转移接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#故障转移接口)
+- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 故障转移接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#故障转移接口)
 
 ## 蓝绿灰度发布
 
@@ -300,8 +300,8 @@ spring.application.strategy.version.failover.enabled=true
 运维平台调用`配置接口`的`获取规则配置对象`步骤，获取其中的蓝绿灰度发布规则策略
 
 具体用法，请参考
-- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E7%AD%96%E7%95%A5%E6%8E%A5%E5%8F%A3)
-- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#%E7%AD%96%E7%95%A5%E6%8E%A5%E5%8F%A3)
+- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#策略接口)
+- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#策略接口)
 
 ## 无损下线
 
@@ -332,8 +332,8 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 运维平台调用`配置接口`的`获取规则配置对象`步骤，获取其中的黑名单规则策略
 
 具体用法，请参考
-- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E6%97%A0%E6%8D%9F%E4%B8%8B%E7%BA%BF%E9%BB%91%E5%90%8D%E5%8D%95%E6%8E%A5%E5%8F%A3)
-- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#%E6%97%A0%E6%8D%9F%E4%B8%8B%E7%BA%BF%E9%BB%91%E5%90%8D%E5%8D%95%E6%8E%A5%E5%8F%A3)
+- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#无损下线黑名单接口)
+- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#无损下线黑名单接口)
 
 ## 对接DevOps运维平台半自动化流量管控
 ① 第一次蓝绿灰度发布
@@ -358,11 +358,11 @@ DevOps运维平台每隔一段时间，调整灰度权重比例（减少旧版�
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/AutomationRelease.jpg)
 
 上面提到的步骤，请参考
-- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E7%AD%96%E7%95%A5%E6%8E%A5%E5%8F%A3)
-- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#%E7%AD%96%E7%95%A5%E6%8E%A5%E5%8F%A3)
+- Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#策略接口)
+- Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#策略接口)
 
 ## 对接DevOps运维平台公共接口
-- Github Wiki ：[如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3)
+- Github Wiki ：[如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
 - Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387)
 
 <br><br><br>
