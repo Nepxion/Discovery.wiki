@@ -17,7 +17,7 @@
     - [故障转移](#故障转移)
     - [蓝绿灰度发布](#蓝绿灰度发布)
     - [无损下线](#无损下线)
-- [对接DevOps运维平台实施半自动化流量管控](#对接DevOps运维平台实施半自动化流量管控)
+- [对接DevOps运维平台半自动化流量管控](#对接DevOps运维平台半自动化流量管控)
 - [对接DevOps运维平台公共接口](#对接DevOps运维平台公共接口)
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information.png) 本文档只适用于Discovery 6.16.3及以上版本的集成方式
@@ -335,7 +335,7 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 - Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E6%97%A0%E6%8D%9F%E4%B8%8B%E7%BA%BF%E9%BB%91%E5%90%8D%E5%8D%95%E6%8E%A5%E5%8F%A3)
 - Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 无损下线黑名单接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#%E6%97%A0%E6%8D%9F%E4%B8%8B%E7%BA%BF%E9%BB%91%E5%90%8D%E5%8D%95%E6%8E%A5%E5%8F%A3)
 
-## 对接DevOps运维平台实施半自动化流量管控
+## 对接DevOps运维平台半自动化流量管控
 ① 第一次蓝绿灰度发布
 
 - 创建蓝绿灰度发布
