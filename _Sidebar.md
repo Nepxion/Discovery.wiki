@@ -84,7 +84,7 @@
 
 ## 扩展篇
 
-* [如何自定义蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何自定义蓝绿灰度发布)
+* [如何自定义流量管控](https://github.com/Nepxion/Discovery/wiki/如何自定义流量管控)
     * [如何自定义过滤器触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何自定义过滤器触发蓝绿灰度发布)
     * [如何自定义负载均衡策略类触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何自定义负载均衡策略类触发蓝绿灰度发布)
     * [如何自定义实现基于域名前缀的环境路由隔离](https://github.com/Nepxion/Discovery/wiki/如何自定义实现基于域名前缀的环境路由隔离)
