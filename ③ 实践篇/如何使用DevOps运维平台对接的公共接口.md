@@ -22,7 +22,8 @@
     - [查询版本蓝绿灰度发布](#查询版本蓝绿灰度发布)
     - [根据Yaml格式创建版本蓝绿灰度发布](#根据Yaml格式创建版本蓝绿灰度发布)
     - [根据Json格式创建版本蓝绿灰度发布](#根据Json格式创建版本蓝绿灰度发布)
-    - [重新创建版本蓝绿灰度发布](#重新创建版本蓝绿灰度发布)
+    - [根据Yaml重新创建版本蓝绿灰度发布](#根据Yaml重新创建版本蓝绿灰度发布)
+    - [根据Json重新创建版本蓝绿灰度发布](#根据Json重新创建版本蓝绿灰度发布)
     - [重置蓝绿灰度发布](#重置蓝绿灰度发布)
     - [清除蓝绿灰度发布](#清除蓝绿灰度发布)
     - [校验Yaml格式的版本蓝绿灰度发布](#校验Yaml格式的版本蓝绿灰度发布)
@@ -1206,15 +1207,15 @@ POST
 
 [返回目录](#目录)
 
-## 重新创建版本蓝绿灰度发布
+## 根据Yaml重新创建版本蓝绿灰度发布
 <font size=5>**描述**</font>
 
-在已有的蓝绿灰度发布规则策略上，不变动条件表达式，只变动链路路由的方式，重新创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
+在已有的蓝绿灰度发布规则策略上，不变动条件表达式，只变动链路路由的方式，根据Yaml格式，重新创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
 
 <font size=5>**请求URL**</font>
 
 ```
-http://localhost:6001/strategy/recreate-version-release/{group}/{serviceId}
+http://localhost:6001/strategy/recreate-version-release-yaml/{group}/{serviceId}
 ```
 
 <font size=5>**请求类型**</font>
@@ -1227,7 +1228,7 @@ POST
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
 | serviceId | String | PathVariable | 是 | 服务名 |
-| service | List`<String>` | RequestBody | 是 | 需要重新执行蓝绿灰度发布的服务列表 |
+| conditionRouteStrategyYaml | String | RequestBody | 是 | 蓝绿灰度路由策略Yaml |
 
 <font size=5>**返回参数**</font>
 
@@ -1247,7 +1248,100 @@ POST
 
 <font size=5>**示例**</font>
 
-无
+① 兜底规则策略
+
+输入`conditionRouteStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+```
+或者
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+condition: false
+```
+
+② 蓝绿灰度规则策略
+
+输入`conditionRouteStrategyYaml`内容
+```
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+condition: true
+```
+
+[返回目录](#目录)
+
+## 根据Json重新创建版本蓝绿灰度发布
+<font size=5>**描述**</font>
+
+在已有的蓝绿灰度发布规则策略上，不变动条件表达式，只变动链路路由的方式，根据Json格式，重新创建API网关的版本蓝绿灰度发布规则策略，返回对应的`Xml`蓝绿灰度规则策略
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/strategy/recreate-version-release-json/{group}/{serviceId}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceId | String | PathVariable | 是 | 服务名 |
+| conditionRouteStrategy | ConditionRouteStrategy | RequestBody | 是 | 蓝绿灰度路由策略对象 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| String | 重新创建后的蓝绿灰度规则策略Xml |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① 兜底规则策略
+
+输入`conditionRouteStrategy`对象内容
+```
+{
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"]
+}
+```
+或者
+```
+{
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
+  "condition": false
+}
+```
+
+② 蓝绿灰度规则策略
+
+输入`conditionRouteStrategy`对象内容
+```
+{
+  "service": ["discovery-guide-service-a", "discovery-guide-service-b"],
+  "condition": true
+}
+```
 
 [返回目录](#目录)
 
