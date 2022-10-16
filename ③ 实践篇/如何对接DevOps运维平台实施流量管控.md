@@ -359,6 +359,275 @@ DevOps运维平台每隔一段时间，调整灰度权重比例（减少旧版�
 
 框架通过自动化测试方式提供一个半自动化蓝绿灰度发布模拟的运行流程，请参考[半自动化蓝绿灰度发布模拟器指南示例](https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator)，分支为6.x.x-simulator
 
+模拟的运行流程，如下
+```
+discovery 2022-10-16 10:58:35,551 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:105] - -------------------------------------------------
+discovery 2022-10-16 10:58:35,552 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:107] - 【模拟场景1】无蓝绿灰度发布场景...
+discovery 2022-10-16 10:58:35,552 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:109] - 【模拟场景1】测试网关 -> 服务A -> 服务B全链路调用...
+discovery 2022-10-16 10:58:36,239 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=e47fe11e79610227][SID=be01cdc34bc09bd8] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=e47fe11e79610227][SID=30b46b61498c7603]
+discovery 2022-10-16 10:58:36,291 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=38c98edcc2db0425][SID=f3062426b62ddba4] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=38c98edcc2db0425][SID=f414bc4873a38b75]
+discovery 2022-10-16 10:58:36,339 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=6b8393d0dc972ec9][SID=7135af748b0b68f4] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=6b8393d0dc972ec9][SID=f733cd43446f9494]
+discovery 2022-10-16 10:58:36,377 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=cf606c5475d61825][SID=fc6d1c848bed58c] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=cf606c5475d61825][SID=9542801eea0ef3e7]
+discovery 2022-10-16 10:58:36,385 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:114] - 【模拟场景1】* 测试通过...
+discovery 2022-10-16 10:58:36,398 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:118] - -------------------------------------------------
+discovery 2022-10-16 10:58:36,399 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:120] - 【模拟场景2】第1次蓝绿灰度发布场景，启动兜底策略...
+discovery 2022-10-16 10:58:36,401 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:39] - 输入规则策略: 
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+discovery 2022-10-16 10:58:38,533 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:44] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+</rule>
+discovery 2022-10-16 10:58:43,540 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:129] - 【模拟场景2】兜底策略，测试网关 -> 服务A -> 服务B全链路调用...
+discovery 2022-10-16 10:58:43,592 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=88f4f5ee9b983463][SID=f1bb36a29e0f8938] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=88f4f5ee9b983463][SID=d187ffd747c84a24]
+discovery 2022-10-16 10:58:43,634 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=fde76bb7b1a3b05b][SID=f9c902f79d0627ec] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=fde76bb7b1a3b05b][SID=8c54d767dc4046ea]
+discovery 2022-10-16 10:58:43,674 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=db8f3d491af6692e][SID=d92c4b1f9f450261] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=db8f3d491af6692e][SID=188a0767dfa21ec1]
+discovery 2022-10-16 10:58:43,713 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8c19b900b98d6200][SID=c529e80ee921ffe4] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8c19b900b98d6200][SID=20978ff9e440672c]
+discovery 2022-10-16 10:58:43,714 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:134] - 【模拟场景2】* 测试通过...
+discovery 2022-10-16 10:58:43,721 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:138] - -------------------------------------------------
+discovery 2022-10-16 10:58:43,722 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:140] - 【模拟场景3】第1次蓝绿灰度发布场景，启动蓝绿灰度发布策略...
+discovery 2022-10-16 10:58:43,723 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:39] - 输入规则策略: 
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+  - weight:
+      - 100
+      - 0
+discovery 2022-10-16 10:58:43,974 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:44] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+discovery 2022-10-16 10:58:48,982 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:149] - 【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
+discovery 2022-10-16 10:58:49,208 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=2c3ca299ac307384][SID=50bb2fd91abee698] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=2c3ca299ac307384][SID=af4d004a0df83b9]
+discovery 2022-10-16 10:58:49,243 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=ed47ba27c26f6db1][SID=426dedb029dc67cd] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=ed47ba27c26f6db1][SID=3a95c7275eec8469]
+discovery 2022-10-16 10:58:49,281 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=7d462c4ab71ebda9][SID=3befabb2c1444f2] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=7d462c4ab71ebda9][SID=889ec770d85cc2a9]
+discovery 2022-10-16 10:58:49,318 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8ca4587be6d8d2de][SID=62df3631f2518402] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8ca4587be6d8d2de][SID=31ca123b914dd6d]
+discovery 2022-10-16 10:58:49,318 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:154] - 【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于1...
+discovery 2022-10-16 10:58:49,357 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=764084d94aa68638][SID=89f054a44a66da38] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=764084d94aa68638][SID=a88714cff52c713c]
+discovery 2022-10-16 10:58:49,395 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=799f8a1c06f0878][SID=16ebfbed2c93819] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=799f8a1c06f0878][SID=af38a129bff00d1d]
+discovery 2022-10-16 10:58:49,430 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=e4d9988178d5949][SID=4a9b316a7decf591] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=e4d9988178d5949][SID=91dfe4aab2178428]
+discovery 2022-10-16 10:58:49,464 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=25fccedca529c9f2][SID=9cd350d290b5c3fe] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=25fccedca529c9f2][SID=bb90f2b17810a6d3]
+discovery 2022-10-16 10:58:49,464 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:159] - 【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于2...
+discovery 2022-10-16 10:58:49,520 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=d1d1bf6b0c4ef1dd][SID=49cb96064c4d25fb] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=d1d1bf6b0c4ef1dd][SID=92e8974c337eb582]
+discovery 2022-10-16 10:58:49,567 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=eafe3b7fc19e4137][SID=b3152608616c9200] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=eafe3b7fc19e4137][SID=4cd06ff4e112af69]
+discovery 2022-10-16 10:58:49,617 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=c4a5d29fcc6be24e][SID=3a51e1325290448a] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=c4a5d29fcc6be24e][SID=96e0e9d26114189c]
+discovery 2022-10-16 10:58:49,658 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=ab1bd676f32e5e06][SID=718c5d49e324188] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=ab1bd676f32e5e06][SID=de937f56796ade99]
+discovery 2022-10-16 10:58:49,659 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:164] - 【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
+discovery 2022-10-16 10:58:49,659 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 10:58:49,659 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 10:58:49,659 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
+discovery 2022-10-16 10:58:49,660 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
+discovery 2022-10-16 10:59:22,623 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=100.0%
+discovery 2022-10-16 10:59:22,624 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=0.0%
+discovery 2022-10-16 10:59:22,624 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=100.0%
+discovery 2022-10-16 10:59:22,624 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=0.0%
+discovery 2022-10-16 10:59:22,624 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:169] - 【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于3...
+discovery 2022-10-16 10:59:22,625 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 10:59:22,625 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 10:59:22,625 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
+discovery 2022-10-16 10:59:22,625 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
+discovery 2022-10-16 10:59:53,477 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=90.2667%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=9.7333%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=90.2667%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=9.7333%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:174] - 【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于4...
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
+discovery 2022-10-16 10:59:53,478 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
+discovery 2022-10-16 11:00:27,291 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=69.2%
+discovery 2022-10-16 11:00:27,291 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=30.8%
+discovery 2022-10-16 11:00:27,292 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=69.2%
+discovery 2022-10-16 11:00:27,292 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=30.8%
+discovery 2022-10-16 11:00:27,292 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:179] - 【模拟场景3】* 测试通过...
+discovery 2022-10-16 11:00:27,298 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:183] - -------------------------------------------------
+discovery 2022-10-16 11:00:27,298 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:185] - 【模拟场景4】第1次蓝绿灰度发布场景，重置并停止蓝绿灰度发布策略...
+discovery 2022-10-16 11:00:27,298 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:63] - 输入规则策略: 无
+discovery 2022-10-16 11:00:27,354 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:68] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+    </strategy-release>
+</rule>
+discovery 2022-10-16 11:00:32,370 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:188] - 【模拟场景4】测试网关 -> 服务A -> 服务B全链路调用...
+discovery 2022-10-16 11:00:32,422 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=b91ed81e3dbd4fe2][SID=3f824d25c9e57c66] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=b91ed81e3dbd4fe2][SID=eaa38eba1c333db9]
+discovery 2022-10-16 11:00:32,451 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=4324e965f144702][SID=af77d2aff1626c44] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=4324e965f144702][SID=752367b4ef093b26]
+discovery 2022-10-16 11:00:32,479 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=d38284cd7514b952][SID=21641e00cca6a7d9] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=d38284cd7514b952][SID=a7ca18727ddb48c]
+discovery 2022-10-16 11:00:32,512 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=46c9c3e35e816d86][SID=c496ba02744aedb7] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=46c9c3e35e816d86][SID=2bc36b7388656ed0]
+discovery 2022-10-16 11:00:32,513 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:193] - 【模拟场景4】* 测试通过...
+discovery 2022-10-16 11:00:32,518 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:118] - -------------------------------------------------
+discovery 2022-10-16 11:00:32,518 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:120] - 【模拟场景5】第2次蓝绿灰度发布场景，启动兜底策略...
+discovery 2022-10-16 11:00:32,520 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:52] - 输入规则策略: 
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+discovery 2022-10-16 11:00:32,553 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:57] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+    </strategy-release>
+</rule>
+discovery 2022-10-16 11:00:37,570 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:129] - 【模拟场景5】兜底策略，测试网关 -> 服务A -> 服务B全链路调用...
+discovery 2022-10-16 11:00:37,595 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=2e56433bea69b452][SID=d499e697ffe86664] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=2e56433bea69b452][SID=b9a381b10e5261f9]
+discovery 2022-10-16 11:00:37,617 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=871661255f6c3c14][SID=9482d77386ac9b0f] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=871661255f6c3c14][SID=63c09ad604dbe31]
+discovery 2022-10-16 11:00:37,640 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8ab399d12e84c088][SID=3614422c5e570aae] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8ab399d12e84c088][SID=3c9d81b7077ec676]
+discovery 2022-10-16 11:00:37,661 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:81] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=7c0df14350596054][SID=28b6ba8753444f18] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=7c0df14350596054][SID=18e5b0482bd8d09a]
+discovery 2022-10-16 11:00:37,662 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:134] - 【模拟场景5】* 测试通过...
+discovery 2022-10-16 11:00:37,666 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:138] - -------------------------------------------------
+discovery 2022-10-16 11:00:37,667 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:140] - 【模拟场景6】第2次蓝绿灰度发布场景，启动蓝绿灰度发布策略...
+discovery 2022-10-16 11:00:37,668 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:52] - 输入规则策略: 
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+condition: true
+discovery 2022-10-16 11:00:37,722 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:57] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy>
+        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
+    </strategy>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+        <routes>
+            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
+            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
+        </routes>
+    </strategy-release>
+</rule>
+discovery 2022-10-16 11:00:42,731 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:149] - 【模拟场景6】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
+discovery 2022-10-16 11:00:42,755 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=1a8b32bedf592180][SID=b9e59c1e7f5d01a6] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=1a8b32bedf592180][SID=3a617103ae322217]
+discovery 2022-10-16 11:00:42,777 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=771fecebebf58c2a][SID=33a994d92c979f07] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=771fecebebf58c2a][SID=e635532544786441]
+discovery 2022-10-16 11:00:42,804 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=820af402c2af970c][SID=46961795c33686fb] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=820af402c2af970c][SID=9c87e3bc5177770a]
+discovery 2022-10-16 11:00:42,826 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=6f3f000771c0f272][SID=4afac37fc67df13b] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=6f3f000771c0f272][SID=7a938cdcfe029ede]
+discovery 2022-10-16 11:00:42,826 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:154] - 【模拟场景6】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于1...
+discovery 2022-10-16 11:00:42,849 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=f0388b15a96b79ed][SID=89288c0dd09d69eb] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=f0388b15a96b79ed][SID=f7502ec67ae3248d]
+discovery 2022-10-16 11:00:42,873 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=9a696153dd0b26cd][SID=beaf5f7ea3819c8a] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=9a696153dd0b26cd][SID=fbff1dc463ad36b8]
+discovery 2022-10-16 11:00:42,896 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=eb2ccc1a76cab84e][SID=f07d20c453469488] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=eb2ccc1a76cab84e][SID=449713fe1c6fe8d7]
+discovery 2022-10-16 11:00:42,918 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=3acbba39ca254612][SID=ef1a8efd9d78e614] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=3acbba39ca254612][SID=ab271eab1246f926]
+discovery 2022-10-16 11:00:42,918 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:159] - 【模拟场景6】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于2...
+discovery 2022-10-16 11:00:42,942 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=160138831bb46381][SID=d6fff289264a9a1a] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=160138831bb46381][SID=111fa088e7aa245]
+discovery 2022-10-16 11:00:42,965 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=46d789226cb3e1c7][SID=a216eaf6654f2ed9] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=46d789226cb3e1c7][SID=cd79aa0c5149a7eb]
+discovery 2022-10-16 11:00:42,989 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=a0da6da50b4d232][SID=bffa33b5f9e3849f] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=a0da6da50b4d232][SID=1eb75e8686dc7d15]
+discovery 2022-10-16 11:00:43,013 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:125] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=4ad43b6ab590ccf3][SID=4cefd0c89b753320] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=4ad43b6ab590ccf3][SID=9678f59ae7743004]
+discovery 2022-10-16 11:00:43,013 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:164] - 【模拟场景6】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
+discovery 2022-10-16 11:00:43,013 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 11:00:43,013 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 11:00:43,013 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
+discovery 2022-10-16 11:00:43,014 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
+discovery 2022-10-16 11:01:16,965 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=100.0%
+discovery 2022-10-16 11:01:16,965 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=0.0%
+discovery 2022-10-16 11:01:16,965 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=100.0%
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=0.0%
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:169] - 【模拟场景6】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于3...
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
+discovery 2022-10-16 11:01:16,966 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
+discovery 2022-10-16 11:01:47,634 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=89.4%
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=10.6%
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=89.4%
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=10.6%
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:174] - 【模拟场景6】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于4...
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:201] - 抽样次数=1500
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:202] - 权重结果偏差值=2%
+discovery 2022-10-16 11:01:47,635 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:203] - A服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
+discovery 2022-10-16 11:01:47,636 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:204] - B服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
+discovery 2022-10-16 11:02:15,958 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:235] - 调用结果 : A服务1.0版本权重=70.0667%
+discovery 2022-10-16 11:02:15,958 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:236] - 调用结果 : A服务1.1版本权重=29.9333%
+discovery 2022-10-16 11:02:15,958 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:237] - 调用结果 : B服务1.0版本权重=70.0667%
+discovery 2022-10-16 11:02:15,959 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:238] - 调用结果 : B服务1.1版本权重=29.9333%
+discovery 2022-10-16 11:02:15,959 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:179] - 【模拟场景6】* 测试通过...
+discovery 2022-10-16 11:02:15,964 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:183] - -------------------------------------------------
+discovery 2022-10-16 11:02:15,964 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:185] - 【模拟场景7】第2次蓝绿灰度发布场景，重置并停止蓝绿灰度发布策略...
+discovery 2022-10-16 11:02:15,964 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:63] - 输入规则策略: 无
+discovery 2022-10-16 11:02:16,064 INFO [main] c.n.d.g.t.DiscoveryGuideTestStrategy [DiscoveryGuideTestStrategy.java:68] - 输出规则策略 : 
+<?xml version="1.0" encoding="UTF-8"?>
+<rule>
+    <strategy-release>
+        <conditions type="blue-green">
+            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
+            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
+        </conditions>
+        <conditions type="gray">
+            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
+            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
+            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
+        </conditions>
+    </strategy-release>
+</rule>
+discovery 2022-10-16 11:02:21,070 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:188] - 【模拟场景7】测试网关 -> 服务A -> 服务B全链路调用...
+discovery 2022-10-16 11:02:21,116 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 1 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=16bbc63b19fd2fb8][SID=2ecd0b13b937be11] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=16bbc63b19fd2fb8][SID=89dfe729f546d50b]
+discovery 2022-10-16 11:02:21,139 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 2 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=15ea712eca9f7f8a][SID=61a3f41b1ff9b349] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-6728-492-473][T=service][P=Nacos][H=192.168.31.237:4002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=15ea712eca9f7f8a][SID=8b9a6b019d7d5b39]
+discovery 2022-10-16 11:02:21,160 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 3 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-3932-212-385][T=service][P=Nacos][H=192.168.31.237:3002][V=1.1][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8041fa2a186956e0][SID=b66311ad3bff1c03] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=8041fa2a186956e0][SID=3a24feae9d561ee6]
+discovery 2022-10-16 11:02:21,180 INFO [main] c.n.d.g.t.DiscoveryGuideTestCases [DiscoveryGuideTestCases.java:46] - 调用结果 4 : gateway -> [ID=discovery-guide-service-a][UID=20221016-092546-425-4973-719-106][T=service][P=Nacos][H=192.168.31.237:3001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=bcd7e2980e1f5368][SID=a568ce2ed4a48cc1] -> [ID=discovery-guide-service-b][UID=20221016-092546-425-7347-087-503][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=default][E=default][Z=default][G=discovery-guide-group][A=false][TID=bcd7e2980e1f5368][SID=b041792cf842e3bf]
+discovery 2022-10-16 11:02:21,180 INFO [main] c.n.d.g.t.DiscoveryGuideSimulator [DiscoveryGuideSimulator.java:193] - 【模拟场景7】* 测试通过...
+```
+
 上面提到的步骤，请参考
 - Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#策略接口)
 - Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 策略接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#策略接口)
