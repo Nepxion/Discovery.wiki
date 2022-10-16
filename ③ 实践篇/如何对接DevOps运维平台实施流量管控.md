@@ -340,13 +340,32 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 
 - 创建蓝绿灰度发布
 通过`根据Yaml格式创建版本蓝绿灰度发布`或者`根据Json格式创建版本蓝绿灰度发布`，手工输入条件表达式，后端链路智能编排
+```
+http://localhost:6001/strategy/create-version-release-yaml/{group}/{serviceId}
+```
+或者
+```
+http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
+```
+
 - 停止蓝绿灰度发布
 通过`重置蓝绿灰度发布`，保留条件表达式，清除链路路由，以便下一次蓝绿灰度发布不再输入条件表达式
+```
+http://localhost:6001/strategy/reset-release/{group}/{serviceId}
+```
 
 ② 第二次以及未来N次蓝绿灰度发布
 
 -  重新创建蓝绿灰度发布
 通过`重新创建版本蓝绿灰度发布`，把需要重新执行蓝绿灰度发布的服务列表加入，重用上次的保留条件表达式，进行蓝绿灰度发布
+```
+http://localhost:6001/strategy/`re`create-version-release-yaml/{group}/{serviceId}
+```
+或者
+```
+http://localhost:6001/strategy/`re`create-version-release-json/{group}/{serviceId}
+```
+
 - 停止蓝绿灰度发布
 跟第一次蓝绿灰度发布一样
 
