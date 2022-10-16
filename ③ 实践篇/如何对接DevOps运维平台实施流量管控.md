@@ -339,7 +339,9 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 ① 第一次蓝绿灰度发布
 
 - 创建蓝绿灰度发布
-通过`根据Yaml格式创建版本蓝绿灰度发布`或者`根据Json格式创建版本蓝绿灰度发布`，手工输入条件表达式，后端链路智能编排
+通过`创建版本蓝绿灰度发布`，手工输入条件表达式，后端链路智能编排
+
+`重置蓝绿灰度发布`的Open API，包括Yaml和Json格式两种，任选一个
 ```
 http://localhost:6001/strategy/create-version-release-yaml/{group}/{serviceId}
 ```
@@ -350,6 +352,8 @@ http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
 
 - 停止蓝绿灰度发布
 通过`重置蓝绿灰度发布`，保留条件表达式，清除链路路由，以便下一次蓝绿灰度发布不再输入条件表达式
+
+`重置蓝绿灰度发布`的Open API
 ```
 http://localhost:6001/strategy/reset-release/{group}/{serviceId}
 ```
@@ -358,12 +362,14 @@ http://localhost:6001/strategy/reset-release/{group}/{serviceId}
 
 -  重新创建蓝绿灰度发布
 通过`重新创建版本蓝绿灰度发布`，把需要重新执行蓝绿灰度发布的服务列表加入，重用上次的保留条件表达式，进行蓝绿灰度发布
+
+`重新创建版本蓝绿灰度发布`的Open API，包括Yaml和Json格式两种，任选一个
 ```
-http://localhost:6001/strategy/`re`create-version-release-yaml/{group}/{serviceId}
+http://localhost:6001/strategy/recreate-version-release-yaml/{group}/{serviceId}
 ```
 或者
 ```
-http://localhost:6001/strategy/`re`create-version-release-json/{group}/{serviceId}
+http://localhost:6001/strategy/recreate-version-release-json/{group}/{serviceId}
 ```
 
 - 停止蓝绿灰度发布
