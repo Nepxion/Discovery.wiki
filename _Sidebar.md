@@ -62,6 +62,7 @@
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/如何实现限流熔断降级权限的订阅)
     * [如何实现基于Sentinel LimitApp扩展的防护](https://github.com/Nepxion/Discovery/wiki/如何实现基于Sentinel-LimitApp扩展的防护)
+    * [如何实现熔断指标监控](https://github.com/Nepxion/Discovery/wiki/如何实现熔断指标监控)
 
 * 网关动态路由
     * [如何执行Spring Cloud Gateway网关动态路由](https://github.com/Nepxion/Discovery/wiki/如何执行Spring-Cloud-Gateway网关动态路由)
