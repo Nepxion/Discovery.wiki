@@ -345,7 +345,7 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 http://localhost:6001/strategy/create-version-release-yaml/{group}/{serviceId}
 http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
 ```
-规则策略示例
+接口传输内容示例
 ```
 service:
   - service-a
@@ -364,7 +364,7 @@ blueGreen:
 http://localhost:6001/strategy/recreate-version-release-yaml/{group}/{serviceId}
 http://localhost:6001/strategy/recreate-version-release-json/{group}/{serviceId}
 ```
-规则策略示例
+接口传输内容示例
 ```
 service:
   - service-a
