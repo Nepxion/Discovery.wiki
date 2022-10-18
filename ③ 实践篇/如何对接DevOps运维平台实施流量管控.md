@@ -345,6 +345,17 @@ UUId全局唯一，同样的服务实例重启注册后，UUId会重新产生，
 http://localhost:6001/strategy/create-version-release-yaml/{group}/{serviceId}
 http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
 ```
+规则策略示例
+```
+service:
+  - service-a
+  - service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+     route: green
+  - expression: "#H['xyz'] == '2'"
+     route: blue
+```
 
 ② 第二次以及未来N次蓝绿灰度发布
 
@@ -352,6 +363,13 @@ http://localhost:6001/strategy/create-version-release-json/{group}/{serviceId}
 ```
 http://localhost:6001/strategy/recreate-version-release-yaml/{group}/{serviceId}
 http://localhost:6001/strategy/recreate-version-release-json/{group}/{serviceId}
+```
+规则策略示例
+```
+service:
+  - service-a
+  - service-b
+condition: true
 ```
 
 ③ 停止蓝绿灰度发布
