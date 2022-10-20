@@ -387,165 +387,141 @@ DevOps运维平台每隔一段时间，调整灰度权重比例（减少旧版�
 
 框架通过自动化测试方式提供一个半自动化蓝绿灰度发布的模拟流程，请参考[半自动化蓝绿灰度发布模拟器指南示例](https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator)，分支为6.x.x-simulator
 
-模拟流程部分结果
-```xml
-【模拟场景2】第1次蓝绿灰度发布场景，启动兜底策略...
-输入规则策略: 
+采用全链路智能编排 + 流量侦测相结合的方式，支持网关和服务为侦测入口两种方式。适合在测试环境通过自动化测试方式验证全链路蓝绿灰度方式的正确性
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/error.png) 注意事项
+
+不能在生产环境使用
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) application.properties配置文件
+
+- “spring.application.test.console.url”替换成部署在测试环境控制台的地址
+- “testcase.group”和“testcase.service”替换成相应的订阅的组名和服务名
+- 网关侦测入口或者服务侦测入口任选一种，把“testcase.inspect.url”替换成相应的网关地址或者服务地址。当选择网关作为侦测入口时候，“testcase.inspect.context.service”替换成网关后第一跳的服务名，当选择服务作为侦测入口时候，“testcase.inspect.context.service”不能配置
+- 其它参数可以按照默认的来设置，不需要改动
+
+```
+# 自动化测试框架内置配置
+# 测试用例类的扫描路径
+spring.application.test.scan.packages=com.nepxion.discovery.simulator
+# 测试用例的配置内容推送后，等待生效的时间。推送远程配置中心后，再通知各服务更新自身的配置缓存，需要一定的时间，缺失则默认为3000
+spring.application.test.config.operation.await.time=5000
+# 测试用例的配置内容推送的控制台地址。控制台是连接服务注册发现中心、远程配置中心和服务的纽带
+spring.application.test.console.url=http://localhost:6001/
+
+# 业务测试配置
+# 订阅的组名
+testcase.group=discovery-guide-group
+# 订阅的服务名
+testcase.service=discovery-guide-gateway
+# testcase.service=discovery-guide-service-a
+
+# 网关侦测入口地址
+testcase.inspect.url=http://localhost:5001/discovery-guide-service-a/inspector/inspect
+# 网关侦测入口转发服务
+testcase.inspect.context.service=discovery-guide-service-a
+
+# 服务侦测入口地址
+# testcase.inspect.url=http://localhost:3001/inspector/inspect
+
+# 每个测试用例执行循环次数
+testcase.loop.times=1
+
+# 测试用例的灰度权重采样总数。采样总数越大，灰度权重准确率越高，但耗费时间越长
+testcase.bluegreen.sample.count=100
+
+# 测试用例的灰度权重采样总数。采样总数越大，灰度权重准确率越高，但耗费时间越长
+testcase.gray.sample.count=500
+# 测试用例的灰度权重准确率偏离值。采样总数越大，灰度权重准确率偏离值越小
+testcase.gray.weight.offset=5
+```
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 规则策略文件
+
+在如下四个文件
+
+- discovery-first-version-basic-release.yaml
+- discovery-first-version-bluegreen-gray-release.yaml
+- discovery-second-version-basic-release.yaml
+- discovery-second-version-bluegreen-gray-release.yaml
+
+如下服务列表替换成测试环境要模拟蓝绿灰度发布的服务列表
+```
 service:
   - discovery-guide-service-a
   - discovery-guide-service-b
-输出规则策略 : 
-<?xml version="1.0" encoding="UTF-8"?>
-<rule>
-    <strategy>
-        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
-    </strategy>
-</rule>
-【模拟场景2】兜底策略，测试网关 -> 服务A -> 服务B全链路调用...
+```
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 模拟流程部分结果
+
+```
+【模拟场景3】蓝绿策略，测试全链路调用，Header xyz缺失...
+抽样次数 : 100
+调用结果 : discovery-guide-service-a@1.1命中次数=0
+调用结果 : discovery-guide-service-a@1.0命中次数=100
+调用结果 : discovery-guide-service-b@1.1命中次数=0
+调用结果 : discovery-guide-service-b@1.0命中次数=100
 测试结果 : 通过
-【模拟场景2】* 测试通过...
--------------------------------------------------
-【模拟场景3】第1次蓝绿灰度发布场景，启动蓝绿灰度发布策略...
-输入规则策略: 
-service:
-  - discovery-guide-service-a
-  - discovery-guide-service-b
-blueGreen:
-  - expression: "#H['xyz'] == '1'"
-    route: green
-  - expression: "#H['xyz'] == '2'"
-    route: blue
-gray:
-  - expression: "#H['xyz'] == '3'"
-    weight:
-      - 90
-      - 10
-  - expression: "#H['xyz'] == '4'"
-    weight:
-      - 70
-      - 30
-  - weight:
-      - 100
-      - 0
-输出规则策略 : 
-<?xml version="1.0" encoding="UTF-8"?>
-<rule>
-    <strategy>
-        <version>{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</version>
-    </strategy>
-    <strategy-release>
-        <conditions type="blue-green">
-            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
-            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
-        </conditions>
-        <conditions type="gray">
-            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
-            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
-            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
-        </conditions>
-        <routes>
-            <route id="route-0" type="version">{"discovery-guide-service-a":"1.0","discovery-guide-service-b":"1.0"}</route>
-            <route id="route-1" type="version">{"discovery-guide-service-a":"1.1","discovery-guide-service-b":"1.1"}</route>
-        </routes>
-    </strategy-release>
-</rule>
-【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
+【模拟场景3】蓝绿策略，测试全链路调用，Header xyz等于1...
+抽样次数 : 100
+调用结果 : discovery-guide-service-a@1.1命中次数=0
+调用结果 : discovery-guide-service-a@1.0命中次数=100
+调用结果 : discovery-guide-service-b@1.1命中次数=0
+调用结果 : discovery-guide-service-b@1.0命中次数=100
 测试结果 : 通过
-【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于1...
+【模拟场景3】蓝绿策略，测试全链路调用，Header xyz等于2...
+抽样次数 : 100
+调用结果 : discovery-guide-service-a@1.1命中次数=100
+调用结果 : discovery-guide-service-a@1.0命中次数=0
+调用结果 : discovery-guide-service-b@1.1命中次数=100
+调用结果 : discovery-guide-service-b@1.0命中次数=0
 测试结果 : 通过
-【模拟场景3】蓝绿策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于2...
+【模拟场景3】灰度策略，测试全链路调用，Header xyz缺失...
+抽样次数 : 500
+抽样进度 : 第100次...
+抽样进度 : 第200次...
+抽样进度 : 第300次...
+抽样进度 : 第400次...
+抽样进度 : 第500次...
+调用结果 : discovery-guide-service-a@1.1命中次数=0
+调用结果 : discovery-guide-service-a@1.0命中次数=500
+调用结果 : discovery-guide-service-b@1.1命中次数=0
+调用结果 : discovery-guide-service-b@1.0命中次数=500
+权重结果偏差值=5%
+期望结果 : 旧版本路由权重=100%, 新版本路由权重=0%
+最终结果 : 旧版本路由权重=100.0%, 新版本路由权重=0.0%
 测试结果 : 通过
-【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz缺失...
-抽样次数=1500
-权重结果偏差值=2%
-A服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
-B服务期望 : 1.0版本权重=100%, 1.1版本权重=0%
-抽样进度 ：第100次...
-抽样进度 ：第200次...
-抽样进度 ：第300次...
-抽样进度 ：第400次...
-抽样进度 ：第500次...
-抽样进度 ：第600次...
-抽样进度 ：第700次...
-抽样进度 ：第800次...
-抽样进度 ：第900次...
-抽样进度 ：第1000次...
-抽样进度 ：第1100次...
-抽样进度 ：第1200次...
-抽样进度 ：第1300次...
-抽样进度 ：第1400次...
-抽样进度 ：第1500次...
-A服务结果 : 1.0版本权重=100%, 1.1版本权重=0%
-B服务结果 : 1.0版本权重=100%, 1.1版本权重=0%
+【模拟场景3】灰度策略，测试全链路调用，Header xyz等于3...
+抽样次数 : 500
+抽样进度 : 第100次...
+抽样进度 : 第200次...
+抽样进度 : 第300次...
+抽样进度 : 第400次...
+抽样进度 : 第500次...
+调用结果 : discovery-guide-service-a@1.1命中次数=52
+调用结果 : discovery-guide-service-a@1.0命中次数=448
+调用结果 : discovery-guide-service-b@1.1命中次数=52
+调用结果 : discovery-guide-service-b@1.0命中次数=448
+权重结果偏差值=5%
+期望结果 : 旧版本路由权重=90%, 新版本路由权重=10%
+最终结果 : 旧版本路由权重=89.6%, 新版本路由权重=10.4%
 测试结果 : 通过
-【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于3...
-抽样次数=1500
-权重结果偏差值=2%
-A服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
-B服务期望 : 1.0版本权重=90%, 1.1版本权重=10%
-抽样进度 ：第100次...
-抽样进度 ：第200次...
-抽样进度 ：第300次...
-抽样进度 ：第400次...
-抽样进度 ：第500次...
-抽样进度 ：第600次...
-抽样进度 ：第700次...
-抽样进度 ：第800次...
-抽样进度 ：第900次...
-抽样进度 ：第1000次...
-抽样进度 ：第1100次...
-抽样进度 ：第1200次...
-抽样进度 ：第1300次...
-抽样进度 ：第1400次...
-抽样进度 ：第1500次...
-A服务结果 : 1.0版本权重=89.8%, 1.1版本权重=10.2%
-B服务结果 : 1.0版本权重=89.8%, 1.1版本权重=10.2%
-测试结果 : 通过
-【模拟场景3】灰度策略，测试网关 -> 服务A -> 服务B全链路调用，Header xyz等于4...
-抽样次数=1500
-权重结果偏差值=2%
-A服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
-B服务期望 : 1.0版本权重=70%, 1.1版本权重=30%
-抽样进度 ：第100次...
-抽样进度 ：第200次...
-抽样进度 ：第300次...
-抽样进度 ：第400次...
-抽样进度 ：第500次...
-抽样进度 ：第600次...
-抽样进度 ：第700次...
-抽样进度 ：第800次...
-抽样进度 ：第900次...
-抽样进度 ：第1000次...
-抽样进度 ：第1100次...
-抽样进度 ：第1200次...
-抽样进度 ：第1300次...
-抽样进度 ：第1400次...
-抽样进度 ：第1500次...
-A服务结果 : 1.0版本权重=70.2667%, 1.1版本权重=29.7333%
-B服务结果 : 1.0版本权重=70.2667%, 1.1版本权重=29.7333%
+【模拟场景3】灰度策略，测试全链路调用，Header xyz等于4...
+抽样次数 : 500
+抽样进度 : 第100次...
+抽样进度 : 第200次...
+抽样进度 : 第300次...
+抽样进度 : 第400次...
+抽样进度 : 第500次...
+调用结果 : discovery-guide-service-a@1.1命中次数=147
+调用结果 : discovery-guide-service-a@1.0命中次数=353
+调用结果 : discovery-guide-service-b@1.1命中次数=147
+调用结果 : discovery-guide-service-b@1.0命中次数=353
+权重结果偏差值=5%
+期望结果 : 旧版本路由权重=70%, 新版本路由权重=30%
+最终结果 : 旧版本路由权重=70.6%, 新版本路由权重=29.4%
 测试结果 : 通过
 【模拟场景3】* 测试通过...
--------------------------------------------------
-【模拟场景4】第1次蓝绿灰度发布场景，重置并停止蓝绿灰度发布策略...
-输入规则策略: 无
-输出规则策略 : 
-<?xml version="1.0" encoding="UTF-8"?>
-<rule>
-    <strategy-release>
-        <conditions type="blue-green">
-            <condition id="condition-0" expression="#H['xyz'] == '1'" version-id="route-0"/>
-            <condition id="condition-1" expression="#H['xyz'] == '2'" version-id="route-1"/>
-        </conditions>
-        <conditions type="gray">
-            <condition id="condition-0" expression="#H['xyz'] == '3'" version-id="route-0=90;route-1=10"/>
-            <condition id="condition-1" expression="#H['xyz'] == '4'" version-id="route-0=70;route-1=30"/>
-            <condition id="condition-2" version-id="route-0=100;route-1=0"/>
-        </conditions>
-    </strategy-release>
-</rule>
-【模拟场景4】测试网关 -> 服务A -> 服务B全链路调用...
-测试结果 : 通过
-【模拟场景4】* 测试通过...
 ```
 
 上面提到的步骤，请参考
