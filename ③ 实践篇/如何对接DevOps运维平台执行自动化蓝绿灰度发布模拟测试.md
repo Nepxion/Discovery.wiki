@@ -2,7 +2,7 @@
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 获取代码
 
-下载代码，Git clone [(https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator]((https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator)，分支为6.x.x-simulator。执行如下命令行
+下载代码，Git clone [(https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator](https://github.com/Nepxion/DiscoveryGuide/tree/6.x.x-simulator)，分支为6.x.x-simulator。执行如下命令行
 ```
 mvn clean install
 ```
