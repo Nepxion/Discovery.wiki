@@ -1,3 +1,5 @@
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/error.png) 禁止在生产环境使用
+
 采用全链路智能编排 + 流量侦测相结合的做法，支持网关和服务为侦测入口两种方式，用于测试环境或者开发环境通过自动化测试手段验证全链路蓝绿灰度方式的准确性
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 获取代码
@@ -6,10 +8,6 @@
 ```
 mvn clean install
 ```
-
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/error.png) 注意事项
-
-禁止在生产环境使用
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) application.properties配置文件
 
