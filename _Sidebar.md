@@ -1,6 +1,7 @@
 ## 集成篇
 
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/如何快速集成框架)
+* [如何正确集成管理中心](https://github.com/Nepxion/Discovery/wiki/如何正确集成管理中心)
 * [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/如何快速搭建和运行示例)
 * [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解域网关部署模式的示例)
 * [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解非域网关部署模式的示例)
