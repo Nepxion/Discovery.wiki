@@ -99,6 +99,7 @@
 * [如何自定义订阅框架事件](https://github.com/Nepxion/Discovery/wiki/如何自定义订阅框架事件)
 * [如何自定义解决业务自身跨线程上下文切换的问题](https://github.com/Nepxion/Discovery/wiki/如何自定义解决业务自身跨线程上下文切换的问题)
 * [如何自定义重用框架内置的Swagger模块](https://github.com/Nepxion/Discovery/wiki/如何自定义重用框架内置的Swagger模块)
+* [如何自定义Header全链路透传](https://github.com/Nepxion/Discovery/wiki/如何自定义Header全链路透传)
 
 ## 二开篇
 
