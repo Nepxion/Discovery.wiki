@@ -2387,6 +2387,7 @@ POST
 
 - 候选项包括：ID,UID,AID,T,P,H,V,R,E,Z,G,A,TID,SID
 - 候选项含义：
+
 | 配置值 | 含义 | 描述 |
 | --- | --- | --- |
 | ID | ServiceId | 服务名 |
@@ -2403,6 +2404,7 @@ POST
 | A | Active | 服务实例是否开启多活单元化 |
 | TID | TraceId | 服务实例在调用链中的TraceId |
 | SID | SpanId | 服务实例在调用链中的SpanId |
+
 - 示例：当`filter`设置`ID,V`，即返回结果只带有服务名和版本号
 
 <font size=5>**返回参数**</font>
