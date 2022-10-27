@@ -1,9 +1,5 @@
 全链路侦测，用来侦测调试蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
 
-![](http://nepxion.gitee.io/discovery/docs/icon-doc/warning.png) 注意事项
-
-使用侦测功能，服务必须引入discovery-plugin-admin-center-starter依赖
-
 ## 自动化流量侦测
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Inspector.jpg)
 
@@ -12,6 +8,10 @@
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/confirm_32.png) 适合在生产环境使用
 
 支持网关和服务为侦测入口两种方式，通过自动化测试手段验证全链路蓝绿灰度方式的准确性，由于不能通过大规模模拟调用来冲击生产环境的稳定性，需要通过人工判断来确定结果的准确性
+
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/warning.png) 注意事项
+
+使用侦测功能，服务必须引入discovery-plugin-admin-center-starter依赖
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/information_message.png) 执行过程，有两种方式
 
