@@ -2,6 +2,10 @@
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Inspector.jpg)
 
+![](http://nepxion.gitee.io/discovery/docs/icon-doc/warning.png) 注意事项
+
+使用侦测功能，服务必须引入discovery-plugin-admin-center-starter依赖
+
 使用者集成Nepxion Discovery后，需要通过Postman调用一下去验证是否成功集成，该方式比较繁琐，可以通过“自动化蓝绿灰度发布模拟流程测试”方式进行验证
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/error.png) 禁止在生产环境使用
