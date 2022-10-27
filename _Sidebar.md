@@ -18,6 +18,7 @@
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
 * [如何对接DevOps运维平台执行半自动化蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行半自动化蓝绿灰度发布)
 * [如何对接DevOps运维平台执行自动化蓝绿灰度发布模拟测试](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行自动化蓝绿灰度发布模拟测试)
+* [如何对接DevOps运维平台执行自动化流量侦测](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行自动化流量侦测)
 * [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
 
 ## 功能篇
@@ -59,9 +60,6 @@
 
 * 多活单元化
     * [如何落地基于区域维度的多活单元化方案](https://github.com/Nepxion/Discovery/wiki/如何落地基于区域维度的多活单元化方案)
-
-* 流量侦测
-    * [如何使用全链路流量侦测](https://github.com/Nepxion/Discovery/wiki/如何使用全链路流量侦测)
 
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/如何实现限流熔断降级权限的订阅)
