@@ -1,12 +1,12 @@
 全链路侦测，用来侦测调试蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
 
-![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Inspector.jpg)
-
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/warning.png) 注意事项
 
 使用侦测功能，服务必须引入discovery-plugin-admin-center-starter依赖
 
 ## 自动化流量侦测
+![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Inspector.jpg)
+
 使用者集成Nepxion Discovery后，需要通过Postman调用一下去验证是否成功集成，该方式比较繁琐，可以通过“全链路流量侦测”方式进行验证
 
 ![](http://nepxion.gitee.io/discovery/docs/icon-doc/confirm_32.png) 适合在生产环境使用
