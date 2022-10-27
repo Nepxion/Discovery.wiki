@@ -69,6 +69,8 @@ header:
 ```
 
 ## 流量侦测接口
+使用者可以通过DevOps运维平台来对接流量侦测接口，实现DevOps运维平台界面上的全链路流量侦测功能
+
 具体用法，请参考
 - Github Wiki ：[如何使用DevOps运维平台对接的公共接口 - 流量侦测接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口#流量侦测接口)
 - Gitee Wiki ：[如何使用DevOps运维平台对接的公共接口 - 流量侦测接口](https://gitee.com/nepxion/Discovery/wikis/pages?sort_id=6428158&doc_id=1124387#流量侦测接口)
