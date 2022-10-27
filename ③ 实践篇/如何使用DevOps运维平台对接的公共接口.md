@@ -51,6 +51,8 @@
     - [清除哨兵规则](#清除哨兵规则)
 - [流量侦测接口](#流量侦测接口)
     - [控制台为起点的流量侦测](#控制台为起点的流量侦测)
+        - [控制台为起点的流量侦测-返回字符串格式](#控制台为起点的流量侦测-返回字符串格式)
+        - [控制台为起点的流量侦测-返回结构化格式](#控制台为起点的流量侦测-返回结构化格式)
     - [服务为起点的流量侦测](#服务为起点的流量侦测)
 
 文档只列出部分重要和常用的接口，更多接口请访问控制台的 [http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html)
@@ -2334,9 +2336,12 @@ POST
 # 流量侦测接口
 
 ## 控制台为起点的流量侦测
+
+### 控制台为起点的流量侦测-返回字符串格式
+
 <font size=5>**描述**</font>
 
-从控制台发送请求，侦测调试全链路路由
+从控制台发送请求，侦测调试全链路路由，返回字符串格式的结果
 
 <font size=5>**请求URL**</font>
 
@@ -2361,7 +2366,8 @@ POST
   "portal": "",
   "path": "",
   "service": [],
-  "header": {}
+  "header": {},
+  "filter": []
 }
 ```
 ① `protocol`协议类型，取值`http`或者`https`
@@ -2377,11 +2383,33 @@ POST
 
 ⑤ `header`Http头的哈希表，可以留空或者删除
 
+⑥ `filter`返回结果过滤列表，可以留空或者删除。返回结果可能很长，使用者可以根据具体使用场景，保留他感兴趣的值
+
+- 候选项包括：ID,UID,AID,T,P,H,V,R,E,Z,G,A,TID,SID
+- 候选项含义：
+| 配置值 | 含义 | 描述 |
+| --- | --- | --- |
+| ID | ServiceId | 服务名 |
+| UID | UUID | 服务实例唯一全局ID |
+| AID | ApplicationId | 服务实例应用ID，Apollo配置中心专属 |
+| T | ServiceType | 服务实例类型，包括`gateway`和`service` |
+| P | Plugin | 注册中心插件类型，包括`Nacos`、`Consul`、`Eureka`和`Zookeeper` |
+| H | Host:Port | 服务实例的IP地址和端口 |
+| V | Version | 服务实例版本号 |
+| R | Region | 服务实例所属区域 |
+| E | Environment | 服务实例所属环境 |
+| Z | Zone | 服务实例所属专用区 |
+| G | Group | 服务实例所属组 |
+| A | Active | 服务实例是否开启多活单元化 |
+| TID | TraceId | 服务实例在调用链中的TraceId |
+| SID | SpanId | 服务实例在调用链中的SpanId |
+- 示例：当`filter`设置`ID,V`，即返回结果只带有服务名和版本号
+
 <font size=5>**返回参数**</font>
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 侦测调试路由 |
+| String | 侦测调试路由结果 |
 
 <font size=5>**错误编码**</font>
 
@@ -2416,6 +2444,22 @@ POST
 -> [ID=discovery-guide-service-b][UID=20220927-111127-603-9037-746-402][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=qa][E=env1][Z=zone1][G=discovery-guide-group][A=false][TID=30186d59ee6e0633][SID=d032cb9f094bf411]
 ```
 
+如果加上`filter`
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-gateway",
+  "path": "discovery-guide-service-a",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"},
+  "filter": ["ID","V"]
+}
+```
+返回
+```
+[ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+```
+
 从返回结果查看，在入口服务`discovery-guide-gateway`上侦测调试服务`discovery-guide-service-a`和服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
 
 ② 以服务为入口进行侦测调试
@@ -2436,7 +2480,236 @@ POST
 -> [ID=discovery-guide-service-b][UID=20220927-111127-603-9037-746-402][T=service][P=Nacos][H=192.168.31.237:4001][V=1.0][R=qa][E=env1][Z=zone1][G=discovery-guide-group][A=false][TID=f953d0cb282ce160][SID=ee2ae1d457cd8c98]
 ```
 
+如果加上`filter`
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-service-a",
+  "path": "",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"},
+  "filter": ["ID","V"]
+}
+```
+返回
+```
+[ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+```
+
 从返回结果查看，在入口服务`discovery-guide-service-a`上侦测调试服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
+
+[返回目录](#目录)
+
+### 控制台为起点的流量侦测-返回结构化格式
+
+<font size=5>**描述**</font>
+
+从控制台发送请求，侦测调试全链路路由，返回结构化格式的结果
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/inspector/inspect-to-list
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+示例，参考[控制台为起点的流量侦测-返回字符串格式](#控制台为起点的流量侦测-返回字符串格式)
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`<Map<String, String>>` | 侦测调试路由结果 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+① 以网关为入口进行侦测调试
+
+输入`InspectorDebugEntity`对象内容
+
+如果网关对服务`discovery-guide-service-a`的路由转发路径配置为`/discovery-guide-service-a/**`
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-gateway",
+  "path": "discovery-guide-service-a",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"}
+}
+```
+返回
+```
+[
+  {
+    "ID": "discovery-guide-gateway",
+    "UID": "20221026-220729-881-6282-394-753",
+    "T": "gateway",
+    "P": "Nacos",
+    "H": "192.168.31.237:5001",
+    "V": "1.0",
+    "R": "default",
+    "E": "default",
+    "Z": "default",
+    "G": "discovery-guide-group",
+    "A": "false",
+    "TID": "12158a1ec82becd0",
+    "SID": "58f84c2250629d47"
+  },
+  {
+    "ID": "discovery-guide-service-a",
+    "UID": "20221026-220728-411-0772-370-576",
+    "T": "service",
+    "P": "Nacos",
+    "H": "192.168.31.237:3001",
+    "V": "1.0",
+    "R": "dev",
+    "E": "env1",
+    "Z": "zone1",
+    "G": "discovery-guide-group",
+    "A": "true",
+    "TID": "12158a1ec82becd0",
+    "SID": "92770e49839542f2"
+  },
+  {
+    "ID": "discovery-guide-service-b",
+    "UID": "20221026-220727-655-5472-259-437",
+    "T": "service",
+    "P": "Nacos",
+    "H": "192.168.31.237:4001",
+    "V": "1.0",
+    "R": "qa",
+    "E": "env1",
+    "Z": "zone1",
+    "G": "discovery-guide-group",
+    "A": "false",
+    "TID": "12158a1ec82becd0",
+    "SID": "ca4694d92b3c2cc1"
+  }
+]
+```
+
+如果加上`filter`
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-gateway",
+  "path": "discovery-guide-service-a",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"},
+  "filter": ["ID","V"]
+}
+```
+返回
+```
+[
+  {
+    "ID": "discovery-guide-gateway",
+    "V": "1.0"
+  },
+  {
+    "ID": "discovery-guide-service-a",
+    "V": "1.0"
+  },
+  {
+    "ID": "discovery-guide-service-b",
+    "V": "1.0"
+  }
+]
+```
+
+从返回结果查看，在入口服务`discovery-guide-gateway`上侦测调试服务`discovery-guide-service-a`和服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
+
+② 以服务为入口进行侦测调试
+
+输入`InspectorDebugEntity`对象内容
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-service-a",
+  "path": "",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"}
+}
+```
+返回
+```
+[
+  {
+    "ID": "discovery-guide-service-a",
+    "UID": "20221026-220728-411-0772-370-576",
+    "T": "service",
+    "P": "Nacos",
+    "H": "192.168.31.237:3001",
+    "V": "1.0",
+    "R": "dev",
+    "E": "env1",
+    "Z": "zone1",
+    "G": "discovery-guide-group",
+    "A": "true",
+    "TID": "12158a1ec82becd0",
+    "SID": "92770e49839542f2"
+  },
+  {
+    "ID": "discovery-guide-service-b",
+    "UID": "20221026-220727-655-5472-259-437",
+    "T": "service",
+    "P": "Nacos",
+    "H": "192.168.31.237:4001",
+    "V": "1.0",
+    "R": "qa",
+    "E": "env1",
+    "Z": "zone1",
+    "G": "discovery-guide-group",
+    "A": "false",
+    "TID": "12158a1ec82becd0",
+    "SID": "ca4694d92b3c2cc1"
+  }
+]]
+```
+
+如果加上`filter`
+```
+{
+  "protocol": "http",
+  "portal": "discovery-guide-service-a",
+  "path": "",
+  "service": ["discovery-guide-service-b"],
+  "header": {"xyz": "1"},
+  "filter": ["ID","V"]
+}
+```
+返回
+```
+[
+  {
+    "ID": "discovery-guide-service-a",
+    "V": "1.0"
+  },
+  {
+    "ID": "discovery-guide-service-b",
+    "V": "1.0"
+  }
+]
+```
+
+从返回结果查看，在入口服务`discovery-guide-service-a`上侦测调试服务`discovery-guide-service-b`的蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
+
+[返回目录](#目录)
 
 ## 服务为起点的流量侦测
 <font size=5>**描述**</font>
@@ -2471,7 +2744,7 @@ POST
 
 | 参数类型 | 描述 |
 | --- | --- |
-| String | 侦测调试路由 |
+| String | 侦测调试路由结果 |
 
 <font size=5>**错误编码**</font>
 
