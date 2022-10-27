@@ -17,8 +17,6 @@
 * [如何对接DevOps运维平台实施流量管控](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台实施流量管控)
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
 * [如何对接DevOps运维平台执行半自动化蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行半自动化蓝绿灰度发布)
-* [如何对接DevOps运维平台执行自动化蓝绿灰度发布模拟测试](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行自动化蓝绿灰度发布模拟测试)
-* [如何对接DevOps运维平台执行自动化流量侦测](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行自动化流量侦测)
 * [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
 
 ## 功能篇
@@ -98,11 +96,13 @@
 * [如何自定义解决业务自身跨线程上下文切换的问题](https://github.com/Nepxion/Discovery/wiki/如何自定义解决业务自身跨线程上下文切换的问题)
 * [如何自定义重用框架内置的Swagger模块](https://github.com/Nepxion/Discovery/wiki/如何自定义重用框架内置的Swagger模块)
 * [如何自定义Header全链路传递](https://github.com/Nepxion/Discovery/wiki/如何自定义Header全链路传递)
-
-## 二开篇
-
 * [如何遵循Nepxion Discovery网关标准实现对其它网关全链路流量管控的二次开发](https://github.com/Nepxion/Discovery/wiki/如何遵循Nepxion-Discovery网关标准实现对其它网关全链路流量管控的二次开发)
 * [如何遵循Nepxion Discovery服务标准实现对消息队列等其它中间件全链路流量管控的二次开发](https://github.com/Nepxion/Discovery/wiki/如何遵循Nepxion-Discovery服务标准实现对消息队列等其它中间件全链路流量管控的二次开发)
+
+## 测试篇
+
+* [全链路自动化模拟流程测试](https://github.com/Nepxion/Discovery/wiki/全链路自动化模拟流程测试)
+* [全链路自动化流量侦测测试](https://github.com/Nepxion/Discovery/wiki/全链路自动化流量侦测测试)
 
 ## 升级篇
 
