@@ -1,6 +1,4 @@
-全链路侦测，用来侦测调试蓝绿灰度发布、路由隔离等一系列流量管控手段是否符合预期
-
-## 自动化流量侦测
+# 自动化流量侦测
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Inspector.jpg)
 
 使用者集成Nepxion Discovery后，需要通过Postman调用一下去验证是否成功集成，该方式比较繁琐，可以通过“全链路流量侦测”方式进行验证
@@ -68,7 +66,7 @@ header:
 [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
 ```
 
-## 流量侦测接口
+# 流量侦测接口
 使用者可以通过DevOps运维平台来对接流量侦测接口，实现DevOps运维平台界面上的全链路流量侦测功能
 
 具体用法，请参考
