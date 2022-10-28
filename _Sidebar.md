@@ -13,7 +13,7 @@
 
 ## 实践篇
 
-* [如何对接Foundation基础架构平台实施收敛集成](https://github.com/Nepxion/Discovery/wiki/如何对接Foundation基础平台实施收敛集成)
+* [如何对接Foundation基础平台实施收敛集成](https://github.com/Nepxion/Discovery/wiki/如何对接Foundation基础平台实施收敛集成)
 * [如何对接DevOps运维平台实施流量管控](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台实施流量管控)
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
 * [如何对接DevOps运维平台执行半自动化蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行半自动化蓝绿灰度发布)
