@@ -9,7 +9,7 @@ spring.application.strategy.business.request.headers=token
 # 全链路服务通过前缀来定义
 所有前缀为`n-d-`的Header，框架都会自动全链路传递
 
-需要避开框架内置的`n-d-`的Header，例如，`n-d-version`
+需要避开框架内置`n-d-`的Header，例如，`n-d-version`
 
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
