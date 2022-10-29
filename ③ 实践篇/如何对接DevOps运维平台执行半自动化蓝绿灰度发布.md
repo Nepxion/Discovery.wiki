@@ -17,6 +17,15 @@ blueGreen:
      route: green
   - expression: "#H['xyz'] == '2'"
      route: blue
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
 ```
 
 ② 第二次以及未来N次蓝绿灰度发布
