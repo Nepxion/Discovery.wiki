@@ -38,11 +38,15 @@
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/ConsoleArchitecture.jpg)
 
 # 对接DevOps运维平台环境搭建
-① 下载代码，Git clone [https://github.com/Nepxion/DiscoveryGuide.git](https://github.com/Nepxion/DiscoveryGuide.git)，分支为6.x.x-simple。代码很简洁，建议复制出来形成独立工程进行部署
+① 控制台执行过程，有两种方式
+- 通过[https://github.com/Nepxion/DiscoveryTool/releases](https://github.com/Nepxion/DiscoveryTool/releases)下载最新版本的Discovery Console
+    - 解压后，修改startup.cmd或者startup.sh中注册中心和配置中心的地址
+    - 运行startup.cmd或者startup.sh
+- 编译[https://github.com/Nepxion/DiscoveryTool/tree/console](https://github.com/Nepxion/DiscoveryTool/tree/console)，分支为console
+    - 下载后，修改application.properties中相关地址
+    - 执行mvn clean install，运行java -jar discovery-console--${discovery.console.version}.jar
 
-② 运行`discovery-guide-console`下面的`DiscoveryGuideConsole.java`
-
-③ 控制台需要实现高可用，做集群部署，可以前置API网关或者Nginx
+② 控制台需要实现高可用，做集群部署，可以前置API网关或者Nginx
 
 # 对接DevOps运维平台最佳实践
 > 最佳实践采用举例说明，使用者需要依据实际情况来确认版本号、业务参数名和值等
