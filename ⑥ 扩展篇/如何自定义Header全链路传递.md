@@ -1,4 +1,4 @@
-# 在服务上通过配置来定义
+# 全链路服务通过配置来定义
 ```
 # 一般用于定义上下文Header全链路传递。如果多个用“;”分隔，不允许出现空格
 spring.application.strategy.context.request.headers=trace-id;span-id
@@ -6,8 +6,10 @@ spring.application.strategy.context.request.headers=trace-id;span-id
 spring.application.strategy.business.request.headers=token
 ```
 
-# 在服务上通过前缀来定义
+# 全链路服务通过前缀来定义
 所有前缀为`n-d-`的Header，框架都会自动全链路传递
+
+需要避开框架内置`n-d-`的Header，例如，`n-d-version`
 
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
