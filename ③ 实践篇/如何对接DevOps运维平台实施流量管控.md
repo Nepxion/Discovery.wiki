@@ -40,8 +40,8 @@
 # 对接DevOps运维平台环境搭建
 ① 控制台执行过程，有两种方式
 - 通过[https://github.com/Nepxion/DiscoveryTool/releases](https://github.com/Nepxion/DiscoveryTool/releases)下载最新版本的Discovery Console
-    - 解压后，修改startup.cmd或者startup.sh中注册中心和配置中心的地址
-    - 运行startup.cmd或者startup.sh
+    - 解压后，修改startup.bat或者startup.sh中注册中心和配置中心的地址
+    - 运行startup.bat或者startup.sh
 - 编译[https://github.com/Nepxion/DiscoveryTool/tree/console](https://github.com/Nepxion/DiscoveryTool/tree/console)，分支为console
     - 下载后，修改application.properties中相关地址
     - 执行mvn clean install，运行java -jar discovery-console--${discovery.console.version}.jar
