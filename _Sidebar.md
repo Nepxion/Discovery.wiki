@@ -69,6 +69,10 @@
     * [如何执行Spring Cloud Gateway网关动态路由](https://github.com/Nepxion/Discovery/wiki/如何执行Spring-Cloud-Gateway网关动态路由)
     * [如何执行Zuul网关动态路由](https://github.com/Nepxion/Discovery/wiki/如何执行Zuul网关动态路由)
 
+* 可观测监控
+    * [如何实现手工埋点和日志监控](https://github.com/Nepxion/Discovery/wiki/如何实现手工埋点和日志监控)
+    * [如何注入式监控扫描目录](https://github.com/Nepxion/Discovery/wiki/如何注入式监控扫描目录)
+
 ## 配置篇
 
 * [如何操作配置中心](https://github.com/Nepxion/Discovery/wiki/如何操作配置中心)
