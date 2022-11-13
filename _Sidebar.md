@@ -38,9 +38,9 @@
     * [如何执行蓝绿灰度告警监控](https://github.com/Nepxion/Discovery/wiki/如何执行蓝绿灰度告警监控)
 
 * 流量染色
+    * [如何设置元数据标签](https://github.com/Nepxion/Discovery/wiki/如何设置元数据标签)
     * [如何基于Git插件自动创建版本号](https://github.com/Nepxion/Discovery/wiki/如何基于Git插件自动创建版本号)
     * [如何基于服务名前缀自动创建组名](https://github.com/Nepxion/Discovery/wiki/如何基于服务名前缀自动创建组名)
-    * [如何设置元数据标签](https://github.com/Nepxion/Discovery/wiki/如何设置元数据标签)
 
 * 隔离路由
     * [如何执行组隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行组隔离路由)
