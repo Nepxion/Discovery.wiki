@@ -71,7 +71,7 @@
 * 可观测监控
     * [如何设置监控扫描目录](https://github.com/Nepxion/Discovery/wiki/如何设置监控扫描目录)
     * [如何实现手工埋点和日志监控](https://github.com/Nepxion/Discovery/wiki/如何实现手工埋点和日志监控)
-    * [如何执行蓝绿灰度告警监控](https://github.com/Nepxion/Discovery/wiki/如何执行蓝绿灰度告警监控)
+    * [如何执行告警监控](https://github.com/Nepxion/Discovery/wiki/如何执行告警监控)
 
 ## 配置篇
 
