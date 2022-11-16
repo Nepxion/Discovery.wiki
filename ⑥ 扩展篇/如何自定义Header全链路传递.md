@@ -11,6 +11,25 @@ spring.application.strategy.business.request.headers=token
 
 需要避开框架内置`n-d-`的Header，例如，`n-d-version`
 
+# 全链路服务通过注入来定义
+自定义注入Header，实现StrategyHeadersInjector，允许同时注入多个，每个类里允许多个Header
+```java
+public class MyStrategyHeadersInjector implements StrategyHeadersInjector {
+    @Override
+    public List<HeadersInjectorEntity> getHeadersInjectorEntityList() {
+        return Arrays.asList(new HeadersInjectorEntity(HeadersInjectorType.TRANSMISSION, Arrays.asList("test1"));
+    }
+}
+```
+
+在配置类里@Bean方式进行Header注入类创建
+```java
+@Bean
+public StrategyHeadersInjector strategyHeadersInjector() {
+    return new MyStrategyHeadersInjector();
+}
+```
+
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
