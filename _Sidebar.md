@@ -1,3 +1,8 @@
+## 讲义篇
+
+* [Discovery【探索】云原生微服务解决方案](http://nepxion.gitee.io/discovery/docs/web-doc/Discovery【探索】云原生微服务解决方案(PPT).pdf)
+* [Discovery【探索】蓝绿灰度发布最佳实践](http://nepxion.gitee.io/discovery/docs/web-doc/Discovery【探索】蓝绿灰度发布最佳实践(PPT).pdf)
+
 ## 集成篇
 
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/如何快速集成框架)
