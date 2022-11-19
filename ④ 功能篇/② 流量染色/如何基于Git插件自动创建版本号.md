@@ -32,7 +32,9 @@
 # 开启和关闭使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为false
 spring.application.git.generator.enabled=true
 # 使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为{git.commit.time}-{git.total.commit.count}
+# 日期 + Git提交次数的版本号格式
 spring.application.git.version.key={git.commit.time}-{git.total.commit.count}
+# POM版本号格式
 # spring.application.git.version.key={git.build.version}
 ```
 
