@@ -32,11 +32,11 @@
 # 开启和关闭使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为false
 spring.application.git.generator.enabled=true
 # 使用Git信息中的字段单个或者多个组合来作为服务版本号。缺失则默认为{git.commit.time}-{git.total.commit.count}
-spring.application.git.version.key={git.commit.id.abbrev}-{git.commit.time}
-# spring.application.git.version.key={git.build.version}-{git.commit.time}
+spring.application.git.version.key={git.commit.time}-{git.total.commit.count}
+# spring.application.git.version.key={git.build.version}
 ```
 
-下面是可供选择的Git字段，比较实际意义的字段为git.commit.id，git.commit.id.abbrev，git.build.version，git.total.commit.count
+下面是可供选择的Git字段，比较实际意义的字段为git.commit.id，git.commit.id.abbrev，git.build.version，git.commit.time，git.total.commit.count
 ```
 git.branch=master
 git.build.host=Nepxion
