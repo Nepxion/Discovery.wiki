@@ -2,7 +2,7 @@
 - 通过[https://github.com/Nepxion/DiscoveryTool/releases](https://github.com/Nepxion/DiscoveryTool/releases)下载最新版本的Discovery Console
     - 解压后，修改startup.bat或者startup.sh中注册中心和配置中心的地址
     - 运行startup.bat或者startup.sh
-- 编译[https://github.com/Nepxion/DiscoveryTool/tree/console](https://github.com/Nepxion/DiscoveryTool/tree/console)，分支为console
+- 编译[https://github.com/Nepxion/DiscoveryTool/tree/console-springboot-2.x.x](https://github.com/Nepxion/DiscoveryTool/tree/console-springboot-2.x.x)，分支为console-springboot-2.x.x，或者[https://github.com/Nepxion/DiscoveryTool/tree/console-springboot-3.x.x](https://github.com/Nepxion/DiscoveryTool/tree/console-springboot-3.x.x)，分支为console-springboot-3.x.x
     - 下载后，修改application.properties中相关地址
     - 执行mvn clean install，运行java -jar discovery-console--${discovery.console.version}.jar
 
