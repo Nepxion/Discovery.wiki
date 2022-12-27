@@ -11,7 +11,7 @@
 * [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/如何快速搭建和运行示例)
 * [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解域网关部署模式的示例)
 * [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解非域网关部署模式的示例)
-* [如何实现Windows 10下基于Java 17 & Spring Boot 3 & GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows-10下基于Java-17-&-Spring-Boot-3-&-GraalVM本地镜像化)
+* [如何实现Windows10下GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows10下GraalVM本地镜像化)
 
 ## 概念篇
 
