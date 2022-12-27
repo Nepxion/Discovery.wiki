@@ -109,9 +109,9 @@ PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bi
 </project>
 ```
 
-如果遇到执行本地化抛错的问题，请自行加上`<buildArgs>`部分的配置，不同的第三方包本地化失败的错误不尽相同，通过设置如下不同的初始化包或者类
+如果遇到执行本地化失败的问题，请自行加上`<buildArgs>`部分的配置。不同的第三方包本地化失败的错误不尽相同，通过设置如下不同的初始化包或者类
 - `--initialize-at-build-time`
-- `initialize-at-run-time`
+- `--initialize-at-run-time`
 
 ## 搭建工程
 - `https://github.com/Nepxion/DiscoveryTool/tree/automation-springboot-3.x.x`，访问并获取代码
