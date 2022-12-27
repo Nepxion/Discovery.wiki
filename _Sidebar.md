@@ -11,7 +11,6 @@
 * [如何快速搭建和运行示例](https://github.com/Nepxion/Discovery/wiki/如何快速搭建和运行示例)
 * [如何理解域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解域网关部署模式的示例)
 * [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解非域网关部署模式的示例)
-* [如何实现Windows10下GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows10下GraalVM本地镜像化)
 
 ## 概念篇
 
@@ -25,6 +24,7 @@
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
 * [如何对接DevOps运维平台执行半自动化蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行半自动化蓝绿灰度发布)
 * [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
+* [如何实现Windows10下GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows10下GraalVM本地镜像化)
 
 ## 功能篇
 
