@@ -14,7 +14,7 @@
 
 # 搭建环境
 
-### 安装GraalVM
+## 安装GraalVM
 下载`https://www.graalvm.org/downloads/`，解压安装
 
 ## 安装Visual Studio
