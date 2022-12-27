@@ -38,6 +38,100 @@ PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bi
 # 执行本地化
 > 本地化插件的编写方式，请访问`https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-3.x.x/pom.xml`，参考`profile`为`<id>native</id>`部分
 
+核心编译本地化插件
+```xml
+<project>    
+    <!-- Only for GraalVM Native Image -->
+    <profiles>
+        <profile>
+            <id>native</id>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-maven-plugin</artifactId>
+                            <version>3.0.1</version>
+                            <configuration>
+                                <jvmArguments>
+                                    -agentlib:native-image-agent=config-merge-dir=src/main/resources/META-INF/native-image/
+                                </jvmArguments>
+                                <image>
+                                    <builder>paketobuildpacks/builder:tiny</builder>
+                                    <env>
+                                        <BP_NATIVE_IMAGE>true</BP_NATIVE_IMAGE>
+                                    </env>
+                                </image>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>process-aot</id>
+                                    <goals>
+                                        <goal>process-aot</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                        <plugin>
+                            <groupId>org.graalvm.buildtools</groupId>
+                            <artifactId>native-maven-plugin</artifactId>
+                            <configuration>
+                                <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+                                <metadataRepository>
+                                    <enabled>true</enabled>
+                                </metadataRepository>
+                                <requiredVersion>22.3</requiredVersion>
+                                <buildArgs>
+                                    --no-fallback
+                                    --initialize-at-build-time=ch.qos.logback
+                                    --initialize-at-build-time=org.slf4j
+                                    --initialize-at-run-time=io.netty.channel.epoll.Epoll
+                                    --initialize-at-run-time=org.slf4j.MDC
+                                    --report-unsupported-elements-at-runtime
+                                    --allow-incomplete-classpath
+                                    -H:+ReportExceptionStackTraces
+                                </buildArgs>
+                            </configuration>
+                            <executions>
+                                <execution>
+                                    <id>add-reachability-metadata</id>
+                                    <goals>
+                                        <goal>add-reachability-metadata</goal>
+                                    </goals>
+                                </execution>
+                            </executions>
+                        </plugin>
+                        <plugin>
+                            <artifactId>maven-resources-plugin</artifactId>
+                            <executions>
+                                <execution>
+                                    <id>copy-startup</id>
+                                    <phase>package</phase>
+                                    <goals>
+                                        <goal>copy-resources</goal>
+                                    </goals>
+                                    <configuration>
+                                        <resources>
+                                            <resource>
+                                                <directory>/src/assembly</directory>
+                                                <includes>
+                                                    <include>startup.*</include>
+                                                </includes>
+                                            </resource>
+                                        </resources>
+                                        <outputDirectory>target</outputDirectory>
+                                    </configuration>
+                                </execution>
+                            </executions>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
+    </profiles>
+</project>
+```
+
 ## 搭建工程
 - `https://github.com/Nepxion/DiscoveryTool/tree/automation-springboot-3.x.x`，访问并获取代码
 - `automation-springboot-3.x.x`基于`Discovery 9.x.x`分支制作的，可以换成`Discovery 6.x.x`分支，过程如下
