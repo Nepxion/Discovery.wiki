@@ -91,6 +91,7 @@ PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bi
                                     --initialize-at-run-time=org.slf4j.MDC
                                     --report-unsupported-elements-at-runtime
                                     --allow-incomplete-classpath
+                                    --enable-url-protocols=http
                                     -H:+ReportExceptionStackTraces
                                 </buildArgs>
                             </configuration>
@@ -153,6 +154,15 @@ mvn -Pnative native:compile -DskipTests
 或者直接运行根目录下`install-native.bat`，注意`bat`中`GraalVM`的路径
 
 ② 等待`1 ~ 2`分钟（取决于计算机的配置优劣），在`target`目录下，会创建`discovery-automation-console.exe`，可以直接运行，或者也可以通过`startup.exe.bat`来运行
+
+## 踩坑记录
+① 资源文件的路径长度如果超过`150`个字符，该资源文件无法被本地化
+
+② 包含`Lambda`语法的类代码，默认不会被本地化
+
+③ 发现两个`Issue`，已经报给官方，目前无法解决
+- `https://github.com/oracle/graal/issues/5678`
+- `https://github.com/spring-projects/spring-boot/issues/33637`
 
 ## 参考资料
 ① `Spring Boot`官方文档 `https://docs.spring.io/spring-boot/docs/current/reference/html/native-image.html#native-image.developing-your-first-application.buildpacks.maven`
