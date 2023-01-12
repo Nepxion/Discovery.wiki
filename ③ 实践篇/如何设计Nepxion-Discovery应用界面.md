@@ -1,7 +1,7 @@
 # 全链路蓝绿灰度发布界面
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray1.jpg)
 
-当每次执行和清除发布的时候，弹出对话框做二次确认，以免策略不符合预期，引起生产环境流量异常
+当每次策略变更的时候，弹出对话框做二次确认，以免策略不符合预期而引起生产环境流量异常
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray2.jpg)
 
