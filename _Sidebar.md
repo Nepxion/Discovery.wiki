@@ -5,7 +5,7 @@
 
 ## 集成篇
 
-* [如何快速规避使用上的坑](①集成篇/如何快速规避使用上的坑.md)
+* [如何快速规避使用上的坑](https://github.com/Nepxion/Discovery/wiki/如何快速规避使用上的坑)
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/如何快速集成框架)
 * [如何正确集成管理中心](https://github.com/Nepxion/Discovery/wiki/如何正确集成管理中心)
 * [如何正确集成控制台](https://github.com/Nepxion/Discovery/wiki/如何正确集成控制台)
