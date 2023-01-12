@@ -2,6 +2,7 @@
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray1.jpg)
 
 当每次执行和清除发布的时候，弹出对话框做二次确认，以免策略不符合预期，引起生产环境流量异常
+
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray2.jpg)
 
 # 全链路自动化流量侦测测试
