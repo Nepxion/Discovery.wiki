@@ -25,6 +25,7 @@
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
 * [如何对接DevOps运维平台执行半自动化蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台执行半自动化蓝绿灰度发布)
 * [如何使用DevOps运维平台对接的公共接口](https://github.com/Nepxion/Discovery/wiki/如何使用DevOps运维平台对接的公共接口)
+* [如何设计Nepxion Discovery应用界面](https://github.com/Nepxion/Discovery/wiki/如何设计Nepxion-Discovery应用界面)
 * [如何实现Windows10下GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows10下GraalVM本地镜像化)
 
 ## 功能篇
