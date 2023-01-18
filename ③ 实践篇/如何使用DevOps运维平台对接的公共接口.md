@@ -269,6 +269,50 @@ POST
 
 [返回目录](#目录)
 
+## 根据组名和服务类型查询服务名列表
+<font size=5>**描述**</font>
+
+根据组名和服务类型，查询注册中心所属组下所有服务的名称列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/service-list/{group}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| group | String | PathVariable | 是 | 组名 |
+| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service`<br>`gateway` |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`<String>` | 服务名列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
 ## 查询网关名列表
 <font size=5>**描述**</font>
 
