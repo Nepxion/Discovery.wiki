@@ -20,6 +20,7 @@
 ② 列表中多个选中的服务不能包含【应用】下拉列表选择的服务，需要弹出对话框提示。例如，在【应用】下拉列表中选择了`discovery-guide-service-a`，那么【参与蓝绿灰度发布的服务列表】中就不能包含`discovery-guide-service-a`
 
 >注意：【应用】的下拉框和【参与蓝绿灰度发布的服务列表】的列表需要跟【组】的下拉框进行联动
+>注意：在存在多个【组】的情况下了，可以实现基于组的权限控制，一般来说，组的地位等同于部门，例如，有A组（部门）和B组（部门），等于用户张三属于A部门，那他无权对B部门的服务实施灰度蓝绿发布
 
 ## 配置中心蓝绿灰度发布结果
 该区域显示目前配置中心正在生效的蓝绿灰度发布的规则策略，通过Xml格式显示，如果用拓扑图来展现，就更直观
@@ -39,7 +40,7 @@
 
 ## 蓝绿灰度发布执行
 
-① 执行兜底。点击之前，需要判断上面的条件是否设置正确，如果不正确，弹出对话框提示。点击之后，把界面元素拼装成Yaml格式，并弹出对话框做二次确认，以免策略不符合预期而引起生产环境流量异常
+① 【执行兜底【。点击之前，需要判断上面的条件是否设置正确，如果不正确，弹出对话框提示。点击之后，把界面元素拼装成Yaml格式，并弹出对话框做二次确认，以免策略不符合预期而引起生产环境流量异常
 
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray2.jpg)
 
@@ -53,19 +54,19 @@
 Xml规则...
 ```
 
-② 执行发布。操作同执行兜底
+② 【执行发布】。操作同执行兜底
 ```
 执行发布结果：
 Xml规则...
 ```
 
-③ 结束发布。操作同执行兜底
+③ 【结束发布】。操作同执行兜底
 ```
 结束发布结果：
 Xml规则...
 ```
 
-④ 查看策略。操作同执行兜底，但不需要判断设置的条件，只是简单的查看配置中心的规则策略
+④ 【查看策略】。操作同执行兜底，但不需要判断设置的条件，只是简单的查看配置中心的规则策略
 ```
 查看策略结果：
 Xml规则...
@@ -77,7 +78,16 @@ Xml规则...
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-Automation-Inspector.jpg)
 
 ## 侦测策略
-用户手工填入Yaml格式的侦测策略，具体格式参考[mock-inspector.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/mock-inspector.yaml)
+用户手工填入Yaml格式的侦测策略，具体内容参考[mock-inspector.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/mock-inspector.yaml)
+
+## 流量侦测测试结果
+该区域显示流量侦测测试结果，内容来自于日志采集器，如果用拓扑图来展现，就更直观
+
+## 侦测条件
+用户手工选择或者输入侦测条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)
+
+## 侦测执行
+【执行侦测】，调用 接口
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
