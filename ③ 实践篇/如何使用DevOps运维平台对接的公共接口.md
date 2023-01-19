@@ -61,7 +61,7 @@
 
 文档只列出部分重要和常用的接口，更多接口请访问
 - 集成控制台 [http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html) 
-- 云上测试控制台 [http://localhost:6002/swagger-ui.html](http://localhost:6002/swagger-ui.html)
+- 测试控制台 [http://localhost:6002/swagger-ui.html](http://localhost:6002/swagger-ui.html)
 
 # 服务接口
 
