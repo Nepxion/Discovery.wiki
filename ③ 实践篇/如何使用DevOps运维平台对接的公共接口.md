@@ -3035,7 +3035,7 @@ GET
 
 | 参数类型 | 描述 |
 | --- | --- |
-| List`String` | `group@@serviceId`格式的列表 |
+| List`<String>` | `group@@serviceId`格式的列表 |
 
 <font size=5>**错误编码**</font>
 
