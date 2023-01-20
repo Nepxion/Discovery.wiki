@@ -56,8 +56,9 @@
         - [控制台为起点的流量侦测-返回结构化格式](#控制台为起点的流量侦测-返回结构化格式)
     - [服务为起点的流量侦测](#服务为起点的流量侦测)
 - [全链路自动化云上测试接口](#全链路自动化云上测试接口)
-    - [全链路自动化模拟流程云上测试](#全链路自动化模拟流程云上测试)
-    - [全链路自动化流量侦测云上测试](#全链路自动化流量侦测云上测试)  
+    - [发起自动化模拟流程测试任务](#发起自动化模拟流程测试任务)
+    - [获取当前正在运行的自动化模拟流程测试任务列表](#获取当前正在运行的自动化模拟流程测试任务列表)
+    - [发起自动化流量侦测测试任务](#发起自动化流量侦测测试任务)
 
 文档只列出部分重要和常用的接口，更多接口请访问
 - 集成控制台 [http://localhost:6001/swagger-ui.html](http://localhost:6001/swagger-ui.html) 
@@ -2388,7 +2389,6 @@ POST
 ## 控制台为起点的流量侦测
 
 ### 控制台为起点的流量侦测-返回字符串格式
-
 <font size=5>**描述**</font>
 
 从控制台发送请求，侦测调试全链路路由，返回字符串格式的结果
@@ -2553,7 +2553,6 @@ POST
 [返回目录](#目录)
 
 ### 控制台为起点的流量侦测-返回结构化格式
-
 <font size=5>**描述**</font>
 
 从控制台发送请求，侦测调试全链路路由，返回结构化格式的结果
@@ -2816,11 +2815,10 @@ POST
 
 # 全链路自动化云上测试接口
 
-## 全链路自动化模拟流程云上测试
-
+## 发起自动化模拟流程测试任务
 <font size=5>**描述**</font>
 
-发起全链路自动化模拟流程云上测试，支持配置文件`properties`和`yaml`两种格式
+发起自动化模拟流程测试任务，支持配置文件`properties`和`yaml`两种格式
 
 <font size=5>**请求URL**</font>
 
@@ -2839,6 +2837,10 @@ http://localhost:6002/simulator-test/test-config-yaml
 POST
 
 <font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| testConfig | String | RequestBody | 是 | 测试配置文本 |
 
 按照次序，由[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/application.properties)或者application.yaml、[mock-version-release-basic.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-basic.yaml)、[mock-version-release-1.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-1.yaml)、[mock-version-release-2.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-2.yaml)组成，中间用10个"-"组成换行分隔。例如：
 
@@ -3006,6 +3008,138 @@ sort: version
 测试耗时 : 8 秒
 测试结果 : * 通过
 【模拟场景3】结束
+```
+
+[返回目录](#目录)
+
+## 获取当前正在运行的自动化模拟流程测试任务列表
+<font size=5>**描述**</font>
+
+获取当前正在运行的自动化模拟流程测试任务列表
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6002/simulator-test/testcases-running
+```
+
+<font size=5>**请求类型**</font>
+
+GET
+
+<font size=5>**请求参数**</font>
+
+无
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| List`String` | `group@@serviceId`格式的列表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
+## 发起自动化流量侦测测试任务
+<font size=5>**描述**</font>
+
+发起自动化流量侦测测试任务，支持配置文件`properties`和`yaml`两种格式
+
+<font size=5>**请求URL**</font>
+
+配置文件`properties`格式
+```
+http://localhost:6002/inspector-test/test-config-properties
+```
+
+配置文件`yaml`格式
+```
+http://localhost:6002/inspector-test/test-config-yaml
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| testConfig | String | RequestBody | 是 | 测试配置文本 |
+
+按照次序，由[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)或者application.yaml、[mock-inspector.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/mock-inspector.yaml)组成，中间用10个"-"组成换行分隔。例如：
+
+```
+testcase.inspect.url=http://localhost:5001/discovery-guide-service-a/inspector/inspect
+testcase.inspect.context.service=discovery-guide-service-a
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+header:
+  xyz: 1
+```
+或者
+```
+testcase:
+    inspect:
+        url: http://localhost:5001/discovery-guide-service-a/inspector/inspect
+        context:
+            service: discovery-guide-service-a
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+header:
+  xyz: 1
+```
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Async Logging Result | 模拟流程测试结果的异步日志输出 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+```
+【侦测场景1】测试全链路侦测...
+侦测次数 : 10
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.1] -> [ID=discovery-guide-service-b][V=1.1]
+侦测结果 : [ID=discovery-guide-gateway][V=1.1] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+侦测结果 : [ID=discovery-guide-gateway][V=1.1] -> [ID=discovery-guide-service-a][V=1.1] -> [ID=discovery-guide-service-b][V=1.1]
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.1] -> [ID=discovery-guide-service-b][V=1.1]
+侦测结果 : [ID=discovery-guide-gateway][V=1.1] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+侦测结果 : [ID=discovery-guide-gateway][V=1.1] -> [ID=discovery-guide-service-a][V=1.1] -> [ID=discovery-guide-service-b][V=1.1]
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.0] -> [ID=discovery-guide-service-b][V=1.0]
+侦测结果 : [ID=discovery-guide-gateway][V=1.0] -> [ID=discovery-guide-service-a][V=1.1] -> [ID=discovery-guide-service-b][V=1.1]
+测试耗时 : 0 秒
+【侦测场景1】结束
 ```
 
 [返回目录](#目录)
