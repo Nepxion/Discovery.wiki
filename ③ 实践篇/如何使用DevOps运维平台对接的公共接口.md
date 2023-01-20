@@ -2928,7 +2928,8 @@ sort: version
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Async Logging Result | 模拟流程测试结果的异步日志输出 |
+| TestCase UUID | 测试任务的全局唯一ID |
+| Async Logging Result | 测试结果的异步日志输出 |
 
 <font size=5>**错误编码**</font>
 
@@ -3111,7 +3112,8 @@ header:
 
 | 参数类型 | 描述 |
 | --- | --- |
-| Async Logging Result | 模拟流程测试结果的异步日志输出 |
+| TestCase UUID | 测试任务的全局唯一ID |
+| Async Logging Result | 测试结果的异步日志输出 |
 
 <font size=5>**错误编码**</font>
 
