@@ -84,12 +84,15 @@ Xml规则...
 用户手工选择或者输入侦测条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)
 
 ## 侦测执行
-【执行侦测】，调用 接口
+【执行侦测】，调用xxxx接口
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
 # 全链路自动化模拟流程测试
 ![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-Automation-Sumulator.jpg)
+
+## 推送蓝绿灰度发布策略到组和应用
+跟[全链路蓝绿灰度发布界面](#全链路蓝绿灰度发布界面)操作一致
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
