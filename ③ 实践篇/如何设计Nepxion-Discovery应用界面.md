@@ -84,7 +84,7 @@ Xml规则...
 用户手工选择或者输入侦测条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)
 
 ## 侦测执行
-【执行侦测】，调用[发起自动化流量侦测测试任务](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E5%8F%91%E8%B5%B7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1)接口，启动自动化流量侦测测试任务，输出日志到日志采集器，并通过【流量侦测测试结果】显示
+【执行侦测】，调用[发起自动化流量侦测测试任务](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E5%8F%91%E8%B5%B7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1)接口，启动自动化流量侦测测试任务，返回测试任务的全局唯一ID，根据该ID查询日志采集器，结果通过【流量侦测测试结果】显示
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
