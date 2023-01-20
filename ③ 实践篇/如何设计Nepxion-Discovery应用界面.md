@@ -20,7 +20,7 @@
 >建议：在存在多个【组】的情况下了，可以实现基于组的权限控制，一般来说，组的地位等同于部门，例如，有A组（部门）和B组（部门），等于用户张三属于A部门，那他无权对B部门的服务实施灰度蓝绿发布
 
 ## 配置中心蓝绿灰度发布结果
-该区域显示目前配置中心正在生效的蓝绿灰度发布的规则策略，通过Xml格式显示，如果用拓扑图来展现，就更直观
+该区域显示目前配置中心正在生效的蓝绿灰度发布的规则策略，通过Xml格式显示。如果用拓扑图来展现，就更直观
 
 ## 蓝绿灰度发布条件
 支持蓝绿发布、灰度发布和蓝绿灰度混合发布，支持内置参数。需要通过勾选启动对应的功能，未勾选的功能项默认灰掉
@@ -78,7 +78,7 @@ Xml规则...
 用户手工填入Yaml格式的侦测策略，具体内容参考[mock-inspector.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/mock-inspector.yaml)
 
 ## 流量侦测测试结果
-该区域显示流量侦测测试结果，内容来自于日志采集器，如果用拓扑图来展现，就更直观
+该区域显示流量侦测测试结果，内容来自于日志采集器。如果用拓扑图来展现，就更直观
 
 ## 侦测条件
 用户手工选择或者输入侦测条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)
