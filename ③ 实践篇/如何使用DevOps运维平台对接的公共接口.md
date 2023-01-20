@@ -2814,6 +2814,203 @@ POST
 
 [返回目录](#目录)
 
+# 全链路自动化云上测试接口
+
+## 全链路自动化模拟流程云上测试
+
+<font size=5>**描述**</font>
+
+发起全链路自动化模拟流程云上测试，支持配置文件`properties`和`yaml`两种格式
+
+<font size=5>**请求URL**</font>
+
+配置文件`properties`格式
+```
+http://localhost:6002/simulator-test/test-config-properties
+```
+
+配置文件`yaml`格式
+```
+http://localhost:6002/simulator-test/test-config-yaml
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+按照次序，由[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/application.properties)或者application.yaml、[mock-version-release-basic.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-basic.yaml)、[mock-version-release-1.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-1.yaml)、[mock-version-release-2.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-2.yaml)组成，中间用10个"-"组成换行分隔。例如：
+
+示例
+```
+testcase.console.url=http://localhost:6001
+testcase.group=discovery-guide-group
+testcase.service=discovery-guide-gateway
+testcase.inspect.url=http://localhost:5001/discovery-guide-service-a/inspector/inspect
+testcase.inspect.context.service=discovery-guide-service-a
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+sort: version
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+sort: version
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+condition: true
+sort: version
+```
+或者
+```
+testcase:
+    console:
+        url: http://localhost:6001
+    group: discovery-guide-group
+    service: discovery-guide-gateway
+    inspect:
+        url: http://localhost:5001/discovery-guide-service-a/inspector/inspect
+        context:
+            service: discovery-guide-service-a
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+sort: version
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+blueGreen:
+  - expression: "#H['xyz'] == '1'"
+    route: green
+  - expression: "#H['xyz'] == '2'"
+    route: blue
+gray:
+  - expression: "#H['xyz'] == '3'"
+    weight:
+      - 90
+      - 10
+  - expression: "#H['xyz'] == '4'"
+    weight:
+      - 70
+      - 30
+sort: version
+----------
+service:
+  - discovery-guide-service-a
+  - discovery-guide-service-b
+condition: true
+sort: version
+```
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Async Logging Result | 模拟流程测试结果的异步日志输出 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+```
+【模拟场景3】蓝绿策略，测试全链路侦测，Header : 无...
+侦测次数 : 100
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=100
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=0
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=100
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=0
+测试耗时 : 1 秒
+【模拟场景3】蓝绿策略，测试全链路侦测，Header : {xyz=1}...
+侦测次数 : 100
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=100
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=0
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=100
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=0
+测试耗时 : 1 秒
+【模拟场景3】蓝绿策略，测试全链路侦测，Header : {xyz=2}...
+侦测次数 : 100
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=0
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=100
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=0
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=100
+测试耗时 : 1 秒
+【模拟场景3】灰度策略，测试全链路侦测，Header : 无...
+侦测次数 : 500
+侦测进度 : 第100次...
+侦测进度 : 第200次...
+侦测进度 : 第300次...
+侦测进度 : 第400次...
+侦测进度 : 第500次...
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=500
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=0
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=500
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=0
+期望结果 : 旧版本路由权重=100%, 新版本路由权重=0%
+最终结果 : 旧版本路由权重=100.0%, 新版本路由权重=0.0%
+测试耗时 : 9 秒
+【模拟场景3】灰度策略，测试全链路侦测，Header : {xyz=3}...
+侦测次数 : 500
+侦测进度 : 第100次...
+侦测进度 : 第200次...
+侦测进度 : 第300次...
+侦测进度 : 第400次...
+侦测进度 : 第500次...
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=448
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=52
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=448
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=52
+期望结果 : 旧版本路由权重=90%, 新版本路由权重=10%
+最终结果 : 旧版本路由权重=89.6%, 新版本路由权重=10.4%
+测试耗时 : 7 秒
+【模拟场景3】灰度策略，测试全链路侦测，Header : {xyz=4}...
+侦测次数 : 500
+侦测进度 : 第100次...
+侦测进度 : 第200次...
+侦测进度 : 第300次...
+侦测进度 : 第400次...
+侦测进度 : 第500次...
+侦测结果 : discovery-guide-service-a@@1.0 命中次数=353
+侦测结果 : discovery-guide-service-a@@1.1 命中次数=147
+侦测结果 : discovery-guide-service-b@@1.0 命中次数=353
+侦测结果 : discovery-guide-service-b@@1.1 命中次数=147
+期望结果 : 旧版本路由权重=70%, 新版本路由权重=30%
+最终结果 : 旧版本路由权重=70.6%, 新版本路由权重=29.4%
+测试耗时 : 8 秒
+测试结果 : * 通过
+【模拟场景3】结束
+```
+
+[返回目录](#目录)
+
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
