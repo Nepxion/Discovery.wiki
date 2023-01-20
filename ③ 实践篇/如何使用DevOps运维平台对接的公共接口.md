@@ -2842,7 +2842,6 @@ POST
 
 按照次序，由[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/application.properties)或者application.yaml、[mock-version-release-basic.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-basic.yaml)、[mock-version-release-1.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-1.yaml)、[mock-version-release-2.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-2.yaml)组成，中间用10个"-"组成换行分隔。例如：
 
-示例
 ```
 testcase.console.url=http://localhost:6001
 testcase.group=discovery-guide-group
