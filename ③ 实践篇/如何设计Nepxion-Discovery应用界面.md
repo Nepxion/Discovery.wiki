@@ -84,7 +84,7 @@ Xml规则...
 用户手工选择或者输入侦测条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/application.properties)
 
 ## 侦测执行
-【执行侦测】，调用[发起自动化流量侦测测试任务](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E5%8F%91%E8%B5%B7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1)接口，启动自动化流量侦测测试任务，返回测试任务的全局唯一ID，根据该ID查询日志采集器，结果通过【流量侦测测试结果】显示
+【执行侦测】，调用[发起自动化流量侦测测试任务](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E5%8F%91%E8%B5%B7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B5%81%E9%87%8F%E4%BE%A6%E6%B5%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1)接口，启动自动化流量侦测测试任务，返回测试任务的全局唯一ID（`group@@serviceId`格式），根据该ID查询日志采集器，结果通过【流量侦测测试结果】显示
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
@@ -93,6 +93,20 @@ Xml规则...
 
 ## 推送蓝绿灰度发布策略到组和应用
 跟[全链路蓝绿灰度发布界面](#全链路蓝绿灰度发布界面)操作一致
+
+## 发布策略
+用户手工填入Yaml格式的发布策略，三个策略具体内容，分别参考[mock-version-release-basic.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-basic.yaml)、[mock-version-release-1.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-1.yaml)、[mock-version-release-2.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/mock-version-release-2.yaml)
+
+## 模拟流程测试结果
+该区域显示模拟流程测试结果，内容来自于日志采集器。如果用拓扑图来展现，就更直观
+
+## 模拟条件
+用户手工选择或者输入模拟条件，具体内容参考[application.properties](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-simulator/discovery-automation-simulator-application/src/test/resources/application.properties)
+
+## 模拟执行
+【执行模拟】，调用[发起自动化模拟流程测试任务](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E5%8F%91%E8%B5%B7%E8%87%AA%E5%8A%A8%E5%8C%96%E6%A8%A1%E6%8B%9F%E6%B5%81%E7%A8%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1)接口，启动自动化模拟流程测试任务，返回测试任务的全局唯一ID（`group@@serviceId`格式），根据该ID查询日志采集器，结果通过【模拟流程测试结果】显示
+
+由于`group@@serviceId`名称的任务同一时间只允许运行一个，启动自动化模拟流程测试任务之前，通过[获取当前正在运行的自动化模拟流程测试任务列表](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E8%8E%B7%E5%8F%96%E5%BD%93%E5%89%8D%E6%AD%A3%E5%9C%A8%E8%BF%90%E8%A1%8C%E7%9A%84%E8%87%AA%E5%8A%A8%E5%8C%96%E6%A8%A1%E6%8B%9F%E6%B5%81%E7%A8%8B%E6%B5%8B%E8%AF%95%E4%BB%BB%E5%8A%A1%E5%88%97%E8%A1%A8)接口预先判断任务是否已经在执行，如果是，需要弹出对话框提示阻止用户启动
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
