@@ -251,7 +251,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service`<br>`gateway` |
+| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型列表。取值：<br>`service`<br>`gateway`<br>如果查询全部，则输入包含两者的列表 |
 
 <font size=5>**返回参数**</font>
 
@@ -295,7 +295,7 @@ POST
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
 | group | String | PathVariable | 是 | 组名 |
-| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型。取值：<br>`service`<br>`gateway` |
+| serviceTypes | List`<String>` | RequestBody | 是 | 服务类型列表。取值：<br>`service`<br>`gateway`<br>如果查询全部，则输入包含两者的列表 |
 
 <font size=5>**返回参数**</font>
 
@@ -379,7 +379,7 @@ POST
 
 | 名称 | 类型 | 参数 | 是否必须 | 描述 |
 | --- | --- | --- | --- | --- |
-| gatewayTypes | List`<String>` | RequestBody | 是 | 网关类型列表。取值：<br>`spring-cloud-gateway`<br>`zuul` |
+| gatewayTypes | List`<String>` | RequestBody | 是 | 网关类型列表。取值：<br>`spring-cloud-gateway`<br>`zuul`<br>如果查询全部，则输入包含两者的列表 |
 
 <font size=5>**返回参数**</font>
 
