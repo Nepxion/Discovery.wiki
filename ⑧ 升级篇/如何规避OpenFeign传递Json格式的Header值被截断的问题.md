@@ -1,5 +1,4 @@
-该问题属于OpenFeign的Bug，参考
-[https://github.com/OpenFeign/feign/issues/1464](https://github.com/OpenFeign/feign/issues/1464)
+该问题属于OpenFeign的Bug，参考 [https://github.com/OpenFeign/feign/issues/1464](https://github.com/OpenFeign/feign/issues/1464)
 
 解决方案：升级OpenFeign到12.0或者以上版本
 
