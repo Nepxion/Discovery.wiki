@@ -1,4 +1,7 @@
-该问题属于OpenFeign的Bug，参考 [https://github.com/OpenFeign/feign/issues/1464](https://github.com/OpenFeign/feign/issues/1464)
+该问题出现于Spring Cloud 2021以及更高的某些版本，属于OpenFeign的Bug，参考
+- [https://github.com/OpenFeign/feign/issues/1464](https://github.com/OpenFeign/feign/issues/1464)
+- [https://github.com/OpenFeign/feign/issues/1987](https://github.com/OpenFeign/feign/issues/1987)
+- [https://github.com/OpenFeign/feign/pull/1638](https://github.com/OpenFeign/feign/pull/1638)
 
 解决方案：升级OpenFeign到`12.0`或者以上版本
 
