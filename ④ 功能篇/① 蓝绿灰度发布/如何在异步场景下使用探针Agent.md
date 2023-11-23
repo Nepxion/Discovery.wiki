@@ -28,6 +28,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 - Hystrix Thread Pool Isolation
 - Runnable
 - Callable
+- Supplier
 - Single Thread
 - Thread Pool
 - SLF4J MDC
