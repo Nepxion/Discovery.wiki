@@ -64,6 +64,9 @@ Spring Cloud 202x版的应用上支持如下配置，一般通过-Dspring.applic
 # spring.application.strategy.agent.validation.enabled=true
 ```
 
+## 异步跨线程DiscoveryAgent冲突
+IDEA DebugAgent支持Reactive Streams的Reactor调试，如果开启会使DiscoveryAgent的Reactor模块失效，所以必须关闭IDEA的Reactor调试模式
+
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
