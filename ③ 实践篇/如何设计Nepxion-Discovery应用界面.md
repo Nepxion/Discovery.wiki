@@ -1,5 +1,5 @@
 # 全链路蓝绿灰度发布界面
-![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray1.jpg)
+![](https://nepxion.github.io/Discovery/docs/discovery-doc/Mockup-BlueGreenGray1.jpg)
 
 ## 推送蓝绿灰度发布策略到组和应用
 ① 【组】下拉框的数据，通过[查询服务组名列表](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E6%9F%A5%E8%AF%A2%E6%9C%8D%E5%8A%A1%E7%BB%84%E5%90%8D%E5%88%97%E8%A1%A8)接口获取到全部的组列表
@@ -39,7 +39,7 @@
 
 ① 【执行兜底】。点击之前，需要判断上面的条件是否设置正确，如果不正确，弹出对话框提示。点击之后，把界面元素拼装成Yaml格式，并弹出对话框做二次确认，以免策略不符合预期而引起生产环境流量异常
 
-![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-BlueGreenGray2.jpg)
+![](https://nepxion.github.io/Discovery/docs/discovery-doc/Mockup-BlueGreenGray2.jpg)
 
 预览项中，Yaml格式需要自行拼装，Xml格式通过[校验Yaml格式版本蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8DevOps%E8%BF%90%E7%BB%B4%E5%B9%B3%E5%8F%B0%E5%AF%B9%E6%8E%A5%E7%9A%84%E5%85%AC%E5%85%B1%E6%8E%A5%E5%8F%A3#%E6%A0%A1%E9%AA%8CYaml%E6%A0%BC%E5%BC%8F%E7%89%88%E6%9C%AC%E8%93%9D%E7%BB%BF%E7%81%B0%E5%BA%A6%E5%8F%91%E5%B8%83)接口从Yaml转化成Xml
 
@@ -76,7 +76,7 @@ Xml规则...
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中或者解析配置中心的Xml规则策略得到，使得下次发布可以重用，不需要手工再输入一遍
 
 # 全链路自动化流量侦测测试
-![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-Automation-Inspector.jpg)
+![](https://nepxion.github.io/Discovery/docs/discovery-doc/Mockup-Automation-Inspector.jpg)
 
 ## 侦测策略
 用户手工填入Yaml格式的侦测策略，具体内容参考[mock-inspector.yaml](https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-2.x.x/discovery-automation-inspector/discovery-automation-inspector-application/src/test/resources/mock-inspector.yaml)
@@ -93,7 +93,7 @@ Xml规则...
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中，使得下次发布可以重用，不需要手工再输入一遍
 
 # 全链路自动化模拟流程测试
-![](http://nepxion.gitee.io/discovery/docs/discovery-doc/Mockup-Automation-Sumulator.jpg)
+![](https://nepxion.github.io/Discovery/docs/discovery-doc/Mockup-Automation-Sumulator.jpg)
 
 ## 推送蓝绿灰度发布策略到组和应用
 跟[全链路蓝绿灰度发布界面](#全链路蓝绿灰度发布界面)操作一致
@@ -117,6 +117,6 @@ Xml规则...
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
-<a href="https://github.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/github.png"></a>&nbsp;  <a href="https://gitee.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/gitee.png"></a>&nbsp;  <a href="https://search.maven.org/search?q=g:com.nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/maven.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/wechat.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/wechat.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/dingding.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/dingding.png"></a>&nbsp;  <a href="http://nepxion.gitee.io/discovery/docs/contact-doc/gongzhonghao.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/gongzhonghao.png"></a>&nbsp;  <a href="mailto:1394997@qq.com" tppabs="#"><img width="25" height="25" src="http://nepxion.gitee.io/discovery/docs/icon-doc/email.png"></a>
+<a href="https://github.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/github.png"></a>&nbsp;  <a href="https://gitee.com/Nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/gitee.png"></a>&nbsp;  <a href="https://search.maven.org/search?q=g:com.nepxion" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/maven.png"></a>&nbsp;  <a href="https://nepxion.github.io/Discovery/docs/contact-doc/wechat.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/wechat.png"></a>&nbsp;  <a href="https://nepxion.github.io/Discovery/docs/contact-doc/dingding.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/dingding.png"></a>&nbsp;  <a href="https://nepxion.github.io/Discovery/docs/contact-doc/gongzhonghao.jpg" tppabs="#" target="_blank"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/gongzhonghao.png"></a>&nbsp;  <a href="mailto:1394997@qq.com" tppabs="#"><img width="25" height="25" src="https://nepxion.github.io/Discovery/docs/icon-doc/email.png"></a>
 
 ![Total visits](https://visitor-badge.laobi.icu/badge?page_id=Nepxion&title=total%20visits)
