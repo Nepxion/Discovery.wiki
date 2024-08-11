@@ -58,7 +58,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 
 ③ 安装校验
 
-Spring Cloud 202x版的应用上支持如下配置，一般通过-Dspring.application.strategy.agent.validation.enabled=true或者false来启动和关闭
+Spring Cloud 20xx版的应用上支持如下配置，一般通过-Dspring.application.strategy.agent.validation.enabled=true或者false来启动和关闭
 ```
 # 启动和关闭DiscoveryAgent安装校验，一旦启动，如果未安装DiscoveryAgent，则抛错退出应用，该配置只适用于Spring Cloud 202x版。缺失则默认为true
 # spring.application.strategy.agent.validation.enabled=true
