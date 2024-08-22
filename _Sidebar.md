@@ -39,12 +39,10 @@
     * [如何在异步场景下使用Hystrix线程池隔离插件](https://github.com/Nepxion/Discovery/wiki/如何在异步场景下使用Hystrix线程池隔离插件)
     * [如何执行服务无损下线](https://github.com/Nepxion/Discovery/wiki/如何执行服务无损下线)
     * [如何解决蓝绿灰度发布失效问题](https://github.com/Nepxion/Discovery/wiki/如何解决蓝绿灰度发布失效问题)
-
 * 流量染色
     * [如何设置元数据标签](https://github.com/Nepxion/Discovery/wiki/如何设置元数据标签)
     * [如何基于Git插件自动创建版本号](https://github.com/Nepxion/Discovery/wiki/如何基于Git插件自动创建版本号)
     * [如何基于服务名前缀自动创建组名](https://github.com/Nepxion/Discovery/wiki/如何基于服务名前缀自动创建组名)
-
 * 隔离路由
     * [如何执行组隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行组隔离路由)
     * [如何执行版本偏好路由](https://github.com/Nepxion/Discovery/wiki/如何执行版本偏好路由)
@@ -52,25 +50,20 @@
     * [如何执行环境隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行环境隔离路由)
     * [如何执行可用区亲和性隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行可用区亲和性隔离路由)
     * [如何执行IP地址和端口隔离路由](https://github.com/Nepxion/Discovery/wiki/如何执行IP地址和端口隔离路由)
-
 * 故障转移
     * [如何执行版本故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行版本故障转移)
     * [如何执行区域故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行区域故障转移)
     * [如何执行环境故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行环境故障转移)
     * [如何执行可用区故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行可用区故障转移)
     * [如何执行IP地址和端口故障转移](https://github.com/Nepxion/Discovery/wiki/如何执行IP地址和端口故障转移)
-
 * 多活单元化
     * [如何落地基于区域维度的多活单元化方案](https://github.com/Nepxion/Discovery/wiki/如何落地基于区域维度的多活单元化方案)
-
 * 限流熔断降级权限
     * [如何实现限流熔断降级权限的订阅](https://github.com/Nepxion/Discovery/wiki/如何实现限流熔断降级权限的订阅)
     * [如何实现基于Sentinel LimitApp扩展的防护](https://github.com/Nepxion/Discovery/wiki/如何实现基于Sentinel-LimitApp扩展的防护)
-
 * 网关动态路由
     * [如何执行Spring Cloud Gateway网关动态路由](https://github.com/Nepxion/Discovery/wiki/如何执行Spring-Cloud-Gateway网关动态路由)
     * [如何执行Zuul网关动态路由](https://github.com/Nepxion/Discovery/wiki/如何执行Zuul网关动态路由)
-
 * 可观测监控
     * [如何设置监控扫描目录](https://github.com/Nepxion/Discovery/wiki/如何设置监控扫描目录)
     * [如何实现手工埋点和日志监控](https://github.com/Nepxion/Discovery/wiki/如何实现手工埋点和日志监控)
