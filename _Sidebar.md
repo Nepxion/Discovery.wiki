@@ -1,10 +1,8 @@
 ## 讲义篇
-
 * [Discovery【探索】云原生微服务解决方案](https://nepxion.github.io/Discovery/docs/web-doc/Discovery【探索】云原生微服务解决方案(PPT).pdf)
 * [Discovery【探索】蓝绿灰度发布最佳实践](https://nepxion.github.io/Discovery/docs/web-doc/Discovery【探索】蓝绿灰度发布最佳实践(PPT).pdf)
 
 ## 集成篇
-
 * [如何快速规避使用上的坑](https://github.com/Nepxion/Discovery/wiki/如何快速规避使用上的坑)
 * [如何快速集成框架](https://github.com/Nepxion/Discovery/wiki/如何快速集成框架)
 * [如何正确集成管理中心](https://github.com/Nepxion/Discovery/wiki/如何正确集成管理中心)
@@ -14,12 +12,10 @@
 * [如何理解非域网关部署模式的示例](https://github.com/Nepxion/Discovery/wiki/如何理解非域网关部署模式的示例)
 
 ## 概念篇
-
 * [如何理解全链路蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何理解全链路蓝绿灰度发布)
 * [如何理解经典七大维度实施流量管控的区别](https://github.com/Nepxion/Discovery/wiki/如何理解经典七大维度实施流量管控的区别)
 
 ## 实践篇
-
 * [如何对接Foundation基础平台实施收敛集成](https://github.com/Nepxion/Discovery/wiki/如何对接Foundation基础平台实施收敛集成)
 * [如何对接DevOps运维平台实施流量管控](https://github.com/Nepxion/Discovery/wiki/如何对接DevOps运维平台实施流量管控)
 * [如何部署对接DevOps运维平台的控制台](https://github.com/Nepxion/Discovery/wiki/如何部署对接DevOps运维平台的控制台)
@@ -29,7 +25,6 @@
 * [如何实现Windows10下GraalVM本地镜像化](https://github.com/Nepxion/Discovery/wiki/如何实现Windows10下GraalVM本地镜像化)
 
 ## 功能篇
-
 * 蓝绿灰度发布
     * [如何执行全链路简单蓝绿发布](https://github.com/Nepxion/Discovery/wiki/如何执行全链路简单蓝绿发布)
     * [如何执行全链路简单灰度发布](https://github.com/Nepxion/Discovery/wiki/如何执行全链路简单灰度发布)
@@ -83,7 +78,6 @@
     * [如何实现熔断指标监控](https://github.com/Nepxion/Discovery/wiki/如何实现熔断指标监控)
 
 ## 配置篇
-
 * [如何操作配置中心](https://github.com/Nepxion/Discovery/wiki/如何操作配置中心)
 * [如何理解框架开关配置](https://github.com/Nepxion/Discovery/wiki/如何理解框架开关配置)
     * [公共开关配置](https://github.com/Nepxion/Discovery/wiki/公共开关配置)
@@ -98,7 +92,6 @@
 * [如何理解自动扫描目录](https://github.com/Nepxion/Discovery/wiki/如何理解自动扫描目录)
 
 ## 扩展篇
-
 * [如何自定义流量管控](https://github.com/Nepxion/Discovery/wiki/如何自定义流量管控)
     * [如何自定义过滤器触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何自定义过滤器触发蓝绿灰度发布)
     * [如何自定义负载均衡策略类触发蓝绿灰度发布](https://github.com/Nepxion/Discovery/wiki/如何自定义负载均衡策略类触发蓝绿灰度发布)
@@ -114,17 +107,14 @@
 * [如何遵循Nepxion Discovery服务标准实现对消息队列等其它中间件全链路流量管控的二次开发](https://github.com/Nepxion/Discovery/wiki/如何遵循Nepxion-Discovery服务标准实现对消息队列等其它中间件全链路流量管控的二次开发)
 
 ## 测试篇
-
 * [如何执行全链路自动化模拟流程测试](https://github.com/Nepxion/Discovery/wiki/如何执行全链路自动化模拟流程测试)
 * [如何执行全链路自动化流量侦测测试](https://github.com/Nepxion/Discovery/wiki/如何执行全链路自动化流量侦测测试)
 
 ## 升级篇
-
 * [如何解决从Spring Cloud低版本升级到Spring Cloud 20xx版不兼容的问题](https://github.com/Nepxion/Discovery/wiki/如何解决从Spring-Cloud低版本升级到Spring-Cloud-20xx版不兼容的问题)
 * [如何对Spring Cloud不同大版本做差异化配置](https://github.com/Nepxion/Discovery/wiki/如何对Spring-Cloud不同大版本做差异化配置)
 * [如何让Nepxion Discovery 6.x.x最新版本降级使用低版本的Spring Cloud Alibaba](https://github.com/Nepxion/Discovery/wiki/如何让Nepxion-Discovery-6.x.x最新版本降级使用低版本的Spring-Cloud-Alibaba)
 * [如何规避OpenFeign传递Json格式的Header值被截断的问题](https://github.com/Nepxion/Discovery/wiki/如何规避OpenFeign传递Json格式的Header值被截断的问题)
 
 ## 贡献篇
-
 * [如何参与社区建设](https://github.com/Nepxion/Discovery/wiki/如何参与社区建设)
