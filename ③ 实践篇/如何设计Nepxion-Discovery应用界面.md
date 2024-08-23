@@ -25,7 +25,7 @@
 ## 蓝绿灰度发布条件
 支持蓝绿发布、灰度发布和蓝绿灰度混合发布，支持内置参数。需要通过勾选启动对应的功能，未勾选的功能项默认灰掉
 
-① 蓝绿灰度版本算法【根据版本排序】和【根据时间戳排序】，分别对应到Yaml中的`sort: version`和`sort: time`字段，默认选中【根据版本排序】
+① 蓝绿灰度发布版本算法【根据版本排序】和【根据时间戳排序】，分别对应到Yaml中的`sort: version`和`sort: time`字段，默认选中【根据版本排序】
 
 ② 蓝绿发布支持【绿条件】和【蓝条件】两种条件，分别指旧版本链路和新版本链路的驱动条件，输入格式为SPEL表达式。【绿条件】和【蓝条件】的文本框不能留空，且两者不能相同
 
@@ -74,6 +74,8 @@ Xml规则...
 ```
 
 > 注意：每次执行完，最好把界面相关字段值保存到数据库中或者解析配置中心的Xml规则策略得到，使得下次发布可以重用，不需要手工再输入一遍
+
+![](https://nepxion.github.io/Discovery/docs/discovery-doc/DevOps.jpg)
 
 # 全链路自动化流量侦测测试
 ![](https://nepxion.github.io/Discovery/docs/discovery-doc/Mockup-Automation-Inspector.jpg)
