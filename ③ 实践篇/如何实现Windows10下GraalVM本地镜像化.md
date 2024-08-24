@@ -22,23 +22,23 @@
 ### 安装Visual Studio
 下载`https://visualstudio.microsoft.com/zh-hans/downloads/`，在线安装
 
-一般选择`使用 C++ 的桌面开发` -> `MSVC v143 - VS 2022 C++ x64/x86 生成工具`和`Windows 11 SDK`即可
+一般选择`使用 C++ 的桌面开发` -> `MSVC v143 - VS 2022 C++ x64/x86 生成工具`和`Windows 10 SDK`的最新版本（Windows 11需要安装`Windows 11 SDK`的最新版本）即可
 
 ### 设置环境变量
 ```
 JAVA_HOME=E:\Tool\Graalvm-JDK17-22.3.0
 
-LIB=C:\Program Files (x86)\Windows Kits\10\Lib\10.0.22000.0\um\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.22000.0\ucrt\x64;E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\lib\x64
+LIB=C:\Program Files (x86)\Windows Kits\10\Lib\10.0.20348.0\um\x64;C:\Program Files (x86)\Windows Kits\10\Lib\10.0.20348.0\ucrt\x64;E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\lib\x64
 
-INCLUDE=C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\ucrt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um;C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\shared;E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\include
+INCLUDE=C:\Program Files (x86)\Windows Kits\10\Include\10.0.20348.0\ucrt;C:\Program Files (x86)\Windows Kits\10\Include\10.0.20348.0\um;C:\Program Files (x86)\Windows Kits\10\Include\10.0.20348.0\shared;E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\include
 
-PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bin\HostX64\x64
+PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.41.34120\bin\HostX64\x64
 ```
 
-> 注意：版本号和目录，不同的机器上有所区别，请自行更改
+> 注意：Visual Studio版本号和目录，不同的机器上有所区别，请自行更改
 
 ## 执行本地化
-> 本地化插件的编写方式，请访问`https://github.com/Nepxion/DiscoveryTool/blob/automation-springboot-3.x.x/pom.xml`，参考`profile`为`<id>native</id>`部分
+> 本地化插件的编写方式，请访问`https://github.com/Nepxion/DiscoveryTool/blob/console-springboot-3.x.x/pom.xml`，参考`profile`为`<id>native</id>`部分
 
 核心编译本地化插件
 ```xml
@@ -117,8 +117,8 @@ PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bi
 - `--initialize-at-run-time`
 
 ### 搭建工程
-- `https://github.com/Nepxion/DiscoveryTool/tree/automation-springboot-3.x.x`，访问并获取代码
-- `automation-springboot-3.x.x`基于`Discovery 9.x.x`分支制作的，可以换成`Discovery 6.x.x`分支，过程如下
+- `https://github.com/Nepxion/DiscoveryTool/tree/console-springboot-3.x.x`，访问并获取代码
+- `automation-springboot-3.x.x`基于`Discovery`高版本分支制作的，可以换成`Discovery 6.x.x`分支，过程如下
     - 下载`Discovery 6.x.x`最新源码
     -  根目录`pom.xml`由`Java 8`换成`Java 17`
     -  用`GraalVM`编译
@@ -126,13 +126,13 @@ PATH=E:\Tool\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.34.31933\bi
 - `automation-springboot-3.x.x`根目录执行`mvn clean install -DskipTests`
 
 ## 执行`Hint`命令
-> 注意：`discovery-automation-console`模块已经创建好`native-image`的反射文件，该步骤不需要运行，本文只介绍其用法
+> 注意：`console-springboot-3.x.x`模块已经创建好`native-image`的反射文件，该步骤不需要运行，除非第三方组件（例如：SpringBoot）版本更新。本文只介绍其用法
 
-以`discovery-automation-console`模块为例，进入`discovery-automation-console`目录
+以`console-springboot-3.x.x`模块为例，进入`console-springboot-3.x.x`目录
 
 本地化之前需要把反射、`JNI`等类通过`-agentlib`命令生成这些类的`Json`形式的信息，创建到`src\main\resources\META-INF\native-image\`目录下
 
-① 在`discovery-automation-console`目录下，运行如下命令
+① 在`console-springboot-3.x.x`目录下，运行如下命令
 ```
 mvn -Pnative clean spring-boot:run
 ```
@@ -145,15 +145,15 @@ mvn -Pnative clean spring-boot:run
 - 如果应用中包含的包，是`Java 8`编译出来的，里面还有一些需要通过`Json`序列化和反序列化的实体类，需要对该包对应的源码用`Java 17`再编译一次，然后再执行`Hint`命令
 
 ### 执行`Native`命令
-以`discovery-automation-console`模块为例，进入`discovery-automation-console`目录
+以`console-springboot-3.x.x`模块为例，进入`console-springboot-3.x.x`目录
 
-① 在`discovery-automation-console`目录下，运行如下命令
+① 在`console-springboot-3.x.x`目录下，运行如下命令
 ```
 mvn -Pnative native:compile -DskipTests
 ```
 或者直接运行根目录下`install-native.bat`，注意`bat`中`GraalVM`的路径
 
-② 等待`1 ~ 2`分钟（取决于计算机的配置优劣），在`target`目录下，会创建`discovery-automation-console.exe`，可以直接运行，或者也可以通过`startup.exe.bat`来运行
+② 等待`1 ~ 2`分钟（取决于计算机的配置优劣），在`target`目录下，会创建`discovery-console.exe`，可以直接运行，或者也可以通过`startup.native.bat`来运行
 
 ## 踩坑记录
 ① 资源文件的路径长度如果超过`150`个字符，该资源文件无法被本地化
