@@ -10,6 +10,7 @@
     - [根据网关类型查询网关名列表](#根据网关类型查询网关名列表)
     - [根据服务名查询实例列表](#根据服务名查询实例列表)
     - [根据组名列表查询服务名对应实例列表的哈希表](#根据组名列表查询服务名对应实例列表的哈希表)
+    - [根据元数据键名和服务名列表查询服务名对应元数据值列表的哈希表](#根据元数据键名和服务名列表查询服务名对应元数据值列表的哈希表)
 - [配置接口](#配置接口)
     - [查询配置中心类型](#查询配置中心类型)
     - [查询规则配置](#查询规则配置)
@@ -472,6 +473,81 @@ POST
 | 参数类型 | 描述 |
 | --- | --- |
 | Map`<String, List<InstanceEntity>>` | 服务名对应实例列表的哈希表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
+
+无
+
+[返回目录](#目录)
+
+## 根据元数据键名和服务名列表查询服务名对应元数据值列表的哈希表
+<font size=5>**描述**</font>
+
+根据元数据键名和服务名列表，查询注册中心该服务列表里所有服务实例的元数据值列表，以Map`<String, List<String>>`结构返回，`Key`为元数据键名，`Value`为该服务下所有实例的元数据值列表
+
+应用场景举例：
+
+对于给定的service-a和service-b，查询出它们所有实例的版本号列表。元数据键名为`version`，返回的值类似为
+
+```json
+{
+  "discovery-guide-service-a": [
+    "1.0",
+    "1.1"
+  ],
+  "discovery-guide-service-b": [
+    "1.0",
+    "1.1"
+  ]
+}
+```
+
+如果元数据键名改为`region`，返回的值类似为
+```json
+{
+  "discovery-guide-service-a": [
+    "dev",
+    "qa"
+  ],
+  "discovery-guide-service-b": [
+    "qa",
+    "dev"
+  ]
+}
+```
+
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/instance-metadata-map/{metadataKey}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| metadataKey | String | PathVariable | 是 | 元数据键名 |
+| serviceIds | List`<String>` | RequestBody | 是 | 服务名列表 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Map`<String, List<String>>` | 服务名对应元数据值列表的哈希表 |
 
 <font size=5>**错误编码**</font>
 
