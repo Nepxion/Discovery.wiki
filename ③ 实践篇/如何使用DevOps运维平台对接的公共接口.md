@@ -496,7 +496,40 @@ POST
 
 根据元数据键名和服务名列表，查询注册中心该服务列表里所有服务实例的单个元数据值列表，以Map`<String, List<String>>`结构返回，`Key`为元数据键名，`Value`为该服务下所有实例的单个元数据值列表
 
-应用场景举例：
+<font size=5>**请求URL**</font>
+
+```
+http://localhost:6001/service/metadata-map/{metadataKey}
+```
+
+<font size=5>**请求类型**</font>
+
+POST
+
+<font size=5>**请求参数**</font>
+
+| 名称 | 类型 | 参数 | 是否必须 | 描述 |
+| --- | --- | --- | --- | --- |
+| metadataKey | String | PathVariable | 是 | 元数据键名 |
+| serviceIds | List`<String>` | RequestBody | 是 | 服务名列表 |
+
+<font size=5>**返回参数**</font>
+
+| 参数类型 | 描述 |
+| --- | --- |
+| Map`<String, List<String>>` | 服务名对应单个元数据值列表的哈希表 |
+
+<font size=5>**错误编码**</font>
+
+| 错误代码 | 描述 | 语义 |
+| --- | --- | --- |
+| 200 | OK | 正常 |
+| 400 | Bad Request | 客户端请求中的语法错误 |
+| 403 | Forbidden | 没有权限 |
+| 404 | Not Found | 无法找到资源 |
+| 500 | Internal Server Error | 服务器内部错误 |
+
+<font size=5>**示例**</font>
 
 对于给定的service-a和service-b，查询出它们所有实例的版本号列表
 
@@ -533,81 +566,12 @@ POST
 
 注意：IP地址和端口并不包含在元数据范畴里，为了方便起见，当`metadataKey`为`host:port`或`host`或`port`时，即可查询到IP地址和端口数据
 
-<font size=5>**请求URL**</font>
-
-```
-http://localhost:6001/service/metadata-map/{metadataKey}
-```
-
-<font size=5>**请求类型**</font>
-
-POST
-
-<font size=5>**请求参数**</font>
-
-| 名称 | 类型 | 参数 | 是否必须 | 描述 |
-| --- | --- | --- | --- | --- |
-| metadataKey | String | PathVariable | 是 | 元数据键名 |
-| serviceIds | List`<String>` | RequestBody | 是 | 服务名列表 |
-
-<font size=5>**返回参数**</font>
-
-| 参数类型 | 描述 |
-| --- | --- |
-| Map`<String, List<String>>` | 服务名对应单个元数据值列表的哈希表 |
-
-<font size=5>**错误编码**</font>
-
-| 错误代码 | 描述 | 语义 |
-| --- | --- | --- |
-| 200 | OK | 正常 |
-| 400 | Bad Request | 客户端请求中的语法错误 |
-| 403 | Forbidden | 没有权限 |
-| 404 | Not Found | 无法找到资源 |
-| 500 | Internal Server Error | 服务器内部错误 |
-
-<font size=5>**示例**</font>
-
-无
-
 [返回目录](#目录)
 
 ## 根据元数据查询参数对象查询服务名对应多个元数据值列表的哈希表
 <font size=5>**描述**</font>
 
 根据元数据查询参数对象，查询注册中心该服务列表里所有服务实例的多个元数据值列表，以Map`<String, List<String>>`结构返回，`Key`为元数据键名，`Value`为该服务下所有实例的多个元数据值列表
-
-应用场景举例：
-
-对于给定的service-a和service-b，查询出它们所有实例的“IP地址和端口 + 实例全局唯一ID + 版本号 + 区域”列表
-
-元数据查询参数对象为(`separate`为分隔符，默认为" | "，如果采用默认值，可以去掉该行)
-```json
-{
-  "metadataKeys": [
-    "host:port", "spring_application_uuid", "version", "region"
-  ],
-  "separate": " | ",
-  "serviceIds": [
-    "discovery-guide-service-a",  "discovery-guide-service-b"
-  ]
-}
-```
-返回的值类似为
-```json
-{
-  "discovery-guide-service-a": [
-    "192.168.31.251:3001 | 20240924-095721-931-0715-793-032 | 1.0 | dev",
-    "192.168.31.251:3002 | 20240924-095715-915-8024-924-103 | 1.1 | qa"
-  ],
-  "discovery-guide-service-b": [
-    "192.168.31.251:4001 | 20240924-095715-917-4238-777-279 | 1.0 | qa",
-    "192.168.31.251:4002 | 20240924-095721-979-4503-480-801 | 1.1 | dev"
-  ]
-}
-```
-
-注意：IP地址和端口并不包含在元数据范畴里，为了方便起见，当`metadataKey`为`host:port`或`host`或`port`时，即可查询到IP地址和端口数据
 
 <font size=5>**请求URL**</font>
 
@@ -643,7 +607,35 @@ POST
 
 <font size=5>**示例**</font>
 
-无
+对于给定的service-a和service-b，查询出它们所有实例的“IP地址和端口 + 实例全局唯一ID + 版本号 + 区域”列表
+
+元数据查询参数对象为(`separate`为分隔符，默认为" | "，如果采用默认值，可以去掉该行)
+```json
+{
+  "metadataKeys": [
+    "host:port", "spring_application_uuid", "version", "region"
+  ],
+  "separate": " | ",
+  "serviceIds": [
+    "discovery-guide-service-a",  "discovery-guide-service-b"
+  ]
+}
+```
+返回的值类似为
+```json
+{
+  "discovery-guide-service-a": [
+    "192.168.31.251:3001 | 20240924-095721-931-0715-793-032 | 1.0 | dev",
+    "192.168.31.251:3002 | 20240924-095715-915-8024-924-103 | 1.1 | qa"
+  ],
+  "discovery-guide-service-b": [
+    "192.168.31.251:4001 | 20240924-095715-917-4238-777-279 | 1.0 | qa",
+    "192.168.31.251:4002 | 20240924-095721-979-4503-480-801 | 1.1 | dev"
+  ]
+}
+```
+
+注意：IP地址和端口并不包含在元数据范畴里，为了方便起见，当`metadataKey`为`host:port`或`host`或`port`时，即可查询到IP地址和端口数据
 
 [返回目录](#目录)
 
