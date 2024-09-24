@@ -615,10 +615,10 @@ POST
   "metadataKeys": [
     "host:port", "spring_application_uuid", "version", "region"
   ],
-  "separate": " | ",
   "serviceIds": [
     "discovery-guide-service-a",  "discovery-guide-service-b"
-  ]
+  ],
+  "separate": " | "
 }
 ```
 返回的值类似为
