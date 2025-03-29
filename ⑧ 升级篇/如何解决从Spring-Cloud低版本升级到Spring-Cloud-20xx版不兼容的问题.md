@@ -8,9 +8,9 @@ Spring Cloud 20xx版采用的负载均衡Spring Cloud LoadBalancer是基于异�
 
 在Linux操作系统或者容器环境下，如果出现以下提示
 ```
-(com.nepxion.discovery.agent.plugin.Pluginfinder) /xyz/discovery/plugin not found
+(com.nepxion.discovery.agent.plugin.Pluginfinder) /.../discovery/plugin is not found
 ```
-必须赋予`discovery/plugin`目录相应权限，否则DiscoveryAgent会无法正常工作
+必须赋予`discovery/plugin`目录相应读权限，否则DiscoveryAgent会无法正常工作
 
 # Netflix组件的移除
 Spring Cloud 20xx版移除相应的Netflix组件引用和相应配置，包括Ribbon、Zuul、Hystrix，那么Nepxion Discovery也移除了这三个组件的扩展功能
