@@ -6,7 +6,9 @@ Spring Cloud 20xx版采用的负载均衡Spring Cloud LoadBalancer是基于异�
 -javaagent:C:/opt/discovery-agent/discovery-agent-starter-${discovery.agent.version}.jar
 ```
 
-在Linux操作系统或者容器环境下，如果出现以下提示
+`${discovery.agent.version}`为版本号，例如，`1.3.1`
+
+在Linux操作系统或者容器环境下，DiscoveryAgent在启动过程中，如果出现以下提示
 ```
 (com.nepxion.discovery.agent.plugin.Pluginfinder) /.../discovery/plugin is not found
 ```
