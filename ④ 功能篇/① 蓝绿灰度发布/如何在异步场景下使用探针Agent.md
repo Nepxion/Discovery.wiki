@@ -22,7 +22,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 # 异步场景
 由于Nepxion Discovery使用ThreadLocal来透传上下文，在策略路由Header和调用链埋点在异步场景下传递会丢失，那么可以通过DiscoveryAgent解决该问题
 
-涵盖所有Java框架的异步场景，解决如下9个异步场景下丢失线程ThreadLocal上下文的问题
+涵盖所有Java框架的异步场景，解决如下9个异步场景下丢失线程ThreadLocal上下文的问题，支持Java高版本的虚拟线程（Virtual Threads）
 - WebFlux Reactor
 - `@`Async
 - Hystrix Thread Pool Isolation
