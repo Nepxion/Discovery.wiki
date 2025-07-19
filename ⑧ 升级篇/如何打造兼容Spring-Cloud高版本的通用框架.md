@@ -8,7 +8,7 @@ DiscoveryX 10.0默认对应Spring Cloud 2023，但经过测试可以同时兼容
 ```
 
 # 性能优化
-从2024版开始，做了一个小的性能优化，参考[https://github.com/spring-cloud/spring-cloud-commons/pull/1363/files](https://github.com/spring-cloud/spring-cloud-commons/pull/1363/files)
+从2024版开始，做了一个小的性能优化，参考 [https://github.com/spring-cloud/spring-cloud-commons/pull/1363/files](https://github.com/spring-cloud/spring-cloud-commons/pull/1363/files)
 
 为了跟官方保持同步，对于使用Spring Cloud 2024及以上版本的用户，我们将提供相应的升级版RoundRobinLoadBalancerDecorator.java覆盖到如下源码目录即可
 
