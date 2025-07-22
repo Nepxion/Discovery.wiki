@@ -108,6 +108,7 @@
 * [如何对Spring Cloud不同大版本做差异化配置](https://github.com/Nepxion/Discovery/wiki/如何对Spring-Cloud不同大版本做差异化配置)
 * [如何让Nepxion Discovery 6.x.x最新版本降级使用低版本的Spring Cloud Alibaba](https://github.com/Nepxion/Discovery/wiki/如何让Nepxion-Discovery-6.x.x最新版本降级使用低版本的Spring-Cloud-Alibaba)
 * [如何打造兼容Spring-Cloud高版本的通用框架](https://github.com/Nepxion/Discovery/wiki/如何打造兼容Spring-Cloud高版本的通用框架)
+* [如何解决IDEA-2023.3(含)以上版本运行的服务传递Header丢失的问题](如何解决IDEA-2023.3(含)以上版本运行的服务传递Header丢失的问题)
 * [如何规避OpenFeign传递Json格式的Header值被截断的问题](https://github.com/Nepxion/Discovery/wiki/如何规避OpenFeign传递Json格式的Header值被截断的问题)
 
 ## 贡献篇
