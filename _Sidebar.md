@@ -105,7 +105,7 @@
 
 ## 升级篇
 * [如何解决从Spring Cloud低版本升级到Spring Cloud 20xx版不兼容的问题](https://github.com/Nepxion/Discovery/wiki/如何解决从Spring-Cloud低版本升级到Spring-Cloud-20xx版不兼容的问题)
-* [如何对Spring Cloud不同大版本做差异化配置](https://github.com/Nepxion/Discovery/wiki/如何对Spring-Cloud不同大版本做差异化配置)
+* [如何设置Spring-Cloud的G版和H版差异化配置](https://github.com/Nepxion/Discovery/wiki/如何设置Spring-Cloud的G版和H版差异化配置)
 * [如何让Nepxion Discovery 6.x.x最新版本降级使用低版本的Spring Cloud Alibaba](https://github.com/Nepxion/Discovery/wiki/如何让Nepxion-Discovery-6.x.x最新版本降级使用低版本的Spring-Cloud-Alibaba)
 * [如何打造兼容Spring-Cloud高版本的通用框架](https://github.com/Nepxion/Discovery/wiki/如何打造兼容Spring-Cloud高版本的通用框架)
 * [如何解决IDEA-2023.3(含)以上版本运行的服务传递Header丢失的问题](如何解决IDEA-2023.3(含)以上版本运行的服务传递Header丢失的问题)
