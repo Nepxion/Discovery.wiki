@@ -16,12 +16,6 @@ Nepxion Discovery在Hoxton版只支持Ribbon负载均衡，必须在Spring Cloud
 spring.cloud.discovery.reactive.enabled=false
 ```
 
-# Spring Cloud 2020版
-无
-
-# Spring Cloud 2021版
-无
-
 <br><br><br>
 <p>2017-2050 &copy;<a href="http://www.nepxion.com" tppabs="#">Nepxion Studio</a> Apache License</p>
 
