@@ -22,7 +22,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 # 异步场景
 由于Nepxion Discovery使用ThreadLocal来透传上下文，在策略路由Header和调用链埋点在异步场景下传递会丢失，那么可以通过DiscoveryAgent解决该问题
 
-涵盖所有Java框架的异步场景，解决如下9个异步场景下丢失线程ThreadLocal上下文的问题，支持Java高版本的虚拟线程（Virtual Threads）
+涵盖所有Java框架的异步场景，解决如下10个异步场景下丢失线程ThreadLocal上下文的问题
 - WebFlux Reactor
 - `@`Async
 - Hystrix Thread Pool Isolation
@@ -31,6 +31,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 - Supplier
 - Single Thread
 - Thread Pool
+- Virtual Thread
 - SLF4J MDC
 
 需要注意，DiscoveryAgent不支持含有Lambda语法的异步代码。使用Lambda去实现的Runnable类会生成一个匿名内部类，这个匿名内部类和DiscoveryAgent使用的是不同的类加载器，导致DiscoveryAgent无法去修改Lambda表达式生成的Runnable的实现类
@@ -50,7 +51,7 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 
 ② 参数说明
 - C:/opt/discovery-agent：Agent所在的目录，需要对应到实际的目录上
-- `-D`thread.scan.packages：Runnable/Callable/Thread/ThreadPool等异步类所在的扫描目录，该目录下的异步类都会被装饰
+- `-D`thread.scan.packages：Runnable/Callable/Thread/ThreadPool/Virtual Thread等异步类所在的扫描目录，该目录下的异步类都会被装饰
     - 扫描目录最好精细和准确，目录越详细，越可以减少被装饰的对象数，从一定程度上可以提高性能
     - 扫描目录如果有多个，用“;”分隔
     - 扫描目录如果含有“;”，可能会在某些操作系统中无法被识别，请用`""`进行引入，例如，-Dthread.scan.packages="com.abc;com.xyz"
