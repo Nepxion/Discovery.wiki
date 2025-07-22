@@ -38,7 +38,7 @@ ThreadLocal的作用是提供线程内的局部变量，在多线程环境下访
 
 需要注意，DiscoveryAgent不支持含有Lambda语法的异步代码。使用Lambda去实现的Runnable类会生成一个匿名内部类，这个匿名内部类和DiscoveryAgent使用的是不同的类加载器，导致DiscoveryAgent无法去修改Lambda表达式生成的Runnable的实现类
 
-# 异步跨线程DiscoveryAgent清单
+## 异步跨线程DiscoveryAgent清单
 ① discovery-agent-starter-`$`{discovery.version}.jar为Agent引导启动程序，JVM启动时进行加载
 
 ② agent.config为基准扫描目录配置文件
@@ -61,12 +61,12 @@ agent.plugin.thread.scan.packages=reactor.core.publisher;org.springframework.aop
 
 ⑤ 业务系统可以自定义plugin，解决业务自己定义的上下文异步场景
 
-# 异步跨线程DiscoveryAgent获取
+## 异步跨线程DiscoveryAgent获取
 插件获取方式有两种方式
 - 通过[https://github.com/Nepxion/DiscoveryAgent/releases](https://github.com/Nepxion/DiscoveryAgent/releases)下载最新版本的Discovery Agent
 - 编译[https://github.com/Nepxion/DiscoveryAgent](https://github.com/Nepxion/DiscoveryAgent)产生discovery-agent目录
 
-# 异步跨线程DiscoveryAgent使用
+## 异步跨线程DiscoveryAgent使用
 ① 使用示例
 - 通过如下-javaagent启动，基本格式，如下
 
@@ -90,7 +90,7 @@ Spring Cloud 20xx版的应用上支持如下配置，一般通过-Dspring.applic
 # spring.application.strategy.agent.validation.enabled=true
 ```
 
-# 异步跨线程DiscoveryAgent冲突
+## 异步跨线程DiscoveryAgent冲突
 IDEA DebugAgent支持Reactive Streams的Reactor调试，如果开启会使DiscoveryAgent的Reactor模块失效，所以必须关闭IDEA的Reactor调试模式
 
 <br><br><br>
