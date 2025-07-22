@@ -19,8 +19,10 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 - RestTemplate拦截器中的上下文转发
 - WebClient拦截器中的上下文转发
 
-# 异步场景
-由于Nepxion Discovery使用ThreadLocal来透传上下文，在策略路由Header和调用链埋点在异步场景下传递会丢失，那么可以通过DiscoveryAgent解决该问题
+# 异步场景下DiscoveryAgent解决方案
+![](https://nepxion.github.io/Discovery/docs/icon-doc/information.png) DiscoveryAgent不仅适用于Discovery框架，也适用于一切具有类似使用场景的基础框架（例如：Dubbo）和业务系统
+
+ThreadLocal的作用是提供线程内的局部变量，在多线程环境下访问时能保证各个线程内的ThreadLocal变量各自独立。在异步场景下，由于出现线程切换的问题，例如，主线程切换到子线程，会导致线程ThreadLocal上下文丢失。DiscoveryAgent通过Java Agent方式解决这些痛点
 
 涵盖所有Java框架的异步场景，解决如下10个异步场景下丢失线程ThreadLocal上下文的问题
 - WebFlux Reactor
@@ -36,12 +38,35 @@ Discovery框架存在着如下全链路传递上下文的场景，包括
 
 需要注意，DiscoveryAgent不支持含有Lambda语法的异步代码。使用Lambda去实现的Runnable类会生成一个匿名内部类，这个匿名内部类和DiscoveryAgent使用的是不同的类加载器，导致DiscoveryAgent无法去修改Lambda表达式生成的Runnable的实现类
 
-## 异步跨线程DiscoveryAgent获取
+# 异步跨线程DiscoveryAgent清单
+① discovery-agent-starter-`$`{discovery.version}.jar为Agent引导启动程序，JVM启动时进行加载
+
+② agent.config为基准扫描目录配置文件
+
+绝大多数情况下不需要修改，当然使用者也可以增加和删除agent.config的基准扫描目录。默认配置如下
+```
+# Base thread scan packages
+agent.plugin.thread.scan.packages=reactor.core.publisher;org.springframework.aop.interceptor;com.netflix.hystrix
+```
+对于未引入Hystrix包的场景，建议删除`com.netflix.hystrix`
+
+基准扫描目录，含义如下
+- WebFlux Reactor异步场景下的扫描目录对应为reactor.core.publisher
+- `@`Async场景下的扫描目录对应为org.springframework.aop.interceptor
+- Hystrix线程池隔离场景下的扫描目录对应为com.netflix.hystrix
+
+③ plugin/discovery-agent-starter-plugin-strategy-`$`{discovery.version}.jar插件，解决Nepxion Discovery上下文异步场景
+
+④ plugin/discovery-agent-starter-plugin-mdc-`$`{discovery.version}.jar插件，解决SLF4J MDC日志上下文异步场景
+
+⑤ 业务系统可以自定义plugin，解决业务自己定义的上下文异步场景
+
+# 异步跨线程DiscoveryAgent获取
 插件获取方式有两种方式
 - 通过[https://github.com/Nepxion/DiscoveryAgent/releases](https://github.com/Nepxion/DiscoveryAgent/releases)下载最新版本的Discovery Agent
 - 编译[https://github.com/Nepxion/DiscoveryAgent](https://github.com/Nepxion/DiscoveryAgent)产生discovery-agent目录
 
-## 异步跨线程DiscoveryAgent使用
+# 异步跨线程DiscoveryAgent使用
 ① 使用示例
 - 通过如下-javaagent启动，基本格式，如下
 
@@ -65,7 +90,7 @@ Spring Cloud 20xx版的应用上支持如下配置，一般通过-Dspring.applic
 # spring.application.strategy.agent.validation.enabled=true
 ```
 
-## 异步跨线程DiscoveryAgent冲突
+# 异步跨线程DiscoveryAgent冲突
 IDEA DebugAgent支持Reactive Streams的Reactor调试，如果开启会使DiscoveryAgent的Reactor模块失效，所以必须关闭IDEA的Reactor调试模式
 
 <br><br><br>
