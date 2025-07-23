@@ -48,7 +48,6 @@ ThreadLocal的作用是提供线程内的局部变量，在多线程环境下访
 # Base thread scan packages
 agent.plugin.thread.scan.packages=reactor.core.publisher;org.springframework.aop.interceptor;com.netflix.hystrix
 ```
-对于未引入Hystrix包的场景，建议删除`com.netflix.hystrix`
 
 基准扫描目录，含义如下
 - WebFlux Reactor异步场景下的扫描目录对应为reactor.core.publisher
